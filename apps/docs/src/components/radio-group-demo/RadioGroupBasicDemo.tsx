@@ -1,28 +1,21 @@
-import {
-  RadioGroup,
-  RadioGroupLabel,
-  RadioGroupItem,
-  RadioGroupItemControl,
-  RadioGroupItemText,
-} from "@ui/solid";
+import { Index } from "solid-js";
+import { RadioGroup, RadioGroupItem } from "@ui/solid";
+
+const paymentMethods = [
+  { value: "1", label: "Credit Card" },
+  { value: "2", label: "Paypal" },
+  { value: "3", label: "Debit" },
+];
 
 export default function RadioGroupBasicDemo() {
   return (
     <div class="rounded-lg border border-border p-6">
-      <RadioGroup defaultValue="1">
-        <RadioGroupLabel>Payment Method</RadioGroupLabel>
-        <RadioGroupItem value="1">
-          <RadioGroupItemControl />
-          <RadioGroupItemText>Credit Card</RadioGroupItemText>
-        </RadioGroupItem>
-        <RadioGroupItem value="2">
-          <RadioGroupItemControl />
-          <RadioGroupItemText>Paypal</RadioGroupItemText>
-        </RadioGroupItem>
-        <RadioGroupItem value="3">
-          <RadioGroupItemControl />
-          <RadioGroupItemText>Debit</RadioGroupItemText>
-        </RadioGroupItem>
+      <RadioGroup defaultValue="1" orientation="horizontal">
+        <Index each={paymentMethods}>
+          {(method) => (
+            <RadioGroupItem value={method().value}>{method().label}</RadioGroupItem>
+          )}
+        </Index>
       </RadioGroup>
     </div>
   );
