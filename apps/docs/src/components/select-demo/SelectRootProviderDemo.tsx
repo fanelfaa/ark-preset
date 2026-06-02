@@ -1,11 +1,11 @@
 import { useSelect, createListCollection } from "@ark-ui/solid/select";
+import { Index } from "solid-js";
 import {
   SelectRootProvider,
   SelectLabel,
-  SelectControl,
   SelectTrigger,
-  SelectValue,
   SelectContent,
+  SelectItem,
 } from "@ui/solid";
 
 const frameworks = createListCollection({
@@ -28,12 +28,12 @@ export default function SelectRootProviderDemo() {
 
       <SelectRootProvider value={select}>
         <SelectLabel>Framework</SelectLabel>
-        <SelectControl>
-          <SelectTrigger>
-            <SelectValue placeholder="Select a framework" />
-          </SelectTrigger>
-        </SelectControl>
-        <SelectContent items={frameworks.items} />
+        <SelectTrigger placeholder="Select a framework" />
+        <SelectContent>
+          <Index each={frameworks.items}>
+            {(item) => <SelectItem item={item()}>{item().label}</SelectItem>}
+          </Index>
+        </SelectContent>
       </SelectRootProvider>
     </div>
   );
