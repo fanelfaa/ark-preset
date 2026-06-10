@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { useRatingGroup } from "@ark-ui/solid/rating-group";
 import { RatingGroupBase } from "@ui/solid";
 import { Index } from "solid-js";
