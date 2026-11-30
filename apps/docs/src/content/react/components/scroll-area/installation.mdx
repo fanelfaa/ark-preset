@@ -1,0 +1,145 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add scroll-area -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/scroll-area.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const scrollAreaVariants = tv({
+  slots: {
+    root: "relative flex flex-col",
+    viewport:
+      "flex-1 min-h-0 w-full rounded-[inherit] overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:size-0",
+    scrollbar:
+      "flex select-none touch-none transition-colors group [&[data-orientation=vertical]:not([data-overflow-y])]:hidden [&[data-orientation=horizontal]:not([data-overflow-x])]:hidden",
+    thumb:
+      "relative flex-1 rounded-full bg-border transition-colors duration-150 group-hover:bg-muted-foreground/40 data-[dragging]:bg-muted-foreground/50",
+    corner: "bg-background",
+  },
+  variants: {
+    orientation: {
+      vertical: {
+        scrollbar: "w-2.5 border-l border-l-transparent p-px",
+        thumb: "",
+      },
+      horizontal: {
+        scrollbar: "flex-col h-2.5 border-t border-t-transparent p-px",
+        thumb: "",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type ScrollAreaVariants = VariantProps<typeof scrollAreaVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/scroll-area/scroll-area.base.tsx`:
+
+```tsx
+"use client";
+
+import { scrollAreaVariants } from "../recipes/scroll-area";
+import { ScrollArea as ArkScrollArea } from "@ark-ui/react/scroll-area";
+
+const styles = scrollAreaVariants();
+
+function ScrollAreaRoot({ className, ...props }: ArkScrollArea.RootProps) {
+  return <ArkScrollArea.Root className={styles.root({ className })} {...props} />;
+}
+
+function ScrollAreaViewport({ className, ...props }: ArkScrollArea.ViewportProps) {
+  return <ArkScrollArea.Viewport className={styles.viewport({ className })} {...props} />;
+}
+
+function ScrollAreaContent(props: ArkScrollArea.ContentProps) {
+  return <ArkScrollArea.Content {...props} />;
+}
+
+export interface ScrollAreaScrollbarProps extends ArkScrollArea.ScrollbarProps {
+  orientation?: "vertical" | "horizontal";
+}
+
+function ScrollAreaScrollbar({ className, orientation, ...props }: ScrollAreaScrollbarProps) {
+  return (
+    <ArkScrollArea.Scrollbar
+      className={styles.scrollbar({ className, orientation })}
+      orientation={orientation}
+      {...props}
+    />
+  );
+}
+
+function ScrollAreaThumb({ className, ...props }: ArkScrollArea.ThumbProps) {
+  return <ArkScrollArea.Thumb className={styles.thumb({ className })} {...props} />;
+}
+
+function ScrollAreaCorner({ className, ...props }: ArkScrollArea.CornerProps) {
+  return <ArkScrollArea.Corner className={styles.corner({ className })} {...props} />;
+}
+
+export const ScrollArea = {
+  Root: ScrollAreaRoot,
+  RootProvider: ArkScrollArea.RootProvider,
+  Viewport: ScrollAreaViewport,
+  Content: ScrollAreaContent,
+  Scrollbar: ScrollAreaScrollbar,
+  Thumb: ScrollAreaThumb,
+  Corner: ScrollAreaCorner,
+};
+
+export type { ScrollAreaRootProps } from "@ark-ui/react/scroll-area";
+```
+
+`src/components/scroll-area/index.tsx`:
+
+```tsx
+"use client";
+
+import { ScrollArea as ArkScrollArea } from "@ark-ui/react/scroll-area";
+import { scrollAreaVariants, type ScrollAreaVariants } from "../recipes/scroll-area";
+import { ScrollArea as ScrollAreaBase } from "./scroll-area.base";
+
+export type ScrollAreaProps = ArkScrollArea.RootProps & {
+  orientation?: "vertical" | "horizontal" | "both";
+};
+
+function ScrollArea({ orientation = "vertical", children, className, ...props }: ScrollAreaProps) {
+  return (
+    <ScrollAreaBase.Root className={className} {...props}>
+      <ScrollAreaBase.Viewport>
+        <ScrollAreaBase.Content>{children}</ScrollAreaBase.Content>
+      </ScrollAreaBase.Viewport>
+      {(orientation === "vertical" || orientation === "both") && (
+        <ScrollAreaBase.Scrollbar orientation="vertical">
+          <ScrollAreaBase.Thumb />
+        </ScrollAreaBase.Scrollbar>
+      )}
+      {(orientation === "horizontal" || orientation === "both") && (
+        <ScrollAreaBase.Scrollbar orientation="horizontal">
+          <ScrollAreaBase.Thumb />
+        </ScrollAreaBase.Scrollbar>
+      )}
+      <ScrollAreaBase.Corner />
+    </ScrollAreaBase.Root>
+  );
+}
+
+export { ScrollArea, ScrollAreaBase, scrollAreaVariants, type ScrollAreaVariants };
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

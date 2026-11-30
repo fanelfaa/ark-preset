@@ -4,12 +4,10 @@
  *
  * Build-time script that:
  * 1. Scans packages/{framework}/src/ for component files
- * 2. Scans packages/core/src/recipes/ for recipe files
+ * 2. Scans packages/core/src/recipes/ for all recipe files
  * 3. Detects cross-dependencies (recipeDependencies, componentDependencies)
  * 4. Copies template files into packages/cli/templates/
  * 5. Generates component-manifest.json for the CLI to consume at runtime
- *
- * Run via: moon run @ark-preset/cli:build (wired as pre-build step)
  */
 
 import fs from "fs-extra";
@@ -21,12 +19,38 @@ const __dirname = path.dirname(__filename);
 const cliRoot = path.resolve(__dirname, "../..");
 const repoRoot = path.resolve(cliRoot, "../..");
 
-// ── Demo Extraction ────────────────────────────────────────────
+const FRAMEWORKS = ["solid", "react"] as const;
+type Framework = (typeof FRAMEWORKS)[number];
 
-const DEMOS_BASE = path.join(repoRoot, "apps", "docs", "src", "components", "demos");
+const RECIPE_SOURCE_BASE = "packages/core/src/recipes";
+const THEME_SOURCE = "packages/core/src/theme.css";
+const TEMPLATES_DIR = path.join(cliRoot, "templates");
+const MANIFEST_FILE = path.join(cliRoot, "component-manifest.json");
 
-function findDemoFiles(component: string): Map<string, string> {
-  const demoDir = path.join(DEMOS_BASE, `${component}-demo`);
+interface ComponentEntry {
+  files: string[];
+  recipes: string[];
+  recipeDependencies: string[];
+  componentDependencies: string[];
+}
+
+interface Manifest {
+  version: string;
+  solid: Record<string, ComponentEntry>;
+  react: Record<string, ComponentEntry>;
+}
+
+function findDemoFiles(framework: Framework, component: string): Map<string, string> {
+  const demoDir = path.join(
+    repoRoot,
+    "apps",
+    "docs",
+    "src",
+    "content",
+    framework,
+    "demos",
+    `${component}-demo`,
+  );
   const files = new Map<string, string>();
 
   if (!fs.existsSync(demoDir)) return files;
@@ -44,70 +68,42 @@ function findDemoFiles(component: string): Map<string, string> {
 
 function rewriteDemoSource(source: string): string {
   let out = source;
-
-  // `@ark-preset/solid` → `~/components/ui`
-  out = out.replace(/from\s+["']@ark-preset\/solid["']/g, `from "~/components/ui"`);
-
-  // `@ark-preset/core` → `~/components/ui/recipes`
+  out = out.replace(/^\/\*\*\s*@jsxImportSource\s+[^*]+\*\/\s*\n?/gm, "");
+  out = out.replace(/from\s+["']@ark-preset\/(solid|react)["']/g, `from "~/components/ui"`);
   out = out.replace(/from\s+["']@ark-preset\/core["']/g, `from "~/components/ui/recipes"`);
-
-  // Drop internal DemoWrapper import lines
   out = out.replace(/^import [^\n]*DemoWrapper[^\n]*$/gm, "");
-
   return out.trim();
 }
 
-function replaceComponentPreviewWithCode(
-  content: string,
-  component: string,
-  demoFiles: Map<string, string>,
-): string {
+function replaceComponentPreviewWithCode(content: string, demoFiles: Map<string, string>): string {
   const componentPreviewRegex =
-    /<ComponentPreview\s+code=\{(\w+)}\s*>\s*<(\w+)\s*\/>\s*<\/ComponentPreview>\s*/gs;
+    /<ComponentPreview\s+code=\{(\w+)}\s*>\s*<(\w+)[^/]*\/>\s*<\/ComponentPreview>\s*/gs;
 
   return content.replace(componentPreviewRegex, (match, _codeVar, demoName) => {
     const demoSource = demoFiles.get(demoName);
-
     if (!demoSource) {
       console.warn(`    ⚠ Demo file not found: ${demoName}`);
       return match;
     }
-
-    const rewritten = rewriteDemoSource(demoSource);
-    return `\`\`\`tsx\n${rewritten}\n\`\`\`\n`;
+    return `\`\`\`tsx\n${rewriteDemoSource(demoSource)}\n\`\`\`\n`;
   });
 }
 
-function processUsageExample(
-  content: string,
-  component: string,
-  demoFiles: Map<string, string>,
-): string {
-  // Strip frontmatter
+function processUsageExample(content: string, demoFiles: Map<string, string>): string {
   let out = content.replace(/^---[\s\S]*?---\n*/, "");
-
-  // Drop specific known import lines we don't want (not all imports)
-  // Keep user-facing code block imports like `import { Button } from "~/components/..."`
   const dropPatterns = [
     /import [^\n]*ComponentPreview[^\n]* from "[^"]+";\n*/g,
-    /import [^\n]* from "@demos\/[^"]+";\n*/g,
-    /import [^\n]* from "@ark-preset\/solid";\n*/g,
+    /import [^\n]* from "@(?:demos|react-demos)\/[^"]+";\n*/g,
+    /import [^\n]* from "@ark-preset\/(?:solid|react)";\n*/g,
   ];
   for (const pattern of dropPatterns) {
     out = out.replace(pattern, "");
   }
-
-  // Replace ComponentPreview blocks with actual demo code
-  out = replaceComponentPreviewWithCode(out, component, demoFiles);
-
+  out = replaceComponentPreviewWithCode(out, demoFiles);
   return out.trimStart();
 }
 
-// ── Configuration ─────────────────────────────────────────────
-const FRAMEWORKS = ["solid"] as const;
-
-/** Read component names from packages/<framework>/src/index.ts exports */
-function discoverComponents(framework: string): string[] {
+function discoverComponents(framework: Framework): string[] {
   const indexPath = path.join(repoRoot, `packages/${framework}/src/index.ts`);
   if (!fs.existsSync(indexPath)) {
     console.error(`  ⚠ Cannot discover components: ${indexPath} not found`);
@@ -126,38 +122,10 @@ function discoverComponents(framework: string): string[] {
   return components.sort();
 }
 
-const RECIPE_SOURCE_BASE = "packages/core/src/recipes";
-const THEME_SOURCE = "packages/core/src/theme.css";
-const TEMPLATES_DIR = path.join(cliRoot, "templates");
-const MANIFEST_FILE = path.join(cliRoot, "component-manifest.json");
-const SOLID_SOURCE_BASE = "packages/solid/src";
-
-// ── Manifest type ──────────────────────────────────────────────
-
-interface ComponentEntry {
-  /** Source files relative to templates/{framework}/ */
-  files: string[];
-  /** Recipe filenames relative to templates/recipes/ */
-  recipes: string[];
-  /** Other component recipes this component imports from @ark-preset/core */
-  recipeDependencies: string[];
-  /** Other framework components this component imports via relative import */
-  componentDependencies: string[];
-}
-
-interface Manifest {
-  version: string;
-  solid: Record<string, ComponentEntry>;
-}
-
-// ── Helpers ────────────────────────────────────────────────────
-
-/** Convert camelCase to kebab-case (e.g. scrollArea → scroll-area) */
 function camelToKebab(name: string): string {
   return name.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
 }
 
-/** Scan imports in a source file to detect cross-dependencies */
 function detectDependencies(
   filePath: string,
   ownComponent?: string,
@@ -170,14 +138,9 @@ function detectDependencies(
 
   try {
     const content = fs.readFileSync(filePath, "utf-8");
-    const lines = content.split("\n");
-
-    for (const line of lines) {
-      // Detect recipe dependencies: import { *Variants } from "@ark-preset/core"
-      // Maps Variants name → recipe file name (e.g., buttonVariants → button)
+    for (const line of content.split("\n")) {
       const uiCoreMatch = line.match(/from\s+['"]@ark-preset\/core['"]/);
       if (uiCoreMatch) {
-        // Extract all imported identifiers
         const imports = line.match(/\{[^}]+\}/);
         if (imports) {
           const names = imports[0]
@@ -186,16 +149,12 @@ function detectDependencies(
             .map((s) => s.trim());
 
           for (const name of names) {
-            // Skip `type` keyword and non-variant imports
             const cleanName = name.replace(/^type\s+/, "").trim();
-            // If it ends with "Variants", it references another component's recipe
             if (/Variants$/i.test(cleanName) && cleanName !== "Variants") {
-              // buttonVariants → button,  ButtonVariants → button
               let compName = cleanName
                 .replace(/Variants$/i, "")
                 .replace(/^[A-Z]/, (c) => c.toLowerCase());
               compName = camelToKebab(compName);
-              // Skip self-references (own component importing its own variants)
               if (compName !== ownComponent) {
                 recipeDeps.add(compName);
               }
@@ -204,18 +163,16 @@ function detectDependencies(
         }
       }
 
-      // Detect component dependencies: import { ... } from "../<component>"
       const relImportMatch = line.match(/from\s+['"]\.\.\/([^'"/]+)['"]/);
       if (relImportMatch) {
         const compName = relImportMatch[1];
-        // Only add if it's a different component, not a utility or shared helper
         if (!compName.startsWith("_") && !compName.includes(".")) {
           componentDeps.add(compName);
         }
       }
     }
   } catch {
-    // File doesn't exist or can't be read — skip
+    // Skip unreadable files
   }
 
   return {
@@ -224,9 +181,8 @@ function detectDependencies(
   };
 }
 
-/** Copy source files to templates directory */
-function copyComponentSource(framework: string, component: string): string[] {
-  const sourceDir = path.join(repoRoot, `${SOLID_SOURCE_BASE}/${component}`);
+function copyComponentSource(framework: Framework, component: string): string[] {
+  const sourceDir = path.join(repoRoot, `packages/${framework}/src/${component}`);
   const targetDir = path.join(TEMPLATES_DIR, framework, component);
   const copiedFiles: string[] = [];
 
@@ -237,76 +193,66 @@ function copyComponentSource(framework: string, component: string): string[] {
 
   fs.ensureDirSync(targetDir);
 
-  // Copy all .tsx files from the component directory
-  const entries = fs.readdirSync(sourceDir);
-  for (const entry of entries) {
+  for (const entry of fs.readdirSync(sourceDir)) {
     if (entry.endsWith(".tsx")) {
       const srcPath = path.join(sourceDir, entry);
       const dstPath = path.join(targetDir, entry);
       fs.copyFileSync(srcPath, dstPath);
       copiedFiles.push(`${framework}/${component}/${entry}`);
-      console.log(`  ✓ Copied template: ${framework}/${component}/${entry}`);
     }
   }
 
   return copiedFiles;
 }
 
-/** Copy recipe files to templates directory */
-function copyRecipe(component: string): boolean {
-  const recipeFile = `${component}.ts`;
-  const sourcePath = path.join(repoRoot, RECIPE_SOURCE_BASE, recipeFile);
-  const targetPath = path.join(TEMPLATES_DIR, "recipes", recipeFile);
+function copyAllRecipes(): Set<string> {
+  const recipesSourceDir = path.join(repoRoot, RECIPE_SOURCE_BASE);
+  const recipesTargetDir = path.join(TEMPLATES_DIR, "recipes");
+  const available = new Set<string>();
 
-  if (!fs.existsSync(sourcePath)) {
-    console.warn(`  ⚠ Recipe not found: ${sourcePath}`);
-    return false;
+  if (!fs.existsSync(recipesSourceDir)) return available;
+
+  fs.ensureDirSync(recipesTargetDir);
+  for (const entry of fs.readdirSync(recipesSourceDir)) {
+    if (entry.endsWith(".ts") && entry !== "index.ts") {
+      fs.copyFileSync(path.join(recipesSourceDir, entry), path.join(recipesTargetDir, entry));
+      available.add(entry);
+    }
   }
-
-  fs.ensureDirSync(path.join(TEMPLATES_DIR, "recipes"));
-  fs.copyFileSync(sourcePath, targetPath);
-  console.log(`  ✓ Copied recipe: recipes/${recipeFile}`);
-  return true;
+  return available;
 }
-
-// ── Main ────────────────────────────────────────────────────────
 
 async function main() {
   console.log("\n📦 Generating component manifest and templates...\n");
 
-  // Clean previous output
   if (fs.existsSync(TEMPLATES_DIR)) {
     fs.rmSync(TEMPLATES_DIR, { recursive: true });
   }
   fs.ensureDirSync(TEMPLATES_DIR);
 
+  const availableRecipes = copyAllRecipes();
+  console.log(`  ✓ Copied ${availableRecipes.size} recipes`);
+
   const manifest: Manifest = {
     version: "1",
     solid: {},
+    react: {},
   };
 
-  // Process each framework
   for (const framework of FRAMEWORKS) {
     const components = discoverComponents(framework);
-    console.log(`\n🔧 Framework: ${framework}`);
+    console.log(`\n🔧 Framework: ${framework} (${components.length} components)`);
 
     for (const component of components) {
-      console.log(`\n  Component: ${component}`);
-
-      // Copy source files
       const files = copyComponentSource(framework, component);
+      const recipeFile = `${component}.ts`;
+      const recipes = availableRecipes.has(recipeFile) ? [recipeFile] : [];
 
-      // Copy recipe
-      const recipes: string[] = [];
-      if (copyRecipe(component)) {
-        recipes.push(`${component}.ts`);
-      }
-
-      // Detect dependencies by scanning ALL copied source files
       const allDeps = {
         recipeDependencies: new Set<string>(),
         componentDependencies: new Set<string>(),
       };
+
       for (const file of files) {
         const templatePath = path.join(TEMPLATES_DIR, file);
         if (fs.existsSync(templatePath)) {
@@ -316,8 +262,7 @@ async function main() {
         }
       }
 
-      // Also scan the recipe file for dependencies
-      const recipePath = path.join(TEMPLATES_DIR, "recipes", `${component}.ts`);
+      const recipePath = path.join(TEMPLATES_DIR, "recipes", recipeFile);
       if (fs.existsSync(recipePath)) {
         const recipeDeps = detectDependencies(recipePath, component);
         recipeDeps.recipeDependencies.forEach((d) => allDeps.recipeDependencies.add(d));
@@ -333,73 +278,56 @@ async function main() {
     }
   }
 
-  // If any componentDependencies reference components not yet in the template set,
-  // warn about it (they'll be missing at CLI runtime)
   for (const framework of FRAMEWORKS) {
     for (const [comp, entry] of Object.entries(manifest[framework])) {
       for (const dep of entry.componentDependencies) {
         if (!manifest[framework][dep]) {
-          console.warn(`  ⚠ ${comp} depends on "${dep}" which is not in the current manifest set`);
+          console.warn(
+            `  ⚠ [${framework}] ${comp} depends on "${dep}" which is missing from manifest`,
+          );
         }
       }
     }
   }
 
-  // Copy usage examples from docs
-  const USAGE_DIR = path.join(TEMPLATES_DIR, "usage-examples");
-  const DOCS_DIR = path.join(repoRoot, "apps", "docs", "src", "content", "docs");
-  if (fs.existsSync(DOCS_DIR)) {
-    fs.ensureDirSync(USAGE_DIR);
+  // Copy usage examples from docs per framework
+  for (const framework of FRAMEWORKS) {
+    const docsDir = path.join(repoRoot, "apps", "docs", "src", "content", framework, "components");
+    const usageDir = path.join(TEMPLATES_DIR, "usage-examples", framework);
+    if (!fs.existsSync(docsDir)) continue;
+
+    fs.ensureDirSync(usageDir);
     let copiedCount = 0;
-    let skippedCount = 0;
-    for (const framework of FRAMEWORKS) {
-      for (const comp of Object.keys(manifest[framework])) {
-        const usageFile = path.join(DOCS_DIR, comp, "usage.mdx");
-        if (fs.existsSync(usageFile)) {
-          const demoFiles = findDemoFiles(comp);
-          const content = fs.readFileSync(usageFile, "utf-8");
-          const processed = processUsageExample(content, comp, demoFiles);
-
-          if (processed.includes("```tsx")) {
-            fs.writeFileSync(path.join(USAGE_DIR, `${comp}.md`), processed, "utf-8");
-            copiedCount++;
-          } else {
-            console.warn(`    ⚠ ${comp}/usage.mdx has no ComponentPreview demos`);
-            fs.writeFileSync(path.join(USAGE_DIR, `${comp}.md`), processed, "utf-8");
-            skippedCount++;
-          }
-        }
+    for (const comp of Object.keys(manifest[framework])) {
+      const usageFile = path.join(docsDir, comp, "usage.mdx");
+      if (fs.existsSync(usageFile)) {
+        const demoFiles = findDemoFiles(framework, comp);
+        const content = fs.readFileSync(usageFile, "utf-8");
+        const processed = processUsageExample(content, demoFiles);
+        fs.writeFileSync(path.join(usageDir, `${comp}.md`), processed, "utf-8");
+        copiedCount++;
       }
     }
-    console.log(`\n  ✓ Copied ${copiedCount} usage examples with demo code`);
-    if (skippedCount > 0) console.log(`  ⚠ ${skippedCount} usage examples skipped (no demos)`);
-  } else {
-    console.warn(`\n  ⚠ Docs not found: ${DOCS_DIR} — usage examples skipped`);
+    console.log(`  ✓ Copied ${copiedCount} ${framework} usage examples`);
   }
 
-  // Copy theme.css
   const themeSourcePath = path.join(repoRoot, THEME_SOURCE);
   if (fs.existsSync(themeSourcePath)) {
     fs.copyFileSync(themeSourcePath, path.join(TEMPLATES_DIR, "theme.css"));
-    console.log("\n  ✓ Copied theme.css");
-  } else {
-    console.warn(`\n  ⚠ theme.css not found: ${themeSourcePath}`);
+    console.log("  ✓ Copied theme.css");
   }
 
-  // Write manifest
   fs.writeFileSync(MANIFEST_FILE, JSON.stringify(manifest, null, 2), "utf-8");
   console.log(`\n📄 Wrote manifest: ${MANIFEST_FILE}`);
 
-  // Summary
-  const totalComponents = Object.keys(manifest.solid).length;
   const totalFiles = fs
     .readdirSync(TEMPLATES_DIR, { recursive: true })
     .filter(
-      (f) => typeof f === "string" && fs.statSync(path.join(TEMPLATES_DIR, f as string)).isFile(),
+      (f) => typeof f === "string" && fs.statSync(path.join(TEMPLATES_DIR, f)).isFile(),
     ).length;
 
   console.log(
-    `\n✅ Done! ${totalComponents} components, ${totalFiles} template files generated.\n`,
+    `\n✅ Done! solid: ${Object.keys(manifest.solid).length}, react: ${Object.keys(manifest.react).length}, ${totalFiles} template files.\n`,
   );
 }
 

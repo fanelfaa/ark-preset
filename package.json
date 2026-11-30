@@ -9,7 +9,7 @@
     "docs:dev": "pnpm --filter docs dev",
     "docs:build": "pnpm --filter docs build",
     "typecheck": "pnpm -r run typecheck",
-    "netlify:build": "pnpm --filter @ark-preset/core build && pnpm --filter @ark-preset/solid build && pnpm --filter docs build",
+    "netlify:build": "pnpm --filter @ark-preset/core build && pnpm --filter @ark-preset/solid build && pnpm --filter @ark-preset/react build && pnpm --filter docs build",
     "postinstall": "lefthook install --force || true",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
@@ -26,6 +26,9 @@
   },
   "packageManager": "pnpm@9.0.0",
   "pnpm": {
+    "overrides": {
+      "@internationalized/date": "3.12.4"
+    },
     "onlyBuiltDependencies": [
       "esbuild",
       "lefthook",

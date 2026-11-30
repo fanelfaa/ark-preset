@@ -1,0 +1,19 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import InputBasicDemo from '@react-demos/input-demo/InputBasicDemo.tsx';
+import InputBasicDemoCode from '@react-demos/input-demo/InputBasicDemo.tsx?code';
+import InputErrorDemo from '@react-demos/input-demo/InputErrorDemo.tsx';
+import InputErrorDemoCode from '@react-demos/input-demo/InputErrorDemo.tsx?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview code={InputBasicDemoCode}>
+  <InputBasicDemo client:load />
+</ComponentPreview>
+
+### Description & Error
+
+<ComponentPreview code={InputErrorDemoCode}>
+  <InputErrorDemo client:load />
+</ComponentPreview>

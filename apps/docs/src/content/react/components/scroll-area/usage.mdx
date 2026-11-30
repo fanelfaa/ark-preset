@@ -1,0 +1,19 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ScrollAreaBasicDemo from '@react-demos/scroll-area-demo/ScrollAreaBasicDemo.tsx';
+import ScrollAreaBasicDemoCode from '@react-demos/scroll-area-demo/ScrollAreaBasicDemo.tsx?code';
+import ScrollAreaHorizontalDemo from '@react-demos/scroll-area-demo/ScrollAreaHorizontalDemo.tsx';
+import ScrollAreaHorizontalDemoCode from '@react-demos/scroll-area-demo/ScrollAreaHorizontalDemo.tsx?code';
+
+## Usage
+
+### Vertical Scroll
+
+<ComponentPreview code={ScrollAreaBasicDemoCode}>
+  <ScrollAreaBasicDemo client:load />
+</ComponentPreview>
+
+### Horizontal Scroll
+
+<ComponentPreview code={ScrollAreaHorizontalDemoCode}>
+  <ScrollAreaHorizontalDemo client:load />
+</ComponentPreview>

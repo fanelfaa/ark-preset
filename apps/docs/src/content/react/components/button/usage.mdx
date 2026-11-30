@@ -1,0 +1,51 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ButtonBasicDemo from '@react-demos/button-demo/ButtonBasicDemo.tsx';
+import ButtonBasicDemoCode from '@react-demos/button-demo/ButtonBasicDemo.tsx?code';
+import ButtonVariantsDemo from '@react-demos/button-demo/ButtonVariantsDemo.tsx';
+import ButtonVariantsDemoCode from '@react-demos/button-demo/ButtonVariantsDemo.tsx?code';
+import ButtonSizesDemo from '@react-demos/button-demo/ButtonSizesDemo.tsx';
+import ButtonSizesDemoCode from '@react-demos/button-demo/ButtonSizesDemo.tsx?code';
+import ButtonDisabledDemo from '@react-demos/button-demo/ButtonDisabledDemo.tsx';
+import ButtonDisabledDemoCode from '@react-demos/button-demo/ButtonDisabledDemo.tsx?code';
+import ButtonLinkDemo from '@react-demos/button-demo/ButtonLinkDemo.tsx';
+import ButtonLinkDemoCode from '@react-demos/button-demo/ButtonLinkDemo.tsx?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview code={ButtonBasicDemoCode}>
+  <ButtonBasicDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the <code>variant</code> prop to change the visual style.
+
+<ComponentPreview code={ButtonVariantsDemoCode}>
+  <ButtonVariantsDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the <code>size</code> prop to change the button size.
+
+<ComponentPreview code={ButtonSizesDemoCode}>
+  <ButtonSizesDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> prop to disable interaction.
+
+<ComponentPreview code={ButtonDisabledDemoCode}>
+  <ButtonDisabledDemo client:load />
+</ComponentPreview>
+
+### Link
+
+Use the <code>buttonVariants</code> helper to style an anchor as a button.
+
+<ComponentPreview code={ButtonLinkDemoCode}>
+  <ButtonLinkDemo client:load />
+</ComponentPreview>

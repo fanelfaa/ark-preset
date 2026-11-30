@@ -1,0 +1,155 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add checkbox -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/checkbox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const checkboxVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-2 data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+    control:
+      "peer size-4 shrink-0 rounded-sm border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:border-primary",
+    indicator: "flex items-center justify-center text-current",
+  },
+});
+
+export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/checkbox/checkbox.base.tsx`:
+
+```tsx
+"use client";
+
+import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
+import { checkboxVariants, labelVariants } from "../recipes/checkbox";
+
+const styles = checkboxVariants();
+
+function CheckboxRoot({ className, ...props }: ArkCheckbox.RootProps) {
+  return <ArkCheckbox.Root className={styles.root({ className })} {...props} />;
+}
+
+function CheckboxRootProvider({ className, ...props }: ArkCheckbox.RootProviderProps) {
+  return <ArkCheckbox.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function CheckboxControl({ className, ...props }: ArkCheckbox.ControlProps) {
+  return <ArkCheckbox.Control className={styles.control({ className })} {...props} />;
+}
+
+function CheckboxLabel({ className, ...props }: ArkCheckbox.LabelProps) {
+  return <ArkCheckbox.Label className={labelVariants({ className })} {...props} />;
+}
+
+function CheckboxIndicator({ className, ...props }: ArkCheckbox.IndicatorProps) {
+  return <ArkCheckbox.Indicator className={styles.indicator({ className })} {...props} />;
+}
+
+export const Checkbox = {
+  Root: CheckboxRoot,
+  RootProvider: CheckboxRootProvider,
+  Control: CheckboxControl,
+  Label: CheckboxLabel,
+  Indicator: CheckboxIndicator,
+  HiddenInput: ArkCheckbox.HiddenInput,
+  Group: ArkCheckbox.Group,
+  GroupProvider: ArkCheckbox.GroupProvider,
+};
+```
+
+`src/components/checkbox/index.tsx`:
+
+```tsx
+"use client";
+
+import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
+import { checkboxVariants, type CheckboxVariants } from "../recipes/checkbox";
+import { Checkbox as CheckboxBase } from "./checkbox.base";
+
+const CheckboxLabel = CheckboxBase.Label;
+
+function CheckboxControl() {
+  return (
+    <>
+      <CheckboxBase.Control>
+        <CheckboxBase.Indicator>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-3.5"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </CheckboxBase.Indicator>
+        <CheckboxBase.Indicator indeterminate>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-3.5"
+          >
+            <path d="M5 12h14" />
+          </svg>
+        </CheckboxBase.Indicator>
+      </CheckboxBase.Control>
+      <CheckboxBase.HiddenInput />
+    </>
+  );
+}
+
+function Checkbox({ className, children, ...props }: ArkCheckbox.RootProps) {
+  return (
+    <CheckboxBase.Root className={className} {...props}>
+      <CheckboxControl />
+      {children}
+    </CheckboxBase.Root>
+  );
+}
+
+function CheckboxRootProvider({ className, children, ...props }: ArkCheckbox.RootProviderProps) {
+  return (
+    <CheckboxBase.RootProvider className={className} {...props}>
+      <CheckboxControl />
+      {children}
+    </CheckboxBase.RootProvider>
+  );
+}
+
+export {
+  Checkbox,
+  CheckboxRootProvider,
+  CheckboxLabel,
+  CheckboxBase,
+  checkboxVariants,
+  type CheckboxVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

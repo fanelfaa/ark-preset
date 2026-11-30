@@ -2,127 +2,128 @@
 
 ## Legend
 
-- **No marker** = Ark UI component (wraps `@ark-ui/solid/*`)
-- **`(shadcn)`** = Pure HTML/CSS component for shadcn parity (no Ark UI equivalent)
+- **Solid**: `@ark-preset/solid` (`@ark-ui/solid/*`)
+- **React**: `@ark-preset/react` (`@ark-ui/react/*`, React 19+)
+- **`(shadcn)`**: Pure HTML/CSS component for shadcn parity (no Ark UI equivalent)
 
-## Implemented (31/88)
+## Implemented Core Set
 
-| Component          | Status  |
-| ------------------ | ------- |
-| [x] accordion      | ✅ Done |
-| [x] alert          | ✅ Done |
-| [x] alert-dialog   | ✅ Done |
-| [x] aspect-ratio   | ✅ Done |
-| [x] button         | ✅ Done |
-| [x] carousel       | ✅ Done |
-| [x] checkbox       | ✅ Done |
-| [x] collapsible    | ✅ Done |
-| [x] combobox       | ✅ Done |
-| [x] date-picker    | ✅ Done |
-| [x] dialog         | ✅ Done |
-| [x] drawer         | ✅ Done |
-| [x] input          | ✅ Done |
-| [x] menu           | ✅ Done |
-| [x] number-input   | ✅ Done |
-| [x] password-input | ✅ Done |
-| [x] pin-input      | ✅ Done |
-| [x] popover        | ✅ Done |
-| [x] radio-group    | ✅ Done |
-| [x] select         | ✅ Done |
-| [x] slider         | ✅ Done |
-| [x] switch         | ✅ Done |
-| [x] tabs           | ✅ Done |
-| [x] toast          | ✅ Done |
-| [x] toggle         | ✅ Done |
-| [x] toggle-group   | ✅ Done |
-| [x] tooltip        | ✅ Done |
+| Component          | Solid   | React          |
+| ------------------ | ------- | -------------- |
+| [x] accordion      | ✅ Done | ⬜ Not started |
+| [x] alert          | ✅ Done | ⬜ Not started |
+| [x] alert-dialog   | ✅ Done | ⬜ Not started |
+| [x] aspect-ratio   | ✅ Done | ⬜ Not started |
+| [x] button         | ✅ Done | ✅ Done        |
+| [x] carousel       | ✅ Done | ⬜ Not started |
+| [x] checkbox       | ✅ Done | ✅ Done        |
+| [x] collapsible    | ✅ Done | ⬜ Not started |
+| [x] combobox       | ✅ Done | ⬜ Not started |
+| [x] date-picker    | ✅ Done | ⬜ Not started |
+| [x] dialog         | ✅ Done | ✅ Done        |
+| [x] drawer         | ✅ Done | ⬜ Not started |
+| [x] input          | ✅ Done | ✅ Done        |
+| [x] menu           | ✅ Done | ⬜ Not started |
+| [x] number-input   | ✅ Done | ⬜ Not started |
+| [x] password-input | ✅ Done | ⬜ Not started |
+| [x] pin-input      | ✅ Done | ⬜ Not started |
+| [x] popover        | ✅ Done | ⬜ Not started |
+| [x] radio-group    | ✅ Done | ⬜ Not started |
+| [x] select         | ✅ Done | ✅ Done        |
+| [x] slider         | ✅ Done | ⬜ Not started |
+| [x] switch         | ✅ Done | ⬜ Not started |
+| [x] tabs           | ✅ Done | ✅ Done        |
+| [x] toast          | ✅ Done | ✅ Done        |
+| [x] toggle         | ✅ Done | ⬜ Not started |
+| [x] toggle-group   | ✅ Done | ⬜ Not started |
+| [x] tooltip        | ✅ Done | ⬜ Not started |
 
-## Not Implemented (62) — 20 Ark UI + 42 shadcn parity
+## Remaining Components & Shadcn Parity
 
 ### High Priority
 
-| Component             | Status  |
-| --------------------- | ------- |
-| [x] Badge (shadcn)    | ✅ Done |
-| [x] Card (shadcn)     | ✅ Done |
-| [x] Skeleton (shadcn) | ✅ Done |
+| Component             | Solid   | React          |
+| --------------------- | ------- | -------------- |
+| [x] Badge (shadcn)    | ✅ Done | ✅ Done        |
+| [x] Card (shadcn)     | ✅ Done | ✅ Done        |
+| [x] Skeleton (shadcn) | ✅ Done | ⬜ Not started |
 
 ### Medium Priority
 
-| Component                 | Status         |
-| ------------------------- | -------------- |
-| [x] avatar                | ✅ Done        |
-| [x] Alert (shadcn)        | ✅ Done        |
-| [x] Alert Dialog (shadcn) | ✅ Done        |
-| [x] Aspect Ratio (shadcn) | ✅ Done        |
-| [x] Breadcrumb (shadcn)   | ✅ Done        |
-| [ ] Button Group (shadcn) | ⬜ Not started |
-| [ ] Empty (shadcn)        | ⬜ Not started |
-| [ ] field                 | ⬜ Not started |
-| [ ] fieldset              | ⬜ Not started |
-| [x] hover-card            | ✅ Done        |
-| [ ] Input Group (shadcn)  | ⬜ Not started |
-| [ ] Kbd (shadcn)          | ⬜ Not started |
-| [ ] Label (shadcn)        | ⬜ Not started |
-| [x] listbox               | ✅ Done        |
-| [x] progress              | ✅ Done        |
-| [x] separator             | ✅ Done        |
-| [x] spinner               | ✅ Done        |
-| [x] rating-group          | ✅ Done        |
-| [x] scroll-area           | ✅ Done        |
-| [x] segment-group         | ✅ Done        |
-| [x] Separator (shadcn)    | ✅ Done        |
-| [x] Spinner (shadcn)      | ✅ Done        |
-| [x] Table (shadcn)        | ✅ Done        |
-| [x] tags-input            | ✅ Done        |
-| [x] textarea              | ✅ Done        |
-| [x] typography            | ✅ Done        |
+| Component                 | Solid          | React          |
+| ------------------------- | -------------- | -------------- |
+| [x] avatar                | ✅ Done        | ⬜ Not started |
+| [x] Alert (shadcn)        | ✅ Done        | ⬜ Not started |
+| [x] Alert Dialog (shadcn) | ✅ Done        | ⬜ Not started |
+| [x] Aspect Ratio (shadcn) | ✅ Done        | ⬜ Not started |
+| [x] Breadcrumb (shadcn)   | ✅ Done        | ⬜ Not started |
+| [ ] Button Group (shadcn) | ⬜ Not started | ⬜ Not started |
+| [ ] Empty (shadcn)        | ⬜ Not started | ⬜ Not started |
+| [ ] field                 | ⬜ Not started | ⬜ Not started |
+| [ ] fieldset              | ⬜ Not started | ⬜ Not started |
+| [x] hover-card            | ✅ Done        | ⬜ Not started |
+| [ ] Input Group (shadcn)  | ⬜ Not started | ⬜ Not started |
+| [ ] Kbd (shadcn)          | ⬜ Not started | ⬜ Not started |
+| [ ] Label (shadcn)        | ⬜ Not started | ⬜ Not started |
+| [x] listbox               | ✅ Done        | ⬜ Not started |
+| [x] progress              | ✅ Done        | ⬜ Not started |
+| [x] separator             | ✅ Done        | ⬜ Not started |
+| [x] spinner               | ✅ Done        | ⬜ Not started |
+| [x] rating-group          | ✅ Done        | ⬜ Not started |
+| [x] scroll-area           | ✅ Done        | ✅ Done        |
+| [x] segment-group         | ✅ Done        | ⬜ Not started |
+| [x] Separator (shadcn)    | ✅ Done        | ⬜ Not started |
+| [x] Spinner (shadcn)      | ✅ Done        | ⬜ Not started |
+| [x] Table (shadcn)        | ✅ Done        | ⬜ Not started |
+| [x] tags-input            | ✅ Done        | ⬜ Not started |
+| [x] textarea              | ✅ Done        | ⬜ Not started |
+| [x] typography            | ✅ Done        | ⬜ Not started |
 
 ### Low Priority
 
-| Component                  | Status         |
-| -------------------------- | -------------- |
-| [ ] angle-slider           | ⬜ Not started |
-| [ ] clipboard              | ⬜ Not started |
-| [x] color-picker           | ✅ Done        |
-| [ ] Command (shadcn)       | ⬜ Not started |
-| [ ] Context Menu (shadcn)  | ⬜ Not started |
-| [ ] download-trigger       | ⬜ Not started |
-| [ ] editable               | ⬜ Not started |
-| [ ] file-upload            | ⬜ Not started |
-| [ ] highlight              | ⬜ Not started |
-| [ ] image-cropper          | ⬜ Not started |
-| [ ] json-tree-view         | ⬜ Not started |
-| [ ] marquee                | ⬜ Not started |
-| [ ] Menubar (shadcn)       | ⬜ Not started |
-| [ ] Native Select (shadcn) | ⬜ Not started |
-| [ ] navigation-menu        | ⬜ Not started |
-| [x] pagination             | ✅ Done        |
-| [ ] qr-code                | ⬜ Not started |
-| [ ] Resizable (shadcn)     | ⬜ Not started |
-| [ ] signature-pad          | ⬜ Not started |
-| [ ] Sidebar (shadcn)       | ⬜ Not started |
-| [ ] splitter               | ⬜ Not started |
-| [ ] steps                  | ⬜ Not started |
-| [ ] swap                   | ⬜ Not started |
-| [ ] timer                  | ⬜ Not started |
-| [ ] tour                   | ⬜ Not started |
-| [ ] tree-view              | ⬜ Not started |
+| Component                  | Solid          | React          |
+| -------------------------- | -------------- | -------------- |
+| [ ] angle-slider           | ⬜ Not started | ⬜ Not started |
+| [ ] clipboard              | ⬜ Not started | ⬜ Not started |
+| [x] color-picker           | ✅ Done        | ⬜ Not started |
+| [ ] Command (shadcn)       | ⬜ Not started | ⬜ Not started |
+| [ ] Context Menu (shadcn)  | ⬜ Not started | ⬜ Not started |
+| [ ] download-trigger       | ⬜ Not started | ⬜ Not started |
+| [ ] editable               | ⬜ Not started | ⬜ Not started |
+| [ ] file-upload            | ⬜ Not started | ⬜ Not started |
+| [ ] highlight              | ⬜ Not started | ⬜ Not started |
+| [ ] image-cropper          | ⬜ Not started | ⬜ Not started |
+| [ ] json-tree-view         | ⬜ Not started | ⬜ Not started |
+| [ ] marquee                | ⬜ Not started | ⬜ Not started |
+| [ ] Menubar (shadcn)       | ⬜ Not started | ⬜ Not started |
+| [ ] Native Select (shadcn) | ⬜ Not started | ⬜ Not started |
+| [ ] navigation-menu        | ⬜ Not started | ⬜ Not started |
+| [x] pagination             | ✅ Done        | ⬜ Not started |
+| [ ] qr-code                | ⬜ Not started | ⬜ Not started |
+| [ ] Resizable (shadcn)     | ⬜ Not started | ⬜ Not started |
+| [ ] signature-pad          | ⬜ Not started | ⬜ Not started |
+| [ ] Sidebar (shadcn)       | ⬜ Not started | ⬜ Not started |
+| [ ] splitter               | ⬜ Not started | ⬜ Not started |
+| [ ] steps                  | ⬜ Not started | ⬜ Not started |
+| [ ] swap                   | ⬜ Not started | ⬜ Not started |
+| [ ] timer                  | ⬜ Not started | ⬜ Not started |
+| [ ] tour                   | ⬜ Not started | ⬜ Not started |
+| [ ] tree-view              | ⬜ Not started | ⬜ Not started |
 
 ### Utilities (May not need implementation)
 
-| Component          | Status         |
-| ------------------ | -------------- |
-| [ ] client-only    | ⬜ Not started |
-| [ ] collection     | ⬜ Not started |
-| [ ] environment    | ⬜ Not started |
-| [ ] floating-panel | ⬜ Not started |
-| [ ] focus-trap     | ⬜ Not started |
-| [ ] format         | ⬜ Not started |
-| [ ] frame          | ⬜ Not started |
-| [ ] locale         | ⬜ Not started |
-| [ ] presence       | ⬜ Not started |
-| [ ] portal         | ⬜ Not started |
+| Component          | Solid          | React          |
+| ------------------ | -------------- | -------------- |
+| [ ] client-only    | ⬜ Not started | ⬜ Not started |
+| [ ] collection     | ⬜ Not started | ⬜ Not started |
+| [ ] environment    | ⬜ Not started | ⬜ Not started |
+| [ ] floating-panel | ⬜ Not started | ⬜ Not started |
+| [ ] focus-trap     | ⬜ Not started | ⬜ Not started |
+| [ ] format         | ⬜ Not started | ⬜ Not started |
+| [ ] frame          | ⬜ Not started | ⬜ Not started |
+| [ ] locale         | ⬜ Not started | ⬜ Not started |
+| [ ] presence       | ⬜ Not started | ⬜ Not started |
+| [ ] portal         | ⬜ Not started | ⬜ Not started |
 
 ### Out of Scope (for reference)
 
@@ -137,4 +138,4 @@
 
 ---
 
-**Progress: 44 of 88 tracked components implemented (50%)**
+**Solid Progress: 46 components implemented** | **React Progress: 10 MVP components implemented**

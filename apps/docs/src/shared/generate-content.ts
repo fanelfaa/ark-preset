@@ -1,64 +1,42 @@
 /**
  * generate-content.ts — Shared installation docs generation logic
- *
- * Used by both the CLI script (scripts/generate-installation.ts) and the
- * Vite plugin (src/plugins/installation-watcher.ts) so the output format
- * stays consistent and changes only need to be made in one place.
- *
- * ## Data flow
- *
- *   packages/core/src/recipes/<component>.ts  ──┐
- *                                                 ├──▶ installation.gen.mdx
- *   packages/solid/src/<component>/**.tsx     ──┘
- *
- * ## Usage
- *
- *   import { generateInstallationContent } from "../shared/generate-content";
- *   const content = generateInstallationContent("button");
- *   if (content) writeFileSync(path, content);
  */
 
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// ── Paths ──────────────────────────────────────────────────────────────
-// Resolved relative to this file's location in apps/docs/src/shared/.
-// PROJECT_ROOT lands at the monorepo root (4 levels up).
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+export const SUPPORTED_FRAMEWORKS = ["solid", "react"] as const;
+export type DocsFramework = (typeof SUPPORTED_FRAMEWORKS)[number];
+
 export const PROJECT_ROOT = resolve(__dirname, "../../../..");
 export const CORE_RECIPES_DIR = resolve(PROJECT_ROOT, "packages/core/src/recipes");
-export const SOLID_COMPONENTS_DIR = resolve(PROJECT_ROOT, "packages/solid/src");
-export const DOCS_DIR = resolve(PROJECT_ROOT, "apps/docs/src/content/solid/components");
 
-// ── Helpers ────────────────────────────────────────────────────────────
+export function getComponentsSourceDir(framework: DocsFramework): string {
+  return resolve(PROJECT_ROOT, `packages/${framework}/src`);
+}
 
-/** Convert camelCase to kebab-case (e.g., "datePicker" → "date-picker"). */
+export function getFrameworkDocsDir(framework: DocsFramework): string {
+  return resolve(PROJECT_ROOT, `apps/docs/src/content/${framework}/components`);
+}
+
+// Legacy exports kept for backward compatibility
+export const SOLID_COMPONENTS_DIR = getComponentsSourceDir("solid");
+export const DOCS_DIR = getFrameworkDocsDir("solid");
+
 function camelToKebab(str: string): string {
   return str.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
-/**
- * Find cross-component dependencies from component source files.
- *
- * Scans for:
- *   - Named imports from @ark-preset/core that are other components' recipes
- *     (e.g., `buttonVariants` → "button", `labelVariants` → "label")
- *   - Relative imports to other component directories
- *     (e.g., `from "../scroll-area"` → "scroll-area")
- *
- * Filters out the component's own recipe imports (self-references).
- */
 export function findDependencies(component: string, files: { content: string }[]): string[] {
   const deps = new Set<string>();
 
   for (const file of files) {
     const content = file.content;
 
-    // 1. Named imports from @ark-preset/core
     const coreImportRe = /import(?:\s+type)?\s*\{([^}]+)\}\s*from\s+["']@ark-preset\/core["']/g;
     let match: RegExpExecArray | null;
     while ((match = coreImportRe.exec(content)) !== null) {
@@ -75,7 +53,6 @@ export function findDependencies(component: string, files: { content: string }[]
       }
     }
 
-    // 2. Relative imports to sibling component dirs
     const relImportRe = /from\s+["']\.\.\/([^/"']+)["']/g;
     while ((match = relImportRe.exec(content)) !== null) {
       deps.add(match[1]);
@@ -85,7 +62,6 @@ export function findDependencies(component: string, files: { content: string }[]
   return [...deps].sort();
 }
 
-/** Read a file, returning null if it doesn't exist or can't be read. */
 export function readFileSafe(filePath: string): string | null {
   try {
     return readFileSync(filePath, "utf-8");
@@ -94,24 +70,15 @@ export function readFileSafe(filePath: string): string | null {
   }
 }
 
-/**
- * Read all source files for a component from packages/solid/src/.
- *
- * Supports two layouts:
- *   1. Directory-based: packages/solid/src/<component>/*.tsx
- *   2. Flat file (legacy): packages/solid/src/<component>.tsx
- *
- * Sorting: index.tsx always comes last so the entry point appears at the
- * bottom of the docs page, after any .base.tsx or helper files.
- */
 export function getComponentSourceFiles(
   component: string,
+  framework: DocsFramework = "solid",
 ): { filePath: string; label: string; content: string }[] {
-  const dirPath = resolve(SOLID_COMPONENTS_DIR, component);
+  const sourceDir = getComponentsSourceDir(framework);
+  const dirPath = resolve(sourceDir, component);
 
   if (!existsSync(dirPath)) {
-    // Try flat file (legacy pattern)
-    const flatPath = resolve(SOLID_COMPONENTS_DIR, `${component}.tsx`);
+    const flatPath = resolve(sourceDir, `${component}.tsx`);
     if (existsSync(flatPath)) {
       const content = readFileSync(flatPath, "utf-8");
       return [{ filePath: flatPath, label: `src/components/${component}.tsx`, content }];
@@ -123,7 +90,6 @@ export function getComponentSourceFiles(
   const tsxFiles = entries
     .filter((e) => e.isFile() && e.name.endsWith(".tsx"))
     .sort((a, b) => {
-      // index.tsx last, everything else alphabetical
       if (a.name === "index.tsx") return 1;
       if (b.name === "index.tsx") return -1;
       return a.name.localeCompare(b.name);
@@ -141,61 +107,49 @@ export function getComponentSourceFiles(
   });
 }
 
-// ── Markdown generation ────────────────────────────────────────────────
+function formatComponentCode(content: string, component: string): string {
+  return content
+    .replace(/from\s+["']@ark-preset\/core["']/g, `from "../recipes/${component}"`)
+    .trimEnd();
+}
 
-/**
- * Generate the full installation.gen.mdx content for one component.
- *
- * Sections:
- *   1. Installation heading
- *   2. CLI command block (npx @ark-preset/cli)
- *   3. Manual install heading
- *   4. Recipe code block (from packages/core/src/recipes/)
- *   5. Component source code block(s) (from packages/solid/src/)
- *   6. Tailwind CSS variables reminder note
- *
- * Returns null if the recipe or component source can't be found.
- */
-export function generateInstallationContent(component: string): string | null {
+export function generateInstallationContent(
+  component: string,
+  framework: DocsFramework = "solid",
+): string | null {
   const recipePath = resolve(CORE_RECIPES_DIR, `${component}.ts`);
   const recipeContent = readFileSafe(recipePath);
   if (!recipeContent) return null;
 
-  const componentFiles = getComponentSourceFiles(component);
-
+  const componentFiles = getComponentSourceFiles(component, framework);
+  const docsDir = getFrameworkDocsDir(framework);
   const sections: string[] = [];
 
-  // ── CLI ────────────────────────────────────────────────────────────
   sections.push("## Installation\n");
   sections.push("### CLI\n");
   sections.push("Run the following command to add the component to your project:\n");
   sections.push("```bash");
-  sections.push(`npx @ark-preset/cli@latest add ${component}`);
+  sections.push(
+    framework === "react"
+      ? `npx @ark-preset/cli@latest add ${component} -f react`
+      : `npx @ark-preset/cli@latest add ${component}`,
+  );
   sections.push("```\n");
 
-  // ── Manual ─────────────────────────────────────────────────────────
   sections.push("### Manual\n");
-
-  // Recipe code block
   sections.push(`Create the recipe file at \`src/components/recipes/${component}.ts\`:\n`);
   sections.push("```ts");
   sections.push(recipeContent.trimEnd());
   sections.push("```\n");
 
-  // Component code block(s) — skip for recipe-only components (no Solid source)
   if (componentFiles.length === 1) {
     const file = componentFiles[0];
     sections.push(`Create the component file at \`${file.label}\`:\n`);
     const ext = extname(file.label);
     sections.push("```" + ext.slice(1));
-    sections.push(
-      file.content
-        .replace(/from\s+["']@ark-preset\/core["']/g, `from "../recipes/${component}"`)
-        .trimEnd(),
-    );
+    sections.push(formatComponentCode(file.content, component));
     sections.push("```\n");
   } else if (componentFiles.length > 1) {
-    // Multi-file: detect the .base.tsx + index.tsx pattern for terser headings
     const hasBaseAndIndex =
       componentFiles.some((f) => f.label.endsWith(".base.tsx")) &&
       componentFiles.some((f) => f.label.endsWith("index.tsx"));
@@ -212,28 +166,22 @@ export function generateInstallationContent(component: string): string | null {
       }
       const ext = extname(file.label);
       sections.push("```" + ext.slice(1));
-      sections.push(
-        file.content
-          .replace(/from\s+["']@ark-preset\/core["']/g, `from "../recipes/${component}"`)
-          .trimEnd(),
-      );
+      sections.push(formatComponentCode(file.content, component));
       sections.push("```\n");
     }
   }
 
-  // ── Tailwind reminder ──────────────────────────────────────────────
   sections.push(
     "> **Note:** Make sure your project has the Tailwind CSS theme variables set up " +
       "(`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the " +
       "utility classes to match your design system.\n",
   );
 
-  // ── Dependencies (bottom of manual section) ────────────────────────
   const deps = findDependencies(component, componentFiles);
   if (deps.length > 0) {
     const depLinks = deps
-      .filter((d) => existsSync(resolve(DOCS_DIR, d)))
-      .map((d) => `[${d}](/docs/components/${d})`)
+      .filter((d) => existsSync(resolve(docsDir, d)))
+      .map((d) => `[${d}](/${framework}/components/${d})`)
       .join(", ");
     if (depLinks) {
       sections.push(
@@ -247,12 +195,10 @@ export function generateInstallationContent(component: string): string | null {
   return sections.join("\n");
 }
 
-/**
- * Discover components that have docs dirs AND a recipe file in packages/core.
- */
-export function discoverComponents(): string[] {
-  if (!existsSync(DOCS_DIR)) return [];
-  return readdirSync(DOCS_DIR, { withFileTypes: true })
+export function discoverComponents(framework: DocsFramework = "solid"): string[] {
+  const docsDir = getFrameworkDocsDir(framework);
+  if (!existsSync(docsDir)) return [];
+  return readdirSync(docsDir, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
     .filter((name) => existsSync(resolve(CORE_RECIPES_DIR, `${name}.ts`)));

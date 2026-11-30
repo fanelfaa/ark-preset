@@ -2,6 +2,7 @@ language: typescript
 layer: application
 stack: frontend
 dependsOn:
+  - react
   - solid
 
 tasks:
