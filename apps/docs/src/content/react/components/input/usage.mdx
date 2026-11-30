@@ -1,18 +1,33 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import InputBasicDemo from '@react-demos/input-demo/InputBasicDemo.tsx';
 import InputBasicDemoCode from '@react-demos/input-demo/InputBasicDemo.tsx?code';
+import InputDescriptionDemo from '@react-demos/input-demo/InputDescriptionDemo.tsx';
+import InputDescriptionDemoCode from '@react-demos/input-demo/InputDescriptionDemo.tsx?code';
 import InputErrorDemo from '@react-demos/input-demo/InputErrorDemo.tsx';
 import InputErrorDemoCode from '@react-demos/input-demo/InputErrorDemo.tsx?code';
 
 ## Usage
 
+
 ### Basic Usage
+
+A basic text input field.
 
 <ComponentPreview code={InputBasicDemoCode}>
   <InputBasicDemo client:load />
 </ComponentPreview>
 
-### Description & Error
+### With Description
+
+Add a helper description below the input using the `description` prop.
+
+<ComponentPreview code={InputDescriptionDemoCode}>
+  <InputDescriptionDemo client:load />
+</ComponentPreview>
+
+### With Error State
+
+Display an error message below the input using the `error` prop.
 
 <ComponentPreview code={InputErrorDemoCode}>
   <InputErrorDemo client:load />

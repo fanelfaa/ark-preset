@@ -3,10 +3,22 @@ import { Button } from "@ark-preset/react";
 
 export default function ButtonDisabledDemo() {
   return (
-    <div className="flex gap-2">
-      <Button disabled>Disabled</Button>
+    <div className="flex flex-wrap gap-4">
+      <Button disabled>Default</Button>
+      <Button variant="secondary" disabled>
+        Secondary
+      </Button>
+      <Button variant="destructive" disabled>
+        Destructive
+      </Button>
       <Button variant="outline" disabled>
-        Outline Disabled
+        Outline
+      </Button>
+      <Button variant="ghost" disabled>
+        Ghost
+      </Button>
+      <Button variant="link" disabled>
+        Link
       </Button>
     </div>
   );

@@ -1,27 +1,28 @@
 /** @jsxImportSource react */
 import {
-  Button,
   Dialog,
-  DialogCloseTrigger,
+  DialogTrigger,
   DialogContent,
-  DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
+  DialogDescription,
+  DialogFooter,
+  DialogCloseTrigger,
+  Button,
 } from "@ark-preset/react";
 
 export default function DialogBasicDemo() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button>About Ark Preset</Button>
+        <Button>About Ark UI</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>About Ark Preset</DialogTitle>
+          <DialogTitle>About Ark UI</DialogTitle>
           <DialogDescription>
-            Ark Preset pairs Ark UI React primitives with tailwind-variants recipes.
+            Ark UI is a headless, accessible component library that works with Solid, Vue, and
+            React.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

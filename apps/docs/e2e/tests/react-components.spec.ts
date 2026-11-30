@@ -37,12 +37,12 @@ test.describe("React Docs Islands", () => {
     await page.goto("/react/components/dialog");
     await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
 
-    const openBtn = page.getByRole("button", { name: "About Ark Preset" }).first();
+    const openBtn = page.getByRole("button", { name: "About Ark UI" }).first();
     await openBtn.click();
 
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText("Ark Preset pairs Ark UI React primitives");
+    await expect(dialog).toContainText("Ark UI is a headless, accessible component library");
 
     await dialog.getByRole("button", { name: "Close", exact: true }).first().click();
     await expect(dialog).toBeHidden();
@@ -69,7 +69,7 @@ test.describe("React Docs Islands", () => {
     await passwordTab.click();
     await expect(passwordTab).toHaveAttribute("aria-selected", "true");
     await expect(
-      page.getByText("Update your password and security settings.").first(),
+      page.getByText("Change your password here. After saving, you'll be logged out.").first(),
     ).toBeVisible();
   });
 
@@ -77,7 +77,7 @@ test.describe("React Docs Islands", () => {
     await page.goto("/react/components/toast");
 
     await page.getByRole("button", { name: "Show Toast" }).first().click();
-    await expect(page.getByText("Changes stored.").first()).toBeVisible();
+    await expect(page.getByText("World").first()).toBeVisible();
   });
 
   test("React Checkbox demo toggles checked state", async ({ page }) => {

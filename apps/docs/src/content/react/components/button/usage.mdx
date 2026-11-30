@@ -7,10 +7,15 @@ import ButtonSizesDemo from '@react-demos/button-demo/ButtonSizesDemo.tsx';
 import ButtonSizesDemoCode from '@react-demos/button-demo/ButtonSizesDemo.tsx?code';
 import ButtonDisabledDemo from '@react-demos/button-demo/ButtonDisabledDemo.tsx';
 import ButtonDisabledDemoCode from '@react-demos/button-demo/ButtonDisabledDemo.tsx?code';
+import ButtonIconsDemo from '@react-demos/button-demo/ButtonIconsDemo.tsx';
+import ButtonIconsDemoCode from '@react-demos/button-demo/ButtonIconsDemo.tsx?code';
+import ButtonSpinnerDemo from '@react-demos/button-demo/ButtonSpinnerDemo.tsx';
+import ButtonSpinnerDemoCode from '@react-demos/button-demo/ButtonSpinnerDemo.tsx?code';
 import ButtonLinkDemo from '@react-demos/button-demo/ButtonLinkDemo.tsx';
 import ButtonLinkDemoCode from '@react-demos/button-demo/ButtonLinkDemo.tsx?code';
 
 ## Usage
+
 
 ### Basic Usage
 
@@ -42,9 +47,21 @@ Add the <code>disabled</code> prop to disable interaction.
   <ButtonDisabledDemo client:load />
 </ComponentPreview>
 
+### With Icon
+
+<ComponentPreview code={ButtonIconsDemoCode}>
+  <ButtonIconsDemo client:load />
+</ComponentPreview>
+
+### Spinner
+
+<ComponentPreview code={ButtonSpinnerDemoCode}>
+  <ButtonSpinnerDemo client:load />
+</ComponentPreview>
+
 ### Link
 
-Use the <code>buttonVariants</code> helper to style an anchor as a button.
+Use the <code>buttonVariants</code> helper to render a link that looks like a button.
 
 <ComponentPreview code={ButtonLinkDemoCode}>
   <ButtonLinkDemo client:load />

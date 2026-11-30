@@ -1,6 +1,6 @@
 /** @jsxImportSource react */
 import { createListCollection } from "@ark-ui/react/select";
-import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger } from "@ark-preset/react";
+import { Select, SelectLabel, SelectTrigger, SelectContent, SelectItem } from "@ark-preset/react";
 
 const frameworks = createListCollection({
   items: [
@@ -13,7 +13,7 @@ const frameworks = createListCollection({
 
 export default function SelectBasicDemo() {
   return (
-    <div className="w-full max-w-xs">
+    <div>
       <Select collection={frameworks}>
         <SelectLabel>Framework</SelectLabel>
         <SelectTrigger placeholder="Select a framework" />

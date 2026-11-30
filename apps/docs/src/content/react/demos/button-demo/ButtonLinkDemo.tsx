@@ -3,8 +3,10 @@ import { buttonVariants } from "@ark-preset/react";
 
 export default function ButtonLinkDemo() {
   return (
-    <a href="/react/components/badge" className={buttonVariants({ variant: "outline" })}>
-      Go to Badge
-    </a>
+    <div className="flex flex-wrap gap-4">
+      <a className={buttonVariants({ variant: "link" })} href="#">
+        Click here
+      </a>
+    </div>
   );
 }

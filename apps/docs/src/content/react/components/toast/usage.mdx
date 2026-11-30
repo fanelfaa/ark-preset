@@ -1,10 +1,13 @@
-import ComponentPreview from '../../../../components/ComponentPreview.astro';
-import ToastBasicDemo from '@react-demos/toast-demo/ToastBasicDemo.tsx';
-import ToastBasicDemoCode from '@react-demos/toast-demo/ToastBasicDemo.tsx?code';
-import ToastVariantsDemo from '@react-demos/toast-demo/ToastVariantsDemo.tsx';
-import ToastVariantsDemoCode from '@react-demos/toast-demo/ToastVariantsDemo.tsx?code';
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import ToastBasicDemo from "@react-demos/toast-demo/ToastBasicDemo.tsx";
+import ToastBasicDemoCode from "@react-demos/toast-demo/ToastBasicDemo.tsx?code";
+import ToastActionDemo from "@react-demos/toast-demo/ToastActionDemo.tsx";
+import ToastActionDemoCode from "@react-demos/toast-demo/ToastActionDemo.tsx?code";
+import ToastVariantsDemo from "@react-demos/toast-demo/ToastVariantsDemo.tsx";
+import ToastVariantsDemoCode from "@react-demos/toast-demo/ToastVariantsDemo.tsx?code";
 
 ## Usage
+
 
 ### Basic Usage
 
@@ -12,8 +15,26 @@ import ToastVariantsDemoCode from '@react-demos/toast-demo/ToastVariantsDemo.tsx
   <ToastBasicDemo client:load />
 </ComponentPreview>
 
+### With Action
+
+Add an action button to the toast using the <code>action</code> property.
+
+<ComponentPreview code={ToastActionDemoCode}>
+  <ToastActionDemo client:load />
+</ComponentPreview>
+
 ### Variants
+
+Use the `type` property to change the visual style.
 
 <ComponentPreview code={ToastVariantsDemoCode}>
   <ToastVariantsDemo client:load />
 </ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `ToastBase`:
+
+```tsx
+import { ToastBase } from "~/components/ui";
+```

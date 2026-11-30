@@ -3,7 +3,7 @@ import { Badge } from "@ark-preset/react";
 
 export default function BadgeVariantsDemo() {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap items-center gap-4">
       <Badge variant="default">Default</Badge>
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="destructive">Destructive</Badge>

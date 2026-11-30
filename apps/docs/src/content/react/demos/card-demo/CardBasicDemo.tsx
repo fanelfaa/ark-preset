@@ -1,29 +1,25 @@
 /** @jsxImportSource react */
 import {
-  Button,
   Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
 } from "@ark-preset/react";
 
 export default function CardBasicDemo() {
   return (
-    <Card className="w-full max-w-sm">
+    <Card>
       <CardHeader>
-        <CardTitle>Create project</CardTitle>
-        <CardDescription>Deploy your new React application in one click.</CardDescription>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>Card Description</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">
-          Select a preset and configure your workspace.
-        </p>
+        <p>Content</p>
       </CardContent>
-      <CardFooter className="justify-between">
-        <Button variant="outline">Cancel</Button>
-        <Button>Deploy</Button>
+      <CardFooter>
+        <p>Footer</p>
       </CardFooter>
     </Card>
   );

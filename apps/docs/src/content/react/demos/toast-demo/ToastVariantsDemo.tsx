@@ -2,23 +2,64 @@
 import { Button, createToaster, Toaster } from "@ark-preset/react";
 
 const toaster = createToaster({
-  placement: "bottom-end",
+  placement: "bottom",
 });
 
 export default function ToastVariantsDemo() {
   return (
     <div className="flex flex-wrap gap-2">
       <Button
-        variant="outline"
         onClick={() =>
-          toaster.success({ title: "Success", description: "Deployed to production." })
+          toaster.create({ title: "Default toast", description: "This is a default message" })
+        }
+      >
+        Default
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toaster.create({
+            title: "Info toast",
+            description: "This is an info message",
+            type: "info",
+          })
+        }
+      >
+        Info
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toaster.create({
+            title: "Success toast",
+            description: "Operation completed!",
+            type: "success",
+          })
         }
       >
         Success
       </Button>
       <Button
+        variant="outline"
+        onClick={() =>
+          toaster.create({
+            title: "Warning toast",
+            description: "Please check this",
+            type: "warning",
+          })
+        }
+      >
+        Warning
+      </Button>
+      <Button
         variant="destructive"
-        onClick={() => toaster.error({ title: "Error", description: "Something went wrong." })}
+        onClick={() =>
+          toaster.create({
+            title: "Error toast",
+            description: "Something went wrong",
+            type: "error",
+          })
+        }
       >
         Error
       </Button>

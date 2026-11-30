@@ -8,7 +8,7 @@ const toaster = createToaster({
 export default function ToastBasicDemo() {
   return (
     <div>
-      <Button onClick={() => toaster.create({ title: "Saved", description: "Changes stored." })}>
+      <Button onClick={() => toaster.create({ title: "Hello", description: "World" })}>
         Show Toast
       </Button>
       <Toaster toaster={toaster} />
