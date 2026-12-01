@@ -1,0 +1,57 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add badge -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/badge.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const badgeVariants = tv({
+  base: "inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 [a&]:cursor-pointer",
+  variants: {
+    variant: {
+      default: "bg-primary text-primary-foreground hover:bg-primary/90",
+      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90",
+      destructive:
+        "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 hover:border-destructive/30 dark:bg-destructive/20 dark:text-destructive-foreground dark:border-destructive/50 dark:focus-visible:ring-destructive/50",
+      outline: "border-border text-foreground hover:bg-accent hover:text-accent-foreground",
+      ghost: "hover:bg-accent hover:text-accent-foreground",
+      link: "text-primary underline-offset-4 hover:underline",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+export type BadgeVariants = VariantProps<typeof badgeVariants>;
+```
+
+Create the component file at `src/components/badge/index.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import { ark } from "@ark-ui/react/factory";
+import { badgeVariants, type BadgeVariants } from "../recipes/badge";
+
+export type BadgeProps = ComponentProps<typeof ark.span> & BadgeVariants;
+
+function Badge({ className, variant, ...props }: BadgeProps) {
+  return <ark.span className={badgeVariants({ variant, className })} {...props} />;
+}
+
+export { Badge, badgeVariants, type BadgeVariants };
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

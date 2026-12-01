@@ -1,0 +1,118 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add switch -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/switch.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const switchVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-2 data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+    control:
+      "inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+    thumb:
+      "pointer-events-none block size-4 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0",
+  },
+});
+
+export type SwitchVariants = VariantProps<typeof switchVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/switch/switch.base.tsx`:
+
+```tsx
+"use client";
+
+import { Switch as ArkSwitch } from "@ark-ui/react/switch";
+import { switchVariants, labelVariants } from "../recipes/switch";
+
+const styles = switchVariants();
+
+function SwitchRoot({ className, ...props }: ArkSwitch.RootProps) {
+  return <ArkSwitch.Root className={styles.root({ className })} {...props} />;
+}
+
+function SwitchRootProvider({ className, ...props }: ArkSwitch.RootProviderProps) {
+  return <ArkSwitch.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function SwitchControl({ className, ...props }: ArkSwitch.ControlProps) {
+  return <ArkSwitch.Control className={styles.control({ className })} {...props} />;
+}
+
+function SwitchThumb({ className, ...props }: ArkSwitch.ThumbProps) {
+  return <ArkSwitch.Thumb className={styles.thumb({ className })} {...props} />;
+}
+
+function SwitchLabel({ className, ...props }: ArkSwitch.LabelProps) {
+  return <ArkSwitch.Label className={labelVariants({ className })} {...props} />;
+}
+
+const SwitchHiddenInput = ArkSwitch.HiddenInput;
+
+export const Switch = {
+  Root: SwitchRoot,
+  RootProvider: SwitchRootProvider,
+  Control: SwitchControl,
+  Thumb: SwitchThumb,
+  Label: SwitchLabel,
+  HiddenInput: SwitchHiddenInput,
+};
+```
+
+`src/components/switch/index.tsx`:
+
+```tsx
+"use client";
+
+import { Switch as ArkSwitch } from "@ark-ui/react/switch";
+import { switchVariants, type SwitchVariants } from "../recipes/switch";
+import { Switch as SwitchBase } from "./switch.base";
+
+function SwitchControl() {
+  return (
+    <>
+      <SwitchBase.Control>
+        <SwitchBase.Thumb />
+      </SwitchBase.Control>
+      <SwitchBase.HiddenInput />
+    </>
+  );
+}
+
+const SwitchLabel = SwitchBase.Label;
+
+function Switch({ className, children, ...props }: ArkSwitch.RootProps) {
+  return (
+    <SwitchBase.Root className={className} {...props}>
+      <SwitchControl />
+      {children}
+    </SwitchBase.Root>
+  );
+}
+
+function SwitchRootProvider({ className, children, ...props }: ArkSwitch.RootProviderProps) {
+  return (
+    <SwitchBase.RootProvider className={className} {...props}>
+      <SwitchControl />
+      {children}
+    </SwitchBase.RootProvider>
+  );
+}
+
+export { Switch, SwitchRootProvider, SwitchLabel, SwitchBase, switchVariants, type SwitchVariants };
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

@@ -1,0 +1,63 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ToggleBasicDemo from '@react-demos/toggle-demo/ToggleBasicDemo.tsx';
+import ToggleBasicDemoCode from '@react-demos/toggle-demo/ToggleBasicDemo.tsx?code';
+import ToggleDefaultPressedDemo from '@react-demos/toggle-demo/ToggleDefaultPressedDemo.tsx';
+import ToggleDefaultPressedDemoCode from '@react-demos/toggle-demo/ToggleDefaultPressedDemo.tsx?code';
+import ToggleControlledDemo from '@react-demos/toggle-demo/ToggleControlledDemo.tsx';
+import ToggleControlledDemoCode from '@react-demos/toggle-demo/ToggleControlledDemo.tsx?code';
+import ToggleDisabledDemo from '@react-demos/toggle-demo/ToggleDisabledDemo.tsx';
+import ToggleDisabledDemoCode from '@react-demos/toggle-demo/ToggleDisabledDemo.tsx?code';
+import ToggleIndicatorDemo from '@react-demos/toggle-demo/ToggleIndicatorDemo.tsx';
+import ToggleIndicatorDemoCode from '@react-demos/toggle-demo/ToggleIndicatorDemo.tsx?code';
+import ToggleSizesDemo from '@react-demos/toggle-demo/ToggleSizesDemo.tsx';
+import ToggleSizesDemoCode from '@react-demos/toggle-demo/ToggleSizesDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={ToggleBasicDemoCode}>
+  <ToggleBasicDemo client:load />
+</ComponentPreview>
+
+### Default Pressed
+
+Use the <code>defaultPressed</code> prop to set the initial pressed state.
+
+<ComponentPreview code={ToggleDefaultPressedDemoCode}>
+  <ToggleDefaultPressedDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Control the pressed state programmatically using <code>pressed</code> and <code>onPressedChange</code>.
+
+<ComponentPreview code={ToggleControlledDemoCode}>
+  <ToggleControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> prop to disable interaction.
+
+<ComponentPreview code={ToggleDisabledDemoCode}>
+  <ToggleDisabledDemo client:load />
+</ComponentPreview>
+
+### With Indicator
+
+`ToggleIndicator` renders different content based on the toggle state — the `fallback` is shown when off, and the children are shown when on.
+
+<ComponentPreview code={ToggleIndicatorDemoCode}>
+  <ToggleIndicatorDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the `size` prop to change the toggle size.
+
+<ComponentPreview code={ToggleSizesDemoCode}>
+  <ToggleSizesDemo client:load />
+</ComponentPreview>

@@ -1,11 +1,8 @@
 /**
  * ark-preset MCP Server
  *
- * Provides MCP tools for AI agents to interact with the ark-preset component library.
- * Serves as a bridge between AI coding agents and the component scaffolding system.
- *
- * Can be invoked via: npx @ark-preset/cli@latest mcp
- * Or configured directly as an MCP server in client configs.
+ * Provides MCP tools for AI agents to interact with the ark-preset component library
+ * across supported frameworks (Solid.js and React).
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -13,55 +10,29 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import fs from "fs-extra";
 import path from "path";
-import { fileURLToPath } from "url";
+import {
+  getAvailableFrameworks,
+  getFrameworkManifest,
+  getManifestPaths,
+  installComponentFiles,
+  loadManifest,
+  resolveWithDependencies,
+  SUPPORTED_FRAMEWORKS,
+  type Framework,
+} from "../shared/manifest.js";
 
-// ── Path Resolution ───────────────────────────────────────────────
+const {
+  packageRoot: PACKAGE_ROOT,
+  manifestPath: MANIFEST_PATH,
+  templatesDir: TEMPLATES_DIR,
+  recipesDir: RECIPES_DIR,
+} = getManifestPaths();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-function findPackageRoot(): string {
-  let dir = __dirname;
-  while (true) {
-    if (fs.existsSync(path.join(dir, "component-manifest.json"))) {
-      return dir;
-    }
-    const parent = path.resolve(dir, "..");
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return __dirname;
-}
-
-const PACKAGE_ROOT = findPackageRoot();
-const MANIFEST_PATH = path.join(PACKAGE_ROOT, "component-manifest.json");
-const TEMPLATES_DIR = path.join(PACKAGE_ROOT, "templates");
-const RECIPES_DIR = path.join(TEMPLATES_DIR, "recipes");
-
-// ── Types ─────────────────────────────────────────────────────────
-
-interface ComponentEntry {
-  files: string[];
-  recipes: string[];
-  recipeDependencies: string[];
-  componentDependencies: string[];
-}
-
-interface Manifest {
-  version: string;
-  solid: Record<string, ComponentEntry>;
-}
-
-// ── Manifest Loading ──────────────────────────────────────────────
-
-function loadManifest(): Manifest | null {
-  if (!fs.existsSync(MANIFEST_PATH)) return null;
-  try {
-    return JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8")) as Manifest;
-  } catch {
-    return null;
-  }
-}
+const frameworkSchema = z
+  .enum(SUPPORTED_FRAMEWORKS)
+  .optional()
+  .default("solid")
+  .describe("Target framework: solid or react");
 
 function readFileSafe(filePath: string): string | null {
   try {
@@ -86,8 +57,6 @@ function getPackageVersion(): string {
   return "0.1.0";
 }
 
-// ── Data Building ─────────────────────────────────────────────────
-
 interface ComponentInfo {
   name: string;
   hasRecipe: boolean;
@@ -98,36 +67,35 @@ interface ComponentInfo {
   recipePath: string | null;
 }
 
-function buildComponentsList(): ComponentInfo[] {
-  const manifest = loadManifest();
+function buildComponentsList(framework: Framework): ComponentInfo[] {
+  const manifest = loadManifest(MANIFEST_PATH);
   if (!manifest) return [];
+  const fwManifest = getFrameworkManifest(manifest, framework);
+  if (!fwManifest) return [];
 
   const components: ComponentInfo[] = [];
 
-  for (const [name, entry] of Object.entries(manifest.solid)) {
-    const recipeFile = `${name}.ts`;
-    const recipePath = path.join(RECIPES_DIR, recipeFile);
+  for (const [name, entry] of Object.entries(fwManifest)) {
+    const recipePath = path.join(RECIPES_DIR, `${name}.ts`);
+    const hasRecipe = fs.existsSync(recipePath);
 
     components.push({
       name,
-      hasRecipe: fs.existsSync(recipePath),
+      hasRecipe,
       hasWrapper: entry.files.length > 0,
       recipeDependencies: entry.recipeDependencies,
       componentDependencies: entry.componentDependencies,
       templateFiles: entry.files,
-      recipePath: fs.existsSync(recipePath) ? recipePath : null,
+      recipePath: hasRecipe ? recipePath : null,
     });
   }
 
   return components.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function getComponentByName(name: string): ComponentInfo | null {
-  const components = buildComponentsList();
-  return components.find((c) => c.name === name) ?? null;
+function getComponentByName(name: string, framework: Framework): ComponentInfo | null {
+  return buildComponentsList(framework).find((c) => c.name === name) ?? null;
 }
-
-// ── MCP Server ────────────────────────────────────────────────────
 
 export async function createServer(): Promise<McpServer> {
   const version = getPackageVersion();
@@ -142,18 +110,18 @@ export async function createServer(): Promise<McpServer> {
       },
       instructions: `# ark-preset MCP Server
 
-Ark Preset is an opinionated UI component library built on Ark UI primitives with tailwind-variants styling for Solid.js projects.
+Ark Preset is an opinionated UI component library built on Ark UI primitives with tailwind-variants styling for Solid.js and React projects.
 
 ## Key Concepts
 
 - **Component**: A UI component (e.g., "button", "dialog", "select")
 - **Recipe**: A tailwind-variants (tv()) styling definition that defines variants and slots
-- **Wrapper**: A Solid.js component that wraps an Ark UI primitive with the recipe styling
-- **Dependencies**: Components can depend on other components' recipes (e.g., alert-dialog depends on button)
+- **Wrapper**: A Solid.js or React component that wraps an Ark UI primitive with the recipe styling
+- **Dependencies**: Components can depend on other components' recipes or components (e.g., select depends on scroll-area)
 
 ## Workflow
 
-1. Use \`ark_preset_list_components\` to discover available components
+1. Use \`ark_preset_list_components\` to discover available components for a framework
 2. Use \`ark_preset_get_component\` to inspect a component's details
 3. Use \`ark_preset_add_component\` to generate component files into your project
 4. Use \`ark_preset_get_recipe\` to view the raw styling recipe source
@@ -161,17 +129,12 @@ Ark Preset is an opinionated UI component library built on Ark UI primitives wit
     },
   );
 
-  // ── Tool: list_components ──────────────────────────────────────
-
   server.registerTool(
     "ark_preset_list_components",
     {
-      description: `List all available ark-preset components with their implementation status.
-
-Returns a complete inventory of components sorted by name, showing which have recipe stylings, Solid.js wrappers, and dependency relationships.
-
-Use this first to discover what's available, then use ark_preset_get_component for details on a specific component.`,
+      description: "List all available ark-preset components for a framework with their status.",
       inputSchema: {
+        framework: frameworkSchema,
         filter: z
           .enum(["all", "done", "pending"])
           .optional()
@@ -180,7 +143,8 @@ Use this first to discover what's available, then use ark_preset_get_component f
       },
     },
     async (args) => {
-      const components = buildComponentsList();
+      const framework = (args.framework ?? "solid") as Framework;
+      const components = buildComponentsList(framework);
       const filter = args.filter ?? "all";
 
       const filtered = components.filter((c) => {
@@ -204,7 +168,7 @@ Use this first to discover what's available, then use ark_preset_get_component f
           {
             type: "text",
             text:
-              `Total: ${filtered.length}/${components.length} components` +
+              `Total: ${filtered.length}/${components.length} components (framework: ${framework})` +
               (filter !== "all" ? ` (filter: ${filter})` : "") +
               "\n\n" +
               lines.join("\n"),
@@ -214,33 +178,30 @@ Use this first to discover what's available, then use ark_preset_get_component f
     },
   );
 
-  // ── Tool: get_component ────────────────────────────────────────
-
   server.registerTool(
     "ark_preset_get_component",
     {
-      description: `Get detailed information about a specific ark-preset component.
-
-Returns the component's recipe status, Solid.js wrapper files, styling dependencies, and template file list.
-
-Use this after ark_preset_list_components to inspect a component before generating it.`,
+      description:
+        "Get detailed information about a specific ark-preset component for a framework.",
       inputSchema: {
         component: z
           .string()
-          .describe("Component name (kebab-case, e.g., 'alert-dialog', 'date-picker')"),
+          .describe("Component name (kebab-case, e.g., 'alert-dialog', 'select')"),
+        framework: frameworkSchema,
       },
     },
     async (args) => {
       const name = args.component;
-      const component = getComponentByName(name);
+      const framework = (args.framework ?? "solid") as Framework;
+      const component = getComponentByName(name, framework);
 
       if (!component) {
-        const all = buildComponentsList();
+        const all = buildComponentsList(framework);
         return {
           content: [
             {
               type: "text",
-              text: `❌ Component "${name}" not found.\n\nAvailable components: ${all.map((c) => `\`${c.name}\``).join(", ")}`,
+              text: `❌ Component "${name}" not found for "${framework}".\n\nAvailable components: ${all.map((c) => `\`${c.name}\``).join(", ")}`,
             },
           ],
           isError: true,
@@ -250,57 +211,45 @@ Use this after ark_preset_list_components to inspect a component before generati
       const recipeContent = component.recipePath ? readFileSafe(component.recipePath) : null;
 
       const sections: string[] = [
-        `# ${component.name}`,
+        `# ${component.name} (${framework})`,
         "",
         `**Status:** ${component.hasRecipe && component.hasWrapper ? "✅ Fully implemented" : "⬜ Incomplete"}`,
         `**Has recipe:** ${component.hasRecipe ? "✅" : "❌"}`,
         `**Has wrapper:** ${component.hasWrapper ? "✅" : "❌"}`,
         "",
-        `## Dependencies`,
+        "## Dependencies",
         `**Recipe deps:** ${component.recipeDependencies.length > 0 ? component.recipeDependencies.join(", ") : "(none)"}`,
         `**Component deps:** ${component.componentDependencies.length > 0 ? component.componentDependencies.join(", ") : "(none)"}`,
         "",
-        `## Template Files`,
+        "## Template Files",
         component.templateFiles.length > 0
           ? component.templateFiles.map((f) => `- \`${f}\``).join("\n")
           : "(none)",
       ];
 
       if (recipeContent) {
-        sections.push(``, `## Recipe Source`, "", "```ts", recipeContent, "```");
+        sections.push("", "## Recipe Source", "", "```ts", recipeContent, "```");
       }
 
       return {
-        content: [
-          {
-            type: "text",
-            text: sections.join("\n"),
-          },
-        ],
+        content: [{ type: "text", text: sections.join("\n") }],
       };
     },
   );
 
-  // ── Tool: get_component_usage ──────────────────────────────────
-
   server.registerTool(
     "ark_preset_get_component_usage",
     {
-      description: `Get JSX usage examples for a specific ark-preset component.
-
-Returns code examples showing how to import and use the component in Solid.js, including variants, sizes, event handlers, and common patterns.
-
-Use this when you need to show a user how to use a component in their code.`,
+      description: "Get JSX usage examples for a specific ark-preset component and framework.",
       inputSchema: {
-        component: z
-          .string()
-          .describe("Component name (kebab-case, e.g., 'button', 'alert-dialog')"),
+        component: z.string().describe("Component name (kebab-case, e.g., 'button', 'select')"),
+        framework: frameworkSchema,
       },
     },
     async (args) => {
       const name = args.component;
-      const usageDir = path.join(TEMPLATES_DIR, "usage-examples");
-      const usageFile = path.join(usageDir, `${name}.md`);
+      const framework = (args.framework ?? "solid") as Framework;
+      const usageFile = path.join(TEMPLATES_DIR, "usage-examples", framework, `${name}.md`);
       const content = readFileSafe(usageFile);
 
       if (!content) {
@@ -308,7 +257,7 @@ Use this when you need to show a user how to use a component in their code.`,
           content: [
             {
               type: "text",
-              text: `❌ Usage example not found for "${name}".\n\nAvailable components with usage examples are the same as the component list. Use ark_preset_list_components first.`,
+              text: `❌ Usage example not found for "${name}" (${framework}). Use ark_preset_list_components first.`,
             },
           ],
           isError: true,
@@ -317,31 +266,25 @@ Use this when you need to show a user how to use a component in their code.`,
 
       return {
         content: [
-          {
-            type: "text",
-            text: `# ${name} — Usage Examples\n\n${content}`,
-          },
+          { type: "text", text: `# ${name} (${framework}) — Usage Examples\n\n${content}` },
         ],
       };
     },
   );
 
-  // ── Tool: search_components ────────────────────────────────────
-
   server.registerTool(
     "ark_preset_search_components",
     {
-      description: `Search for components by name or keyword.
-
-Performs case-insensitive substring matching against component names. Useful when you don't know the exact component name or want to find related components.`,
+      description: "Search for components by name or keyword within a framework.",
       inputSchema: {
         query: z.string().describe("Search query (case-insensitive substring match)"),
+        framework: frameworkSchema,
       },
     },
     async (args) => {
       const query = args.query.toLowerCase();
-      const components = buildComponentsList();
-
+      const framework = (args.framework ?? "solid") as Framework;
+      const components = buildComponentsList(framework);
       const matched = components.filter((c) => c.name.includes(query));
 
       if (matched.length === 0) {
@@ -349,7 +292,7 @@ Performs case-insensitive substring matching against component names. Useful whe
           content: [
             {
               type: "text",
-              text: `No components match "${args.query}".\n\nAvailable components: ${components.map((c) => `\`${c.name}\``).join(", ")}`,
+              text: `No components match "${args.query}" (${framework}).\n\nAvailable components: ${components.map((c) => `\`${c.name}\``).join(", ")}`,
             },
           ],
         };
@@ -364,23 +307,17 @@ Performs case-insensitive substring matching against component names. Useful whe
         content: [
           {
             type: "text",
-            text: `Found ${matched.length} component(s) matching "${args.query}":\n\n${lines.join("\n")}`,
+            text: `Found ${matched.length} component(s) matching "${args.query}" (${framework}):\n\n${lines.join("\n")}`,
           },
         ],
       };
     },
   );
 
-  // ── Tool: get_recipe ───────────────────────────────────────────
-
   server.registerTool(
     "ark_preset_get_recipe",
     {
-      description: `Get the raw tailwind-variants recipe source for a component.
-
-Returns the full TypeScript source of the tv() styling recipe, including all variants, slots, default variants, and compound variants.
-
-This is useful for understanding the available style options, slot names, and variant values for a component.`,
+      description: "Get the raw tailwind-variants recipe source for a component.",
       inputSchema: {
         component: z.string().describe("Component name (kebab-case, e.g., 'button', 'dialog')"),
       },
@@ -391,7 +328,7 @@ This is useful for understanding the available style options, slot names, and va
       const content = readFileSafe(recipeFile);
 
       if (!content) {
-        const all = buildComponentsList().filter((c) => c.hasRecipe);
+        const all = buildComponentsList("solid").filter((c) => c.hasRecipe);
         return {
           content: [
             {
@@ -404,26 +341,15 @@ This is useful for understanding the available style options, slot names, and va
       }
 
       return {
-        content: [
-          {
-            type: "text",
-            text: `# ${name} Recipe\n\n\`\`\`ts\n${content}\n\`\`\``,
-          },
-        ],
+        content: [{ type: "text", text: `# ${name} Recipe\n\n\`\`\`ts\n${content}\n\`\`\`` }],
       };
     },
   );
 
-  // ── Tool: add_component ──────────────────────────────────────
-
   server.registerTool(
     "ark_preset_add_component",
     {
-      description: `Generate component files into your Solid.js project.
-
-Copies the component's Solid.js wrapper, recipe styling, and all dependency files into your project directory. This is the programmatic equivalent of running \`ark-preset add <component>\`.
-
-The files are generated with import paths rewritten from \`@ark-preset/core\` to relative imports pointing at a local \`recipes/\` directory, making them self-contained in your project.`,
+      description: "Generate component files into your Solid.js or React project.",
       inputSchema: {
         component: z.string().describe("Component name to generate (kebab-case)"),
         output: z
@@ -431,19 +357,15 @@ The files are generated with import paths rewritten from \`@ark-preset/core\` to
           .optional()
           .default("./src/components/ui")
           .describe("Output directory for generated components"),
-        framework: z
-          .enum(["solid"])
-          .optional()
-          .default("solid")
-          .describe("Framework (only solid is supported)"),
+        framework: frameworkSchema,
       },
     },
     async (args) => {
       const componentName = args.component.toLowerCase();
       const outputDir = args.output ?? "./src/components/ui";
-      const framework = args.framework ?? "solid";
+      const framework = (args.framework ?? "solid") as Framework;
 
-      const manifest = loadManifest();
+      const manifest = loadManifest(MANIFEST_PATH);
       if (!manifest) {
         return {
           content: [
@@ -456,175 +378,68 @@ The files are generated with import paths rewritten from \`@ark-preset/core\` to
         };
       }
 
-      const fwManifest = manifest[framework as keyof Manifest] as
-        | Record<string, ComponentEntry>
-        | undefined;
+      const fwManifest = getFrameworkManifest(manifest, framework);
       if (!fwManifest) {
         return {
           content: [
             {
               type: "text",
-              text: `❌ Framework "${framework}" not found in manifest. Available: solid`,
+              text: `❌ Framework "${framework}" not found in manifest. Available: ${getAvailableFrameworks(manifest).join(", ")}`,
             },
           ],
           isError: true,
         };
       }
 
-      // Narrow for closure (TypeScript can't narrow across function boundaries)
-      const safeManifest = fwManifest;
-
-      const entry = safeManifest[componentName];
-      if (!entry) {
+      if (!fwManifest[componentName]) {
         const available = Object.keys(fwManifest).sort();
         return {
           content: [
             {
               type: "text",
-              text: `❌ Component "${componentName}" not found.\n\nAvailable components: ${available.map((c) => `\`${c}\``).join(", ")}`,
+              text: `❌ Component "${componentName}" not found for "${framework}".\n\nAvailable components: ${available.map((c) => `\`${c}\``).join(", ")}`,
             },
           ],
           isError: true,
         };
       }
 
-      // Resolve dependencies recursively
-      const visitedComponents = new Set<string>();
-      const visitedRecipes = new Set<string>();
-      const allFiles: string[] = [];
-      const allRecipes: string[] = [];
-
-      function resolveDeps(comp: string) {
-        if (visitedComponents.has(comp)) return;
-        visitedComponents.add(comp);
-
-        const compEntry = safeManifest[comp];
-        if (!compEntry) return;
-
-        allFiles.push(...compEntry.files);
-        allRecipes.push(...compEntry.recipes);
-
-        for (const dep of compEntry.componentDependencies) {
-          resolveDeps(dep);
-        }
-        for (const dep of compEntry.recipeDependencies) {
-          if (!visitedRecipes.has(dep)) {
-            visitedRecipes.add(dep);
-            const depEntry = safeManifest[dep];
-            if (depEntry) {
-              allRecipes.push(...depEntry.recipes);
-            } else {
-              const recipeFile = `${dep}.ts`;
-              if (fs.existsSync(path.join(RECIPES_DIR, recipeFile))) {
-                allRecipes.push(recipeFile);
-              }
-            }
-          }
-        }
-      }
-
-      resolveDeps(componentName);
-
-      const writtenFiles: string[] = [];
-      const errors: string[] = [];
-
-      const compTargetDir = path.resolve(outputDir);
-      const recipeTargetDir = path.join(path.dirname(compTargetDir), "recipes");
-
-      // oxlint-disable-next-line unicorn/no-useless-spread
-      for (const file of [...new Set(allFiles)]) {
-        const templatePath = path.join(TEMPLATES_DIR, file);
-        const relativeToFramework = file.split("/").slice(1).join("/");
-        const targetPath = path.join(compTargetDir, relativeToFramework);
-
-        if (!fs.existsSync(templatePath)) {
-          errors.push(`Template not found: ${file}`);
-          continue;
-        }
-
-        try {
-          await fs.ensureDir(path.dirname(targetPath));
-          let content = fs.readFileSync(templatePath, "utf-8");
-          const relPath = path.relative(path.dirname(targetPath), recipeTargetDir);
-          const importPath = relPath.startsWith(".") ? relPath : `./${relPath}`;
-          content = content.replace(/from\s+['"]@ark-preset\/core['"]/g, `from '${importPath}'`);
-          fs.writeFileSync(targetPath, content, "utf-8");
-          writtenFiles.push(targetPath);
-        } catch (err) {
-          errors.push(`Failed to copy ${file}: ${err}`);
-        }
-      }
-
-      // oxlint-disable-next-line unicorn/no-useless-spread
-      for (const recipe of [...new Set(allRecipes)]) {
-        const templatePath = path.join(RECIPES_DIR, recipe);
-        const targetPath = path.join(recipeTargetDir, recipe);
-
-        if (!fs.existsSync(templatePath)) {
-          errors.push(`Recipe not found: ${recipe}`);
-          continue;
-        }
-
-        try {
-          await fs.ensureDir(recipeTargetDir);
-          fs.copyFileSync(templatePath, targetPath);
-          writtenFiles.push(targetPath);
-        } catch (err) {
-          errors.push(`Failed to copy recipe ${recipe}: ${err}`);
-        }
-      }
-
-      const themeTemplate = path.join(TEMPLATES_DIR, "theme.css");
-      const themeTarget = path.join(compTargetDir, "theme.css");
-      if (fs.existsSync(themeTemplate) && !fs.existsSync(themeTarget)) {
-        try {
-          fs.copyFileSync(themeTemplate, themeTarget);
-          writtenFiles.push(themeTarget);
-        } catch (err) {
-          errors.push(`Failed to copy theme.css: ${err}`);
-        }
-      }
+      const resolved = resolveWithDependencies(manifest, framework, componentName, RECIPES_DIR);
+      const result = await installComponentFiles(componentName, outputDir, resolved, {
+        templatesDir: TEMPLATES_DIR,
+        recipesDir: RECIPES_DIR,
+      });
 
       const successMsg =
-        writtenFiles.length > 0
-          ? `✅ Generated ${writtenFiles.length} file(s) for "${componentName}":\n\n${writtenFiles.map((f) => `- \`${f}\``).join("\n")}`
+        result.writtenFiles.length > 0
+          ? `✅ Generated ${result.writtenFiles.length} file(s) for "${componentName}" (${framework}):\n\n${result.writtenFiles.map((f) => `- \`${f}\``).join("\n")}`
           : "⚠ No files were generated.";
 
       const errorMsg =
-        errors.length > 0
-          ? `\n\n⚠ Warnings/errors:\n${errors.map((e) => `- ${e}`).join("\n")}`
+        result.errors.length > 0
+          ? `\n\n⚠ Warnings/errors:\n${result.errors.map((e) => `- ${e}`).join("\n")}`
           : "";
 
       return {
-        content: [
-          {
-            type: "text",
-            text: `${successMsg}${errorMsg}`,
-          },
-        ],
+        content: [{ type: "text", text: `${successMsg}${errorMsg}` }],
       };
     },
   );
 
-  // ── Tool: get_dependency_graph ────────────────────────────────
-
   server.registerTool(
     "ark_preset_get_dependency_graph",
     {
-      description: `Get the full dependency graph of the ark-preset component ecosystem.
-
-Returns the dependency relationships between all components, including both recipe dependencies (styling imports) and component dependencies (Solid.js imports).
-
-Useful for understanding which components need to be generated together and what order to install them in.`,
+      description: "Get the dependency graph of ark-preset components for a framework.",
       inputSchema: {
         component: z
           .string()
           .optional()
           .describe("Optional: focus on a specific component's dependencies"),
+        framework: frameworkSchema,
       },
     },
     async (args) => {
-      const manifest = loadManifest();
+      const manifest = loadManifest(MANIFEST_PATH);
       if (!manifest) {
         return {
           content: [{ type: "text", text: "❌ Cannot load manifest." }],
@@ -632,24 +447,27 @@ Useful for understanding which components need to be generated together and what
         };
       }
 
-      const focus = args.component;
-      const components = manifest.solid;
+      const framework = (args.framework ?? "solid") as Framework;
+      const components = getFrameworkManifest(manifest, framework);
+      if (!components) {
+        return {
+          content: [{ type: "text", text: `❌ Framework "${framework}" not found in manifest.` }],
+          isError: true,
+        };
+      }
 
+      const focus = args.component;
       if (focus) {
         const entry = components[focus];
         if (!entry) {
           return {
             content: [
-              {
-                type: "text",
-                text: `❌ Component "${focus}" not found.`,
-              },
+              { type: "text", text: `❌ Component "${focus}" not found for "${framework}".` },
             ],
             isError: true,
           };
         }
 
-        // Find reverse dependents
         const dependents = Object.entries(components)
           .filter(
             ([name, e]) =>
@@ -659,18 +477,18 @@ Useful for understanding which components need to be generated together and what
           .map(([name]) => `  \`${name}\` → \`${focus}\``);
 
         const lines = [
-          `# Dependency Graph: ${focus}\n`,
-          `## Recipe Dependencies (styling)`,
+          `# Dependency Graph: ${focus} (${framework})\n`,
+          "## Recipe Dependencies (styling)",
           ...(entry.recipeDependencies.length > 0
             ? entry.recipeDependencies.map((d) => `  \`${focus}\` → \`${d}\` (recipe)`)
             : ["  (none)"]),
           "",
-          `## Component Dependencies (Solid.js)`,
+          `## Component Dependencies (${framework})`,
           ...(entry.componentDependencies.length > 0
             ? entry.componentDependencies.map((d) => `  \`${focus}\` → \`${d}\` (component)`)
             : ["  (none)"]),
           "",
-          `## Reverse Dependents`,
+          "## Reverse Dependents",
           ...(dependents.length > 0 ? dependents : ["  (none)"]),
         ];
 
@@ -679,18 +497,17 @@ Useful for understanding which components need to be generated together and what
         };
       }
 
-      // Full graph
-      const lines = ["# Full Dependency Graph\n"];
+      const lines = [`# Full Dependency Graph (${framework})\n`];
       for (const [name, entry] of Object.entries(components)) {
         const deps = [
           ...entry.recipeDependencies.map((d) => `recipe:${d}`),
           ...entry.componentDependencies.map((d) => `comp:${d}`),
         ];
-        if (deps.length > 0) {
-          lines.push(`- \`${name}\` → ${deps.join(", ")}`);
-        } else {
-          lines.push(`- \`${name}\` (no dependencies)`);
-        }
+        lines.push(
+          deps.length > 0
+            ? `- \`${name}\` → ${deps.join(", ")}`
+            : `- \`${name}\` (no dependencies)`,
+        );
       }
 
       return {
@@ -699,24 +516,21 @@ Useful for understanding which components need to be generated together and what
     },
   );
 
-  // ── Tool: get_manifest ────────────────────────────────────────
-
   server.registerTool(
     "ark_preset_get_manifest",
     {
-      description: `Get raw manifest data for all components.
-
-Returns the complete component-manifest.json as structured data, showing every component with its template files, recipes, and dependency relationships.`,
+      description: "Get raw manifest data for all frameworks and components.",
       inputSchema: {
         format: z
           .enum(["json", "text"])
           .optional()
           .default("json")
           .describe("Output format: json (full JSON) or text (summary)"),
+        framework: frameworkSchema,
       },
     },
     async (args) => {
-      const manifest = loadManifest();
+      const manifest = loadManifest(MANIFEST_PATH);
       if (!manifest) {
         return {
           content: [{ type: "text", text: "❌ Cannot load manifest." }],
@@ -725,36 +539,35 @@ Returns the complete component-manifest.json as structured data, showing every c
       }
 
       const format = args.format ?? "json";
-
       if (format === "json") {
         return {
           content: [
-            {
-              type: "text",
-              text: `\`\`\`json\n${JSON.stringify(manifest, null, 2)}\n\`\`\``,
-            },
+            { type: "text", text: `\`\`\`json\n${JSON.stringify(manifest, null, 2)}\n\`\`\`` },
           ],
         };
       }
 
-      const components = Object.keys(manifest.solid);
-      const totalFiles = components.reduce((acc, c) => acc + manifest.solid[c].files.length, 0);
-      const totalRecipes = components.reduce((acc, c) => acc + manifest.solid[c].recipes.length, 0);
+      const framework = (args.framework ?? "solid") as Framework;
+      const fwManifest = getFrameworkManifest(manifest, framework) ?? {};
+      const components = Object.keys(fwManifest);
+      const totalFiles = components.reduce((acc, c) => acc + fwManifest[c].files.length, 0);
+      const totalRecipes = components.reduce((acc, c) => acc + fwManifest[c].recipes.length, 0);
 
       return {
         content: [
           {
             type: "text",
             text: [
-              `# Manifest Summary`,
+              `# Manifest Summary (${framework})`,
               `**Version:** ${manifest.version}`,
+              `**Frameworks:** ${getAvailableFrameworks(manifest).join(", ")}`,
               `**Components:** ${components.length}`,
               `**Template files:** ${totalFiles}`,
               `**Recipes:** ${totalRecipes}`,
-              ``,
-              `**Components:**`,
+              "",
+              "**Components:**",
               ...components.map((c) => {
-                const e = manifest.solid[c];
+                const e = fwManifest[c];
                 return `- \`${c}\` (${e.files.length} files, ${e.recipes.length} recipes)`;
               }),
             ].join("\n"),
@@ -767,15 +580,12 @@ Returns the complete component-manifest.json as structured data, showing every c
   return server;
 }
 
-// ── Main Entry Point ─────────────────────────────────────────────
-
 export async function runServer(): Promise<void> {
   const server = await createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }
 
-// Allow direct invocation (dev convenience when running server.ts directly)
 const scriptFile = process.argv[1] ?? "";
 const isMain = scriptFile.endsWith("server.ts") || scriptFile.endsWith("server.js");
 if (isMain) {

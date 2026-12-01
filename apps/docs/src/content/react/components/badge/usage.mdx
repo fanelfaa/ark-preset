@@ -1,0 +1,42 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import BadgeVariantsDemo from '@react-demos/badge-demo/BadgeVariantsDemo.tsx';
+import BadgeVariantsDemoCode from '@react-demos/badge-demo/BadgeVariantsDemo.tsx?code';
+import BadgeBasicDemo from '@react-demos/badge-demo/BadgeBasicDemo.tsx';
+import BadgeBasicDemoCode from '@react-demos/badge-demo/BadgeBasicDemo.tsx?code';
+import BadgeCustomSizeDemo from '@react-demos/badge-demo/BadgeCustomSizeDemo.tsx';
+import BadgeCustomSizeDemoCode from '@react-demos/badge-demo/BadgeCustomSizeDemo.tsx?code';
+import BadgeLinkDemo from '@react-demos/badge-demo/BadgeLinkDemo.tsx';
+import BadgeLinkDemoCode from '@react-demos/badge-demo/BadgeLinkDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={BadgeBasicDemoCode}>
+  <BadgeBasicDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview code={BadgeVariantsDemoCode}>
+  <BadgeVariantsDemo client:load />
+</ComponentPreview>
+
+### Custom Size
+
+You can override styles using the `className` prop.
+
+<ComponentPreview code={BadgeCustomSizeDemoCode}>
+  <BadgeCustomSizeDemo client:load />
+</ComponentPreview>
+
+### Link
+
+Use `asChild` to wrap a different element, like a link, with the badge styling.
+
+<ComponentPreview code={BadgeLinkDemoCode}>
+  <BadgeLinkDemo client:load />
+</ComponentPreview>

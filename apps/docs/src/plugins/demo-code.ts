@@ -27,8 +27,11 @@ const CODE_QUERY = "?code";
 export function rewriteDemoSource(source: string): string {
   let out = source;
 
-  // `@ark-preset/solid` → `~/components/ui`
-  out = out.replace(/from\s+["']@ark-preset\/solid["']/g, `from "~/components/ui"`);
+  // Strip per-file React JSX pragma needed for dual-framework docs tsconfig
+  out = out.replace(/^\/\*\*\s*@jsxImportSource\s+[^*]+\*\/\s*\n?/gm, "");
+
+  // `@ark-preset/solid` or `@ark-preset/react` → `~/components/ui`
+  out = out.replace(/from\s+["']@ark-preset\/(solid|react)["']/g, `from "~/components/ui"`);
 
   // `@ark-preset/core` → `~/components/ui/recipes`
   out = out.replace(/from\s+["']@ark-preset\/core["']/g, `from "~/components/ui/recipes"`);

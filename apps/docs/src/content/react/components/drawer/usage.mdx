@@ -1,0 +1,57 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import DrawerBasicDemo from '@react-demos/drawer-demo/DrawerBasicDemo.tsx';
+import DrawerBasicDemoCode from '@react-demos/drawer-demo/DrawerBasicDemo.tsx?code';
+import DrawerWithFormDemo from '@react-demos/drawer-demo/DrawerWithFormDemo.tsx';
+import DrawerWithFormDemoCode from '@react-demos/drawer-demo/DrawerWithFormDemo.tsx?code';
+import DrawerRootProviderDemo from '@react-demos/drawer-demo/DrawerRootProviderDemo.tsx';
+import DrawerRootProviderDemoCode from '@react-demos/drawer-demo/DrawerRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic drawer that slides in from the screen edge.
+
+<ComponentPreview code={DrawerBasicDemoCode}>
+  <DrawerBasicDemo client:load />
+</ComponentPreview>
+
+### With Form
+
+Combine with form elements for profile editing, settings, or data entry.
+
+<ComponentPreview code={DrawerWithFormDemoCode}>
+  <DrawerWithFormDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `DrawerBase.RootProvider` when you need to access the drawer state outside of the component tree. This pattern uses the `useDrawer` hook from Ark UI to create a shared context.
+
+<ComponentPreview code={DrawerRootProviderDemoCode}>
+  <DrawerRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Drawer`** — manages its own state internally. Use for simple, self-contained usage.
+- **`DrawerBase.RootProvider`** — accepts a pre-created context via `useDrawer`. Use when you need to read or control the drawer state from outside the component tree.
+- **`DrawerBase.Context`** — a render-prop component that provides access to the drawer state. Use when you need to read the open/close state inside the drawer tree.
+
+Example using `DrawerBase.Context`:
+
+```tsx
+import { Drawer, DrawerTrigger, DrawerContent, DrawerBase, Button } from "~/components/ui";
+
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerBase.Context>
+      {(drawer) => <p>Drawer is {drawer.open ? "open" : "closed"}</p>}
+    </DrawerBase.Context>
+  </DrawerContent>
+</Drawer>
+```

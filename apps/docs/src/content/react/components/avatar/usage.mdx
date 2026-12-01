@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AvatarBasicDemo from "@react-demos/avatar-demo/AvatarBasicDemo.tsx";
+import AvatarBasicDemoCode from "@react-demos/avatar-demo/AvatarBasicDemo.tsx?code";
+import AvatarFallbackDemo from "@react-demos/avatar-demo/AvatarFallbackDemo.tsx";
+import AvatarFallbackDemoCode from "@react-demos/avatar-demo/AvatarFallbackDemo.tsx?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={AvatarBasicDemoCode}>
+  <AvatarBasicDemo client:load />
+</ComponentPreview>
+
+### With Fallback Only
+
+When no image is provided or the image fails to load, the fallback is shown:
+
+<ComponentPreview code={AvatarFallbackDemoCode}>
+  <AvatarFallbackDemo client:load />
+</ComponentPreview>

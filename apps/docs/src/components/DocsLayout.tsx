@@ -16,6 +16,7 @@ interface DocsLayoutProps {
   currentFramework?: string;
   isHome?: boolean;
   currentPath?: string;
+  availableComponents?: string[];
 }
 
 export const DocsLayout: Component<DocsLayoutProps> = (props) => {
@@ -65,9 +66,6 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
                 <option value="react" selected={framework() === "react"}>
                   React
                 </option>
-                <option value="vue" selected={framework() === "vue"}>
-                  Vue
-                </option>
               </select>
             </div>
           </div>
@@ -81,6 +79,7 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
                 <SidebarNav
                   currentPath={props.currentPath}
                   currentFramework={framework()}
+                  availableComponents={props.availableComponents}
                   onLinkClick={() => api().setOpen(false)}
                 />
               )}
@@ -95,7 +94,11 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
               data-testid="docs-sidebar"
               class="hidden lg:block w-64 shrink-0 border-r border-border bg-background/60 backdrop-blur-3xl sticky top-14 self-start h-[calc(100vh-3.5rem)]"
             >
-              <SidebarNav currentPath={props.currentPath} currentFramework={framework()} />
+              <SidebarNav
+                currentPath={props.currentPath}
+                currentFramework={framework()}
+                availableComponents={props.availableComponents}
+              />
             </aside>
           )}
 
@@ -134,7 +137,25 @@ export function SidebarNav(props: {
   onLinkClick?: () => void;
   currentFramework: string;
   currentPath?: string;
+  availableComponents?: string[];
 }) {
+  const allowedSet = () => (props.availableComponents ? new Set(props.availableComponents) : null);
+
+  const filteredNav = () => {
+    const allowed = allowedSet();
+    if (!allowed) return sidebarNav;
+    return sidebarNav
+      .map((cat) => ({
+        ...cat,
+        links: cat.links.filter((link) => {
+          if (!link.href.startsWith("/docs/components/")) return true;
+          const slug = link.href.split("/").pop() ?? "";
+          return allowed.has(slug);
+        }),
+      }))
+      .filter((cat) => cat.links.length > 0);
+  };
+
   const getHref = (originalHref: string) => {
     // If it's a docs link, map it to the current framework
     if (originalHref.startsWith("/docs/components/")) {
@@ -202,7 +223,7 @@ export function SidebarNav(props: {
   return (
     <ScrollArea class="h-full">
       <nav class="p-4">
-        <Index each={sidebarNav}>
+        <Index each={filteredNav()}>
           {(category) => (
             <div class="mb-6">
               <h4 class="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-2 px-3">

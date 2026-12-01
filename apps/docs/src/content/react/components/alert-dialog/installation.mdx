@@ -1,0 +1,188 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add alert-dialog -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/alert-dialog.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const alertDialogVariants = tv({
+  slots: {
+    backdrop:
+      "fixed inset-0 z-50 bg-background/10 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    positioner: "fixed inset-0 z-50 flex items-center justify-center",
+    content:
+      "relative z-50 grid w-full max-w-lg gap-4 border border-border bg-background p-4 shadow-lg rounded-2xl mx-2 sm:mx-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    header: "flex flex-col space-y-1.5 text-center sm:text-left",
+    footer:
+      "flex flex-col-reverse sm:flex-row sm:justify-end gap-2 bg-muted/50 p-4 -mx-4 -mb-4 rounded-b-2xl border-t border-border",
+    title: "text-lg font-semibold tracking-tight",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 p-1",
+  },
+});
+
+export type AlertDialogVariants = VariantProps<typeof alertDialogVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/alert-dialog/alert-dialog.base.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
+import { ark } from "@ark-ui/react/factory";
+import { alertDialogVariants, buttonVariants, type ButtonVariants } from "../recipes/alert-dialog";
+
+const styles = alertDialogVariants();
+
+function AlertDialogRoot({ role = "alertdialog", ...props }: ArkDialog.RootProps) {
+  return <ArkDialog.Root role={role} {...props} />;
+}
+
+const AlertDialogRootProvider = ArkDialog.RootProvider;
+
+function AlertDialogTrigger({
+  className,
+  variant,
+  size,
+  ...props
+}: ArkDialog.TriggerProps & ButtonVariants) {
+  return <ArkDialog.Trigger className={buttonVariants({ variant, size, className })} {...props} />;
+}
+
+function AlertDialogBackdrop({ className, ...props }: ArkDialog.BackdropProps) {
+  return <ArkDialog.Backdrop className={styles.backdrop({ className })} {...props} />;
+}
+
+function AlertDialogPositioner({ className, ...props }: ArkDialog.PositionerProps) {
+  return <ArkDialog.Positioner className={styles.positioner({ className })} {...props} />;
+}
+
+function AlertDialogContent({ className, ...props }: ArkDialog.ContentProps) {
+  return <ArkDialog.Content className={styles.content({ className })} {...props} />;
+}
+
+function AlertDialogCloseTrigger({
+  className,
+  variant,
+  size,
+  ...props
+}: ArkDialog.CloseTriggerProps & ButtonVariants) {
+  return (
+    <ArkDialog.CloseTrigger className={buttonVariants({ variant, size, className })} {...props} />
+  );
+}
+
+function AlertDialogTitle({ className, ...props }: ArkDialog.TitleProps) {
+  return <ArkDialog.Title className={styles.title({ className })} {...props} />;
+}
+
+function AlertDialogDescription({ className, ...props }: ArkDialog.DescriptionProps) {
+  return <ArkDialog.Description className={styles.description({ className })} {...props} />;
+}
+
+function AlertDialogHeader({ className, ...props }: ComponentProps<typeof ark.div>) {
+  return <ark.div className={styles.header({ className })} {...props} />;
+}
+
+function AlertDialogFooter({ className, ...props }: ComponentProps<typeof ark.div>) {
+  return <ark.div className={styles.footer({ className })} {...props} />;
+}
+
+function AlertDialogAction({
+  className,
+  variant,
+  size,
+  type = "button",
+  ...props
+}: ComponentProps<typeof ark.button> & ButtonVariants) {
+  return (
+    <ark.button type={type} className={buttonVariants({ variant, size, className })} {...props} />
+  );
+}
+
+export const AlertDialog = {
+  Root: AlertDialogRoot,
+  RootProvider: AlertDialogRootProvider,
+  Trigger: AlertDialogTrigger,
+  Backdrop: AlertDialogBackdrop,
+  Positioner: AlertDialogPositioner,
+  Content: AlertDialogContent,
+  CloseTrigger: AlertDialogCloseTrigger,
+  UnstyledCloseTrigger: ArkDialog.CloseTrigger,
+  Title: AlertDialogTitle,
+  Description: AlertDialogDescription,
+  Header: AlertDialogHeader,
+  Footer: AlertDialogFooter,
+  Cancel: AlertDialogCloseTrigger,
+  Action: AlertDialogAction,
+};
+```
+
+`src/components/alert-dialog/index.tsx`:
+
+```tsx
+"use client";
+
+import { Dialog as ArkDialog } from "@ark-ui/react/dialog";
+import { Portal } from "@ark-ui/react/portal";
+import { alertDialogVariants, type AlertDialogVariants } from "../recipes/alert-dialog";
+import { AlertDialog as AlertDialogBase } from "./alert-dialog.base";
+
+function AlertDialogContent({ className, children, ...props }: ArkDialog.ContentProps) {
+  return (
+    <Portal>
+      <AlertDialogBase.Backdrop />
+      <AlertDialogBase.Positioner>
+        <AlertDialogBase.Content className={className} {...props}>
+          {children}
+        </AlertDialogBase.Content>
+      </AlertDialogBase.Positioner>
+    </Portal>
+  );
+}
+
+const AlertDialog = AlertDialogBase.Root;
+const AlertDialogTrigger = AlertDialogBase.Trigger;
+const AlertDialogHeader = AlertDialogBase.Header;
+const AlertDialogTitle = AlertDialogBase.Title;
+const AlertDialogDescription = AlertDialogBase.Description;
+const AlertDialogFooter = AlertDialogBase.Footer;
+const AlertDialogCancel = AlertDialogBase.Cancel;
+const AlertDialogAction = AlertDialogBase.Action;
+const AlertDialogUnstyledCloseTrigger = ArkDialog.CloseTrigger;
+
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogContent,
+  AlertDialogCancel,
+  AlertDialogAction,
+  AlertDialogUnstyledCloseTrigger,
+  AlertDialogBase,
+  alertDialogVariants,
+  type AlertDialogVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/react/components/button).

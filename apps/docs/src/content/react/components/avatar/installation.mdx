@@ -1,0 +1,76 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add avatar -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/avatar.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const avatarVariants = tv({
+  slots: {
+    root: "relative flex shrink-0 overflow-hidden rounded-full size-10",
+    fallback:
+      "flex h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium",
+    image: "aspect-square size-full object-cover",
+  },
+});
+
+export type AvatarVariants = VariantProps<typeof avatarVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/avatar/avatar.base.tsx`:
+
+```tsx
+"use client";
+
+import { Avatar as ArkAvatar } from "@ark-ui/react/avatar";
+import { avatarVariants } from "../recipes/avatar";
+
+const styles = avatarVariants();
+
+function Root({ className, ...props }: ArkAvatar.RootProps) {
+  return <ArkAvatar.Root className={styles.root({ className })} {...props} />;
+}
+
+function RootProvider({ className, ...props }: ArkAvatar.RootProviderProps) {
+  return <ArkAvatar.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function Fallback({ className, ...props }: ArkAvatar.FallbackProps) {
+  return <ArkAvatar.Fallback className={styles.fallback({ className })} {...props} />;
+}
+
+function Image({ className, ...props }: ArkAvatar.ImageProps) {
+  return <ArkAvatar.Image className={styles.image({ className })} {...props} />;
+}
+
+export const Avatar = { Root, RootProvider, Fallback, Image };
+```
+
+`src/components/avatar/index.tsx`:
+
+```tsx
+"use client";
+
+import { avatarVariants, type AvatarVariants } from "../recipes/avatar";
+import { Avatar as AvatarBase } from "./avatar.base";
+
+const Avatar = AvatarBase.Root;
+const AvatarFallback = AvatarBase.Fallback;
+const AvatarImage = AvatarBase.Image;
+
+export { Avatar, AvatarFallback, AvatarImage, AvatarBase, avatarVariants, type AvatarVariants };
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

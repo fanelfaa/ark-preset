@@ -1,0 +1,29 @@
+# Ark Preset
+
+Multi-framework UI preset library pairing framework-agnostic `tailwind-variants` styling definitions with thin Ark UI wrappers, distributed both as framework packages and via copy-paste CLI templates.
+
+## Language
+
+**Recipe**:
+A framework-agnostic `tailwind-variants` (`tv()`) style definition and exported `VariantProps` type for a single component in `@ark-preset/core`.
+_Avoid_: Theme, stylesheet, variant config
+
+**Base Part**:
+An unopinionated, single-slot primitive wrapper in `<component>.base.tsx` that binds a `Recipe` slot to an `@ark-ui/<framework>` primitive and forwards `class`/`className` and props.
+_Avoid_: Primitive, atom, raw part
+
+**Composite**:
+The opinionated primary component in `<component>/index.tsx` that wires `Base Part`s, inline SVG icons, portals, and default accessibility structure for common usage.
+_Avoid_: Wrapper, high-level component, preset component
+
+**Framework Package**:
+A framework-specific workspace library (`@ark-preset/solid`, `@ark-preset/react`) implementing `Base Part`s and `Composite`s against `@ark-preset/core`.
+_Avoid_: Adapter, binding, plugin
+
+**Component Manifest**:
+The build-time generated `component-manifest.json` mapping each supported framework and component to its template files, `Recipe`s, and cross-component dependencies for CLI and MCP distribution.
+_Avoid_: Registry, catalog, index
+
+**Demo**:
+An interactive example component in `apps/docs` used both for live browser previews and as the source for extracted CLI usage snippets.
+_Avoid_: Story, playground, sample

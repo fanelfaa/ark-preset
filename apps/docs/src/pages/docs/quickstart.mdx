@@ -8,9 +8,9 @@ import Layout from '../../layouts/Layout.astro';
 
 # Quickstart
 
-Get started using `@ark-preset/solid` components in your own project. This is a copy-paste component library — pick any component from the sidebar, copy the code, and paste it into your project.
+Get started using `@ark-preset/solid` or `@ark-preset/react` components in your own project. This is a copy-paste component library — use the CLI (`@ark-preset/cli`) or copy component code directly from the sidebar.
 
-> **Framework support:** Currently only Solid.js is supported. Support for React, Vue, and other frameworks is coming in future releases. A CLI (`@ark-preset/cli`) to automate setup is also planned.
+> **Framework support:** Solid.js (46 components) and React 19+ (10 MVP components) are supported. Use the framework selector in the header or pass `-f react` / `-f solid` to `npx @ark-preset/cli add`.
 
 ## Prerequisites
 
@@ -20,10 +20,14 @@ Install Tailwind CSS, `tailwind-variants` (required by all component recipes), a
 npm install tailwindcss tailwind-variants @tailwindcss/vite
 ```
 
-Install `@ark-ui/solid` (used by all components) and its peer dependency `solid-js`:
+Install Ark UI and your framework peer dependencies:
 
 ```bash
+# Solid.js
 npm install @ark-ui/solid solid-js
+
+# React 19+
+npm install @ark-ui/react react react-dom
 ```
 
 Optionally install the animation plugin (used by toast, dialog, and other components):
