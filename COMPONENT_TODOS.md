@@ -10,74 +10,74 @@
 
 | Component          | Solid   | React          |
 | ------------------ | ------- | -------------- |
-| [x] accordion      | ✅ Done | ⬜ Not started |
-| [x] alert          | ✅ Done | ⬜ Not started |
-| [x] alert-dialog   | ✅ Done | ⬜ Not started |
-| [x] aspect-ratio   | ✅ Done | ⬜ Not started |
+| [x] accordion      | ✅ Done | ✅ Done        |
+| [x] alert          | ✅ Done | ✅ Done        |
+| [x] alert-dialog   | ✅ Done | ✅ Done        |
+| [x] aspect-ratio   | ✅ Done | ✅ Done        |
 | [x] button         | ✅ Done | ✅ Done        |
-| [x] carousel       | ✅ Done | ⬜ Not started |
+| [x] carousel       | ✅ Done | ✅ Done        |
 | [x] checkbox       | ✅ Done | ✅ Done        |
-| [x] collapsible    | ✅ Done | ⬜ Not started |
-| [x] combobox       | ✅ Done | ⬜ Not started |
-| [x] date-picker    | ✅ Done | ⬜ Not started |
+| [x] collapsible    | ✅ Done | ✅ Done        |
+| [x] combobox       | ✅ Done | ✅ Done        |
+| [x] date-picker    | ✅ Done | ✅ Done        |
 | [x] dialog         | ✅ Done | ✅ Done        |
-| [x] drawer         | ✅ Done | ⬜ Not started |
+| [x] drawer         | ✅ Done | ✅ Done        |
 | [x] input          | ✅ Done | ✅ Done        |
 | [x] menu           | ✅ Done | ⬜ Not started |
 | [x] number-input   | ✅ Done | ⬜ Not started |
 | [x] password-input | ✅ Done | ⬜ Not started |
 | [x] pin-input      | ✅ Done | ⬜ Not started |
-| [x] popover        | ✅ Done | ⬜ Not started |
-| [x] radio-group    | ✅ Done | ⬜ Not started |
+| [x] popover        | ✅ Done | ✅ Done        |
+| [x] radio-group    | ✅ Done | ✅ Done        |
 | [x] select         | ✅ Done | ✅ Done        |
-| [x] slider         | ✅ Done | ⬜ Not started |
-| [x] switch         | ✅ Done | ⬜ Not started |
+| [x] slider         | ✅ Done | ✅ Done        |
+| [x] switch         | ✅ Done | ✅ Done        |
 | [x] tabs           | ✅ Done | ✅ Done        |
 | [x] toast          | ✅ Done | ✅ Done        |
-| [x] toggle         | ✅ Done | ⬜ Not started |
-| [x] toggle-group   | ✅ Done | ⬜ Not started |
-| [x] tooltip        | ✅ Done | ⬜ Not started |
+| [x] toggle         | ✅ Done | ✅ Done        |
+| [x] toggle-group   | ✅ Done | ✅ Done        |
+| [x] tooltip        | ✅ Done | ✅ Done        |
 
 ## Remaining Components & Shadcn Parity
 
 ### High Priority
 
-| Component             | Solid   | React          |
-| --------------------- | ------- | -------------- |
-| [x] Badge (shadcn)    | ✅ Done | ✅ Done        |
-| [x] Card (shadcn)     | ✅ Done | ✅ Done        |
-| [x] Skeleton (shadcn) | ✅ Done | ⬜ Not started |
+| Component             | Solid   | React   |
+| --------------------- | ------- | ------- |
+| [x] Badge (shadcn)    | ✅ Done | ✅ Done |
+| [x] Card (shadcn)     | ✅ Done | ✅ Done |
+| [x] Skeleton (shadcn) | ✅ Done | ✅ Done |
 
 ### Medium Priority
 
 | Component                 | Solid          | React          |
 | ------------------------- | -------------- | -------------- |
-| [x] avatar                | ✅ Done        | ⬜ Not started |
-| [x] Alert (shadcn)        | ✅ Done        | ⬜ Not started |
-| [x] Alert Dialog (shadcn) | ✅ Done        | ⬜ Not started |
-| [x] Aspect Ratio (shadcn) | ✅ Done        | ⬜ Not started |
-| [x] Breadcrumb (shadcn)   | ✅ Done        | ⬜ Not started |
+| [x] avatar                | ✅ Done        | ✅ Done        |
+| [x] Alert (shadcn)        | ✅ Done        | ✅ Done        |
+| [x] Alert Dialog (shadcn) | ✅ Done        | ✅ Done        |
+| [x] Aspect Ratio (shadcn) | ✅ Done        | ✅ Done        |
+| [x] Breadcrumb (shadcn)   | ✅ Done        | ✅ Done        |
 | [ ] Button Group (shadcn) | ⬜ Not started | ⬜ Not started |
 | [ ] Empty (shadcn)        | ⬜ Not started | ⬜ Not started |
 | [ ] field                 | ⬜ Not started | ⬜ Not started |
 | [ ] fieldset              | ⬜ Not started | ⬜ Not started |
-| [x] hover-card            | ✅ Done        | ⬜ Not started |
+| [x] hover-card            | ✅ Done        | ✅ Done        |
 | [ ] Input Group (shadcn)  | ⬜ Not started | ⬜ Not started |
 | [ ] Kbd (shadcn)          | ⬜ Not started | ⬜ Not started |
 | [ ] Label (shadcn)        | ⬜ Not started | ⬜ Not started |
-| [x] listbox               | ✅ Done        | ⬜ Not started |
-| [x] progress              | ✅ Done        | ⬜ Not started |
-| [x] separator             | ✅ Done        | ⬜ Not started |
-| [x] spinner               | ✅ Done        | ⬜ Not started |
+| [x] listbox               | ✅ Done        | ✅ Done        |
+| [x] progress              | ✅ Done        | ✅ Done        |
+| [x] separator             | ✅ Done        | ✅ Done        |
+| [x] spinner               | ✅ Done        | ✅ Done        |
 | [x] rating-group          | ✅ Done        | ⬜ Not started |
 | [x] scroll-area           | ✅ Done        | ✅ Done        |
 | [x] segment-group         | ✅ Done        | ⬜ Not started |
-| [x] Separator (shadcn)    | ✅ Done        | ⬜ Not started |
-| [x] Spinner (shadcn)      | ✅ Done        | ⬜ Not started |
-| [x] Table (shadcn)        | ✅ Done        | ⬜ Not started |
+| [x] Separator (shadcn)    | ✅ Done        | ✅ Done        |
+| [x] Spinner (shadcn)      | ✅ Done        | ✅ Done        |
+| [x] Table (shadcn)        | ✅ Done        | ✅ Done        |
 | [x] tags-input            | ✅ Done        | ⬜ Not started |
 | [x] textarea              | ✅ Done        | ⬜ Not started |
-| [x] typography            | ✅ Done        | ⬜ Not started |
+| [x] typography            | ✅ Done        | ✅ Done        |
 
 ### Low Priority
 
@@ -85,7 +85,7 @@
 | -------------------------- | -------------- | -------------- |
 | [ ] angle-slider           | ⬜ Not started | ⬜ Not started |
 | [ ] clipboard              | ⬜ Not started | ⬜ Not started |
-| [x] color-picker           | ✅ Done        | ⬜ Not started |
+| [x] color-picker           | ✅ Done        | ✅ Done        |
 | [ ] Command (shadcn)       | ⬜ Not started | ⬜ Not started |
 | [ ] Context Menu (shadcn)  | ⬜ Not started | ⬜ Not started |
 | [ ] download-trigger       | ⬜ Not started | ⬜ Not started |
@@ -98,7 +98,7 @@
 | [ ] Menubar (shadcn)       | ⬜ Not started | ⬜ Not started |
 | [ ] Native Select (shadcn) | ⬜ Not started | ⬜ Not started |
 | [ ] navigation-menu        | ⬜ Not started | ⬜ Not started |
-| [x] pagination             | ✅ Done        | ⬜ Not started |
+| [x] pagination             | ✅ Done        | ✅ Done        |
 | [ ] qr-code                | ⬜ Not started | ⬜ Not started |
 | [ ] Resizable (shadcn)     | ⬜ Not started | ⬜ Not started |
 | [ ] signature-pad          | ⬜ Not started | ⬜ Not started |
@@ -138,4 +138,4 @@
 
 ---
 
-**Solid Progress: 46 components implemented** | **React Progress: 10 MVP components implemented**
+**Solid Progress: 46 components implemented** | **React Progress: 38 components implemented**
