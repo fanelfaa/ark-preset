@@ -1,0 +1,31 @@
+
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AlertDialogBasicDemo from "@react-demos/alert-dialog-demo/AlertDialogBasicDemo.tsx";
+import AlertDialogBasicDemoCode from "@react-demos/alert-dialog-demo/AlertDialogBasicDemo.tsx?code";
+import AlertDialogDeleteDemo from "@react-demos/alert-dialog-demo/AlertDialogDeleteDemo.tsx";
+import AlertDialogDeleteDemoCode from "@react-demos/alert-dialog-demo/AlertDialogDeleteDemo.tsx?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={AlertDialogBasicDemoCode}>
+  <AlertDialogBasicDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `AlertDialogBase.RootProvider` when you need to control the dialog state from outside its component tree. This pattern uses the `useDialog` hook from Ark UI and is useful for utility dialogs like delete confirmations that can be triggered from any element.
+
+<ComponentPreview code={AlertDialogDeleteDemoCode}>
+  <AlertDialogDeleteDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`AlertDialog`** — manages its own state internally. Use for simple, self-contained usage.
+- **`AlertDialogBase.RootProvider`** — accepts a pre-created context via `useDialog`. Use when you need to read or control the dialog state from outside the component tree. Ideal for reusable utility dialogs.
+

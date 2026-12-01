@@ -1,0 +1,58 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ToggleGroupBasicDemo from '@react-demos/toggle-group-demo/ToggleGroupBasicDemo.tsx';
+import ToggleGroupBasicDemoCode from '@react-demos/toggle-group-demo/ToggleGroupBasicDemo.tsx?code';
+import ToggleGroupMultipleDemo from '@react-demos/toggle-group-demo/ToggleGroupMultipleDemo.tsx';
+import ToggleGroupMultipleDemoCode from '@react-demos/toggle-group-demo/ToggleGroupMultipleDemo.tsx?code';
+import ToggleGroupSizesDemo from '@react-demos/toggle-group-demo/ToggleGroupSizesDemo.tsx';
+import ToggleGroupSizesDemoCode from '@react-demos/toggle-group-demo/ToggleGroupSizesDemo.tsx?code';
+import ToggleGroupRootProviderDemo from '@react-demos/toggle-group-demo/ToggleGroupRootProviderDemo.tsx';
+import ToggleGroupRootProviderDemoCode from '@react-demos/toggle-group-demo/ToggleGroupRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={ToggleGroupBasicDemoCode}>
+  <ToggleGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use the <code>multiple</code> prop to allow selecting multiple items.
+
+<ComponentPreview code={ToggleGroupMultipleDemoCode}>
+  <ToggleGroupMultipleDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the `size` prop to change the toggle group item size.
+
+<ComponentPreview code={ToggleGroupSizesDemoCode}>
+  <ToggleGroupSizesDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `ToggleGroupBase.RootProvider` when you need to control the toggle group state externally.
+
+<ComponentPreview code={ToggleGroupRootProviderDemoCode}>
+  <ToggleGroupRootProviderDemo client:load />
+</ComponentPreview>
+
+```tsx
+import { useToggleGroup } from "@ark-ui/solid/toggle-group";
+import { ToggleGroupBase, ToggleGroupItem } from "~/components/ui";
+
+const tg = useToggleGroup({ defaultValue: ["left"] });
+
+<ToggleGroupBase.RootProvider value={tg}>
+  <ToggleGroupItem value="left"><AlignLeftIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="center"><AlignCenterIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="right"><AlignRightIcon /></ToggleGroupItem>
+</ToggleGroupBase.RootProvider>
+```

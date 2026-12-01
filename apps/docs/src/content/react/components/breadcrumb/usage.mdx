@@ -1,0 +1,42 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import BreadcrumbBasicDemo from "@react-demos/breadcrumb-demo/BreadcrumbBasicDemo.tsx";
+import BreadcrumbBasicDemoCode from "@react-demos/breadcrumb-demo/BreadcrumbBasicDemo.tsx?code";
+import BreadcrumbLinkDemo from "@react-demos/breadcrumb-demo/BreadcrumbLinkDemo.tsx";
+import BreadcrumbLinkDemoCode from "@react-demos/breadcrumb-demo/BreadcrumbLinkDemo.tsx?code";
+import BreadcrumbEllipsisDemo from "@react-demos/breadcrumb-demo/BreadcrumbEllipsisDemo.tsx";
+import BreadcrumbEllipsisDemoCode from "@react-demos/breadcrumb-demo/BreadcrumbEllipsisDemo.tsx?code";
+import BreadcrumbCustomSeparatorDemo from "@react-demos/breadcrumb-demo/BreadcrumbCustomSeparatorDemo.tsx";
+import BreadcrumbCustomSeparatorDemoCode from "@react-demos/breadcrumb-demo/BreadcrumbCustomSeparatorDemo.tsx?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={BreadcrumbBasicDemoCode}>
+  <BreadcrumbBasicDemo client:load />
+</ComponentPreview>
+
+### Link and Current Page
+
+Combine navigation links with the current page indicator.
+
+<ComponentPreview code={BreadcrumbLinkDemoCode}>
+  <BreadcrumbLinkDemo client:load />
+</ComponentPreview>
+
+### Ellipsis
+
+Collapse intermediate items into an ellipsis for long paths.
+
+<ComponentPreview code={BreadcrumbEllipsisDemoCode}>
+  <BreadcrumbEllipsisDemo client:load />
+</ComponentPreview>
+
+### Custom Separator
+
+Use a custom icon or element as the separator.
+
+<ComponentPreview code={BreadcrumbCustomSeparatorDemoCode}>
+  <BreadcrumbCustomSeparatorDemo client:load />
+</ComponentPreview>

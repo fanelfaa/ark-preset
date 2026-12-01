@@ -1,0 +1,105 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add typography -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/typography.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const typographyVariants = tv({
+  slots: {
+    h1: "scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
+    h2: "scroll-m-20 pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0",
+    h3: "scroll-m-20 text-2xl font-semibold tracking-tight",
+    h4: "scroll-m-20 text-xl font-semibold tracking-tight",
+    h5: "scroll-m-20 text-lg font-semibold tracking-tight",
+    h6: "scroll-m-20 text-base font-semibold tracking-tight",
+    p: "leading-7",
+    lead: "text-xl text-muted-foreground",
+    large: "text-lg font-semibold",
+    small: "text-sm font-medium leading-none",
+    muted: "text-sm text-muted-foreground",
+    code: "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+    blockquote: "mt-6 border-l-2 border-border pl-6 italic text-muted-foreground",
+    list: "my-6 ml-6 list-disc [&>li]:mt-2",
+  },
+});
+
+export type TypographyVariants = VariantProps<typeof typographyVariants>;
+```
+
+Create the component file at `src/components/typography/index.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps, ComponentType } from "react";
+import { ark } from "@ark-ui/react/factory";
+import { typographyVariants, type TypographyVariants } from "../recipes/typography";
+
+const styles = typographyVariants();
+
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type HeadingProps = ComponentProps<typeof ark.h1> & { level?: HeadingLevel };
+
+const headingTags = {
+  1: "h1",
+  2: "h2",
+  3: "h3",
+  4: "h4",
+  5: "h5",
+  6: "h6",
+} as const satisfies Record<HeadingLevel, "h1" | "h2" | "h3" | "h4" | "h5" | "h6">;
+
+function Heading({ className, level = 1, ...props }: HeadingProps) {
+  const slot = headingTags[level];
+  const Tag = ark[slot] as ComponentType<ComponentProps<typeof ark.h1>>;
+  return <Tag className={styles[slot]({ className })} {...props} />;
+}
+
+type TypographySlot = "p" | "lead" | "large" | "small" | "muted" | "code" | "blockquote" | "list";
+
+function createTypographyPart<E extends "p" | "div" | "small" | "code" | "blockquote" | "ul">(
+  tag: E,
+  slot: TypographySlot,
+) {
+  const Tag = ark[tag] as ComponentType<{ className?: string }>;
+  return function TypographyPart({ className, ...props }: ComponentProps<(typeof ark)[E]>) {
+    return <Tag className={styles[slot]({ className })} {...props} />;
+  };
+}
+
+const Paragraph = createTypographyPart("p", "p");
+const TextLead = createTypographyPart("p", "lead");
+const TextLarge = createTypographyPart("div", "large");
+const TextSmall = createTypographyPart("small", "small");
+const TextMuted = createTypographyPart("p", "muted");
+const TextInlineCode = createTypographyPart("code", "code");
+const TextBlockquote = createTypographyPart("blockquote", "blockquote");
+const TextList = createTypographyPart("ul", "list");
+
+export {
+  Heading,
+  Paragraph,
+  TextLead,
+  TextLarge,
+  TextSmall,
+  TextMuted,
+  TextInlineCode,
+  TextBlockquote,
+  TextList,
+  typographyVariants,
+  type TypographyVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

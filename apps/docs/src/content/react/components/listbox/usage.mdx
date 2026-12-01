@@ -1,0 +1,52 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ListboxBasicDemo from '@react-demos/listbox-demo/ListboxBasicDemo.tsx';
+import ListboxBasicDemoCode from '@react-demos/listbox-demo/ListboxBasicDemo.tsx?code';
+import ListboxMultipleDemo from '@react-demos/listbox-demo/ListboxMultipleDemo.tsx';
+import ListboxMultipleDemoCode from '@react-demos/listbox-demo/ListboxMultipleDemo.tsx?code';
+import ListboxHorizontalDemo from '@react-demos/listbox-demo/ListboxHorizontalDemo.tsx';
+import ListboxHorizontalDemoCode from '@react-demos/listbox-demo/ListboxHorizontalDemo.tsx?code';
+import ListboxRootProviderDemo from '@react-demos/listbox-demo/ListboxRootProviderDemo.tsx';
+import ListboxRootProviderDemoCode from '@react-demos/listbox-demo/ListboxRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic listbox for single-item selection.
+
+<ComponentPreview code={ListboxBasicDemoCode}>
+  <ListboxBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use `selectionMode="multiple"` to allow selecting multiple items:
+
+<ComponentPreview code={ListboxMultipleDemoCode}>
+  <ListboxMultipleDemo client:load />
+</ComponentPreview>
+
+### Horizontal Orientation
+
+Use `orientation="horizontal"` for a horizontal layout:
+
+<ComponentPreview code={ListboxHorizontalDemoCode}>
+  <ListboxHorizontalDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `ListboxBase`:
+
+```tsx
+import { ListboxBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the listbox machine, use `useListbox` with `ListboxBase.RootProvider`:
+
+<ComponentPreview code={ListboxRootProviderDemoCode}>
+  <ListboxRootProviderDemo client:load />
+</ComponentPreview>

@@ -1,0 +1,178 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add slider -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/slider.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const sliderVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5 w-full",
+    valueText: "text-base md:text-sm font-medium",
+    control: "relative flex items-center w-full h-5",
+    track: "h-1.5 w-full rounded-full bg-muted overflow-hidden",
+    range:
+      "h-full rounded-full bg-primary transition-[left,right,width] duration-200 data-[dragging]:transition-[left,right,width] data-[dragging]:duration-75",
+    thumb:
+      "size-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-[left,right,width,height,box-shadow] duration-200 hover:size-6 data-[dragging]:size-6 data-[dragging]:ring-4 data-[dragging]:ring-ring/30 data-[dragging]:transition-[left,right,width,height,box-shadow] data-[dragging]:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    draggingIndicator: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
+    markerGroup: "flex justify-between w-full px-0.5",
+    marker: "text-xs text-muted-foreground",
+    hiddenInput: "sr-only",
+  },
+  variants: {
+    disabled: {
+      true: {
+        thumb: "disabled:pointer-events-none disabled:opacity-50",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+});
+
+export type SliderVariants = VariantProps<typeof sliderVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/slider/slider.base.tsx`:
+
+```tsx
+"use client";
+
+import { Slider as ArkSlider } from "@ark-ui/react/slider";
+import { sliderVariants, labelVariants } from "../recipes/slider";
+
+const styles = sliderVariants();
+
+function Root({ className, ...props }: ArkSlider.RootProps) {
+  return <ArkSlider.Root className={styles.root({ className })} {...props} />;
+}
+
+function RootProvider({ className, ...props }: ArkSlider.RootProviderProps) {
+  return <ArkSlider.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function Label({ className, ...props }: ArkSlider.LabelProps) {
+  return <ArkSlider.Label className={labelVariants({ className })} {...props} />;
+}
+
+function ValueText({ className, ...props }: ArkSlider.ValueTextProps) {
+  return <ArkSlider.ValueText className={styles.valueText({ className })} {...props} />;
+}
+
+function Control({ className, ...props }: ArkSlider.ControlProps) {
+  return <ArkSlider.Control className={styles.control({ className })} {...props} />;
+}
+
+function Track({ className, ...props }: ArkSlider.TrackProps) {
+  return <ArkSlider.Track className={styles.track({ className })} {...props} />;
+}
+
+function Range({ className, ...props }: ArkSlider.RangeProps) {
+  return <ArkSlider.Range className={styles.range({ className })} {...props} />;
+}
+
+function Thumb({ className, index, ...props }: ArkSlider.ThumbProps) {
+  return <ArkSlider.Thumb className={styles.thumb({ className })} index={index} {...props} />;
+}
+
+const HiddenInput = ArkSlider.HiddenInput;
+
+function DraggingIndicator({ className, ...props }: ArkSlider.DraggingIndicatorProps) {
+  return (
+    <ArkSlider.DraggingIndicator className={styles.draggingIndicator({ className })} {...props} />
+  );
+}
+
+function MarkerGroup({ className, ...props }: ArkSlider.MarkerGroupProps) {
+  return <ArkSlider.MarkerGroup className={styles.markerGroup({ className })} {...props} />;
+}
+
+function Marker({ className, value, ...props }: ArkSlider.MarkerProps) {
+  return <ArkSlider.Marker className={styles.marker({ className })} value={value} {...props} />;
+}
+
+export const Slider = {
+  Root,
+  RootProvider,
+  Label,
+  ValueText,
+  Control,
+  Track,
+  Range,
+  Thumb,
+  HiddenInput,
+  DraggingIndicator,
+  MarkerGroup,
+  Marker,
+};
+```
+
+`src/components/slider/index.tsx`:
+
+```tsx
+"use client";
+
+import { Slider as ArkSlider } from "@ark-ui/react/slider";
+import { sliderVariants, type SliderVariants } from "../recipes/slider";
+import { Slider as SliderBase } from "./slider.base";
+
+const Slider = SliderBase.Root;
+const SliderRootProvider = SliderBase.RootProvider;
+const SliderLabel = SliderBase.Label;
+const SliderValueText = SliderBase.ValueText;
+
+function SliderControl({ children, ...props }: ArkSlider.ControlProps) {
+  return (
+    <SliderBase.Control {...props}>
+      <SliderBase.Track>
+        <SliderBase.Range />
+      </SliderBase.Track>
+      {children}
+    </SliderBase.Control>
+  );
+}
+
+function SliderThumb({ children, index, ...props }: ArkSlider.ThumbProps) {
+  return (
+    <SliderBase.Thumb index={index} {...props}>
+      {children}
+      <SliderBase.HiddenInput />
+    </SliderBase.Thumb>
+  );
+}
+
+const SliderMarker = SliderBase.Marker;
+const SliderMarkerGroup = SliderBase.MarkerGroup;
+const SliderDraggingIndicator = SliderBase.DraggingIndicator;
+
+export {
+  Slider,
+  SliderRootProvider,
+  SliderLabel,
+  SliderValueText,
+  SliderControl,
+  SliderThumb,
+  SliderMarker,
+  SliderMarkerGroup,
+  SliderDraggingIndicator,
+  SliderBase,
+  sliderVariants,
+  type SliderVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

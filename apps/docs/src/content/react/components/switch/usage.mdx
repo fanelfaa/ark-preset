@@ -1,0 +1,39 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SwitchRootProviderDemo from '@react-demos/switch-demo/SwitchRootProviderDemo.tsx';
+import SwitchRootProviderDemoCode from '@react-demos/switch-demo/SwitchRootProviderDemo.tsx?code';
+import SwitchBasicDemo from '@react-demos/switch-demo/SwitchBasicDemo.tsx';
+import SwitchBasicDemoCode from '@react-demos/switch-demo/SwitchBasicDemo.tsx?code';
+import SwitchDisabledDemo from '@react-demos/switch-demo/SwitchDisabledDemo.tsx';
+import SwitchDisabledDemoCode from '@react-demos/switch-demo/SwitchDisabledDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={SwitchBasicDemoCode}>
+  <SwitchBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> prop to disable interaction.
+
+<ComponentPreview code={SwitchDisabledDemoCode}>
+  <SwitchDisabledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `SwitchRootProvider` when you need to access the switch state outside of the switch tree. This pattern uses the `useSwitch` hook from Ark UI to create a shared context that both the switch and external elements can reference.
+
+<ComponentPreview code={SwitchRootProviderDemoCode}>
+  <SwitchRootProviderDemo  client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Switch` (Root)** — manages its own state internally. Use for simple, self-contained switches.
+- **`SwitchRootProvider`** — accepts a pre-created switch context via `useSwitch`. Use when you need to read or control the switch state from outside the component tree.

@@ -1,0 +1,231 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add listbox -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/listbox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const listboxVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1",
+    content: "flex flex-col gap-0.5 rounded-md border border-border bg-background p-1 outline-none",
+    item: [
+      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none transition-colors",
+      "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "hover:bg-muted",
+      "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+      "data-[state=checked]:bg-primary/15 data-[state=checked]:text-primary data-[state=checked]:font-medium",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    ],
+    itemText: "flex-1 text-sm",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  },
+  variants: {
+    orientation: {
+      vertical: {
+        root: "flex-col",
+        content: "flex-col",
+      },
+      horizontal: {
+        root: "flex-row",
+        content: "flex-row",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type ListboxVariants = VariantProps<typeof listboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/listbox/listbox.base.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import type { CollectionItem } from "@ark-ui/react/collection";
+import { createContext, useContext } from "react";
+import { Listbox as ArkListbox } from "@ark-ui/react/listbox";
+import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+
+type ListboxVariantContextValue = Pick<ListboxVariants, "orientation">;
+
+const ListboxVariantContext = createContext<ListboxVariantContextValue>({});
+
+const useListboxVariant = () => useContext(ListboxVariantContext);
+
+const styles = listboxVariants();
+
+type RootProps<T extends CollectionItem = { label: string; value: string }> =
+  ArkListbox.RootProps<T> & ListboxVariants;
+
+function Root<T extends CollectionItem = { label: string; value: string }>({
+  className,
+  orientation,
+  ...props
+}: RootProps<T>) {
+  return (
+    <ListboxVariantContext.Provider value={{ orientation }}>
+      <ArkListbox.Root
+        className={styles.root({ className, orientation })}
+        orientation={orientation}
+        {...props}
+      />
+    </ListboxVariantContext.Provider>
+  );
+}
+
+type RootProviderProps<T extends CollectionItem = { label: string; value: string }> =
+  ArkListbox.RootProviderProps<T> & ListboxVariants;
+
+function RootProvider<T extends CollectionItem = { label: string; value: string }>({
+  className,
+  orientation,
+  ...props
+}: RootProviderProps<T>) {
+  return (
+    <ListboxVariantContext.Provider value={{ orientation }}>
+      <ArkListbox.RootProvider className={styles.root({ className, orientation })} {...props} />
+    </ListboxVariantContext.Provider>
+  );
+}
+
+type ContentProps = ComponentProps<typeof ArkListbox.Content> & ListboxVariants;
+
+function Content({ className, orientation, ...props }: ContentProps) {
+  const ctx = useListboxVariant();
+  return (
+    <ArkListbox.Content
+      className={styles.content({ className, orientation: orientation ?? ctx?.orientation })}
+      {...props}
+    />
+  );
+}
+
+type ItemProps = ComponentProps<typeof ArkListbox.Item> & ListboxVariants;
+
+function Item({ className, orientation, ...props }: ItemProps) {
+  const ctx = useListboxVariant();
+  return (
+    <ArkListbox.Item
+      className={styles.item({ className, orientation: orientation ?? ctx?.orientation })}
+      {...props}
+    />
+  );
+}
+
+function ItemText({ className, ...props }: ComponentProps<typeof ArkListbox.ItemText>) {
+  return <ArkListbox.ItemText className={styles.itemText({ className })} {...props} />;
+}
+
+function ItemIndicator({ className, ...props }: ComponentProps<typeof ArkListbox.ItemIndicator>) {
+  return <ArkListbox.ItemIndicator className={styles.itemIndicator({ className })} {...props} />;
+}
+
+function Empty({ ...props }: ComponentProps<typeof ArkListbox.Empty>) {
+  return <ArkListbox.Empty {...props} />;
+}
+
+function ItemGroup({ ...props }: ComponentProps<typeof ArkListbox.ItemGroup>) {
+  return <ArkListbox.ItemGroup {...props} />;
+}
+
+function ItemGroupLabel({ ...props }: ComponentProps<typeof ArkListbox.ItemGroupLabel>) {
+  return <ArkListbox.ItemGroupLabel {...props} />;
+}
+
+function ValueText({ ...props }: ComponentProps<typeof ArkListbox.ValueText>) {
+  return <ArkListbox.ValueText {...props} />;
+}
+
+function Input({ ...props }: ComponentProps<typeof ArkListbox.Input>) {
+  return <ArkListbox.Input {...props} />;
+}
+
+export const Listbox = {
+  Root,
+  RootProvider,
+  Content,
+  Item,
+  ItemText,
+  ItemIndicator,
+  Empty,
+  ItemGroup,
+  ItemGroupLabel,
+  ValueText,
+  Input,
+};
+
+export { ListboxVariantContext, useListboxVariant };
+```
+
+`src/components/listbox/index.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import type { CollectionItem } from "@ark-ui/react/collection";
+import { Listbox as ArkListbox } from "@ark-ui/react/listbox";
+import { Listbox as ListboxBase } from "./listbox.base";
+
+function Listbox<T extends CollectionItem = { label: string; value: string }>({
+  children,
+  ...props
+}: ComponentProps<typeof ListboxBase.Root<T>>) {
+  return (
+    <ListboxBase.Root {...props}>
+      <ListboxBase.Content>{children}</ListboxBase.Content>
+    </ListboxBase.Root>
+  );
+}
+
+function ListboxItem({ children, ...props }: ComponentProps<typeof ArkListbox.Item>) {
+  return (
+    <ListboxBase.Item {...props}>
+      <ListboxBase.ItemText>{children}</ListboxBase.ItemText>
+      <ListboxBase.ItemIndicator>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-4"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </ListboxBase.ItemIndicator>
+    </ListboxBase.Item>
+  );
+}
+
+const ListboxContent = ListboxBase.Content;
+const ListboxEmpty = ListboxBase.Empty;
+const ListboxRootProvider = ListboxBase.RootProvider;
+
+export { Listbox, ListboxItem, ListboxContent, ListboxEmpty, ListboxRootProvider, ListboxBase };
+
+export { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

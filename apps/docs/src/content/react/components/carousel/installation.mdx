@@ -1,0 +1,151 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add carousel -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/carousel.ts`:
+
+```ts
+import { tv } from "tailwind-variants";
+
+export const carouselVariants = tv({
+  slots: {
+    root: "flex flex-col relative w-full",
+    control: "flex items-center justify-between gap-2",
+    itemGroup: "flex flex-1 overflow-hidden rounded-lg",
+    item: "flex-0 flex-shrink-0 min-w-0",
+    prevTrigger:
+      "inline-flex items-center justify-center size-9 cursor-pointer rounded-md border border-input bg-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+    nextTrigger:
+      "inline-flex items-center justify-center size-9 cursor-pointer rounded-md border border-input bg-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+    indicatorGroup: "flex justify-center gap-2",
+    indicator:
+      "size-2.5 rounded-full bg-muted data-[current]:bg-foreground cursor-pointer transition-colors",
+    autoplayTrigger:
+      "inline-flex items-center justify-center size-8 rounded-full bg-background/80 transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent",
+    progressText: "text-sm font-medium font-variant-numeric tabular-nums",
+  },
+});
+
+export type CarouselVariants = ReturnType<typeof carouselVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/carousel/carousel.base.tsx`:
+
+```tsx
+"use client";
+
+import { Carousel as ArkCarousel } from "@ark-ui/react/carousel";
+import { carouselVariants } from "../recipes/carousel";
+
+const styles = carouselVariants();
+
+function Root({ className, ...props }: ArkCarousel.RootProps) {
+  return <ArkCarousel.Root className={styles.root({ className })} {...props} />;
+}
+
+function RootProvider({ className, ...props }: ArkCarousel.RootProviderProps) {
+  return <ArkCarousel.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function Control({ className, ...props }: ArkCarousel.ControlProps) {
+  return <ArkCarousel.Control className={styles.control({ className })} {...props} />;
+}
+
+function ItemGroup({ className, ...props }: ArkCarousel.ItemGroupProps) {
+  return <ArkCarousel.ItemGroup className={styles.itemGroup({ className })} {...props} />;
+}
+
+function Item({ className, ...props }: ArkCarousel.ItemProps) {
+  return <ArkCarousel.Item className={styles.item({ className })} {...props} />;
+}
+
+function PrevTrigger({ className, ...props }: ArkCarousel.PrevTriggerProps) {
+  return <ArkCarousel.PrevTrigger className={styles.prevTrigger({ className })} {...props} />;
+}
+
+function NextTrigger({ className, ...props }: ArkCarousel.NextTriggerProps) {
+  return <ArkCarousel.NextTrigger className={styles.nextTrigger({ className })} {...props} />;
+}
+
+function IndicatorGroup({ className, ...props }: ArkCarousel.IndicatorGroupProps) {
+  return <ArkCarousel.IndicatorGroup className={styles.indicatorGroup({ className })} {...props} />;
+}
+
+function Indicator({ className, ...props }: ArkCarousel.IndicatorProps) {
+  return <ArkCarousel.Indicator className={styles.indicator({ className })} {...props} />;
+}
+
+function AutoplayTrigger({ className, ...props }: ArkCarousel.AutoplayTriggerProps) {
+  return (
+    <ArkCarousel.AutoplayTrigger className={styles.autoplayTrigger({ className })} {...props} />
+  );
+}
+
+function ProgressText({ className, ...props }: ArkCarousel.ProgressTextProps) {
+  return <ArkCarousel.ProgressText className={styles.progressText({ className })} {...props} />;
+}
+
+const AutoplayIndicator = ArkCarousel.AutoplayIndicator;
+
+export const Carousel = {
+  Root,
+  RootProvider,
+  Control,
+  ItemGroup,
+  Item,
+  PrevTrigger,
+  NextTrigger,
+  IndicatorGroup,
+  Indicator,
+  AutoplayTrigger,
+  ProgressText,
+  AutoplayIndicator,
+};
+```
+
+`src/components/carousel/index.tsx`:
+
+```tsx
+"use client";
+
+import { Carousel as CarouselBase } from "./carousel.base";
+
+const Carousel = CarouselBase.Root;
+const CarouselControl = CarouselBase.Control;
+const CarouselItemGroup = CarouselBase.ItemGroup;
+const CarouselItem = CarouselBase.Item;
+const CarouselPrevTrigger = CarouselBase.PrevTrigger;
+const CarouselNextTrigger = CarouselBase.NextTrigger;
+const CarouselIndicatorGroup = CarouselBase.IndicatorGroup;
+const CarouselIndicator = CarouselBase.Indicator;
+const CarouselAutoplayTrigger = CarouselBase.AutoplayTrigger;
+const CarouselProgressText = CarouselBase.ProgressText;
+
+export {
+  Carousel,
+  CarouselControl,
+  CarouselItemGroup,
+  CarouselItem,
+  CarouselPrevTrigger,
+  CarouselNextTrigger,
+  CarouselIndicatorGroup,
+  CarouselIndicator,
+  CarouselAutoplayTrigger,
+  CarouselProgressText,
+  CarouselBase,
+};
+
+export { carouselVariants, type CarouselVariants } from "../recipes/carousel";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

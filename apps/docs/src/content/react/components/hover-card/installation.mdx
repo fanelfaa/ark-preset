@@ -1,0 +1,130 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add hover-card -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/hover-card.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const hoverCardVariants = tv({
+  slots: {
+    root: "inline-flex",
+    trigger:
+      "inline-flex items-center justify-center gap-2 rounded-md border border-input bg-transparent px-4 py-2 text-sm font-medium text-foreground ring-offset-background transition-colors hover:bg-accent max-sm:select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    positioner: "",
+    content:
+      "z-[100] w-72 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+    arrow: "[--arrow-size:10px]",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+  },
+});
+
+export type HoverCardVariants = VariantProps<typeof hoverCardVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/hover-card/hover-card.base.tsx`:
+
+```tsx
+"use client";
+
+import { HoverCard as ArkHoverCard } from "@ark-ui/react/hover-card";
+import { Portal } from "@ark-ui/react/portal";
+import { buttonVariants, hoverCardVariants, type ButtonVariants } from "../recipes/hover-card";
+
+const styles = hoverCardVariants();
+
+const Root = ArkHoverCard.Root;
+const RootProvider = ArkHoverCard.RootProvider;
+
+function Trigger({
+  className,
+  variant,
+  size,
+  ...props
+}: ArkHoverCard.TriggerProps & ButtonVariants) {
+  return (
+    <ArkHoverCard.Trigger className={buttonVariants({ variant, size, className })} {...props} />
+  );
+}
+
+function Positioner({ className, ...props }: ArkHoverCard.PositionerProps) {
+  return (
+    <Portal>
+      <ArkHoverCard.Positioner className={styles.positioner({ className })} {...props} />
+    </Portal>
+  );
+}
+
+function Content({ className, ...props }: ArkHoverCard.ContentProps) {
+  return <ArkHoverCard.Content className={styles.content({ className })} {...props} />;
+}
+
+function Arrow({ className, ...props }: ArkHoverCard.ArrowProps) {
+  return <ArkHoverCard.Arrow className={styles.arrow({ className })} {...props} />;
+}
+
+function ArrowTip({ className, ...props }: ArkHoverCard.ArrowTipProps) {
+  return <ArkHoverCard.ArrowTip className={styles.arrowTip({ className })} {...props} />;
+}
+
+export const HoverCard = {
+  Root,
+  RootProvider,
+  Trigger,
+  Positioner,
+  Content,
+  Arrow,
+  ArrowTip,
+};
+```
+
+`src/components/hover-card/index.tsx`:
+
+```tsx
+"use client";
+
+import type { HoverCard as ArkHoverCard } from "@ark-ui/react/hover-card";
+import { HoverCard as HoverCardBase } from "./hover-card.base";
+
+const HoverCard = HoverCardBase.Root;
+const HoverCardTrigger = HoverCardBase.Trigger;
+
+type HoverCardContentProps = ArkHoverCard.ContentProps & {
+  /** When true, renders an arrow pointing to the trigger element */
+  useArrow?: boolean;
+};
+
+function HoverCardContent({ useArrow, children, ...props }: HoverCardContentProps) {
+  return (
+    <HoverCardBase.Positioner>
+      <HoverCardBase.Content {...props}>
+        {useArrow && (
+          <HoverCardBase.Arrow>
+            <HoverCardBase.ArrowTip />
+          </HoverCardBase.Arrow>
+        )}
+        {children}
+      </HoverCardBase.Content>
+    </HoverCardBase.Positioner>
+  );
+}
+
+export { HoverCard, HoverCardTrigger, HoverCardContent, HoverCardBase };
+
+export { hoverCardVariants, type HoverCardVariants } from "../recipes/hover-card";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/react/components/button).

@@ -1,0 +1,22 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ProgressBasicDemo from '@react-demos/progress-demo/ProgressBasicDemo.tsx';
+import ProgressBasicDemoCode from '@react-demos/progress-demo/ProgressBasicDemo.tsx?code';
+import ProgressIndeterminateDemo from '@react-demos/progress-demo/ProgressIndeterminateDemo.tsx';
+import ProgressIndeterminateDemoCode from '@react-demos/progress-demo/ProgressIndeterminateDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={ProgressBasicDemoCode}>
+  <ProgressBasicDemo client:load />
+</ComponentPreview>
+
+### Indeterminate
+
+Pass `value={null}` to render an indeterminate progress bar:
+
+<ComponentPreview code={ProgressIndeterminateDemoCode}>
+  <ProgressIndeterminateDemo client:load />
+</ComponentPreview>

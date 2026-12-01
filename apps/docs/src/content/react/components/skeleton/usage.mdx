@@ -1,0 +1,42 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SkeletonBasicDemo from '@react-demos/skeleton-demo/SkeletonBasicDemo.tsx';
+import SkeletonBasicDemoCode from '@react-demos/skeleton-demo/SkeletonBasicDemo.tsx?code';
+import SkeletonAvatarDemo from '@react-demos/skeleton-demo/SkeletonAvatarDemo.tsx';
+import SkeletonAvatarDemoCode from '@react-demos/skeleton-demo/SkeletonAvatarDemo.tsx?code';
+import SkeletonCardDemo from '@react-demos/skeleton-demo/SkeletonCardDemo.tsx';
+import SkeletonCardDemoCode from '@react-demos/skeleton-demo/SkeletonCardDemo.tsx?code';
+import SkeletonCustomizingDemo from '@react-demos/skeleton-demo/SkeletonCustomizingDemo.tsx';
+import SkeletonCustomizingDemoCode from '@react-demos/skeleton-demo/SkeletonCustomizingDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={SkeletonBasicDemoCode}>
+  <SkeletonBasicDemo client:load />
+</ComponentPreview>
+
+### Avatar Placeholder
+
+Use a circular skeleton as a placeholder for an avatar while loading.
+
+<ComponentPreview code={SkeletonAvatarDemoCode}>
+  <SkeletonAvatarDemo client:load />
+</ComponentPreview>
+
+### Card Skeleton
+
+Combine multiple skeleton elements to create a card loading placeholder.
+
+<ComponentPreview code={SkeletonCardDemoCode}>
+  <SkeletonCardDemo client:load />
+</ComponentPreview>
+
+### Customizing
+
+The skeleton is a simple `<div>` with `animate-pulse` and `bg-muted` applied. Use `className` to control dimensions and shape:
+
+<ComponentPreview code={SkeletonCustomizingDemoCode}>
+  <SkeletonCustomizingDemo client:load />
+</ComponentPreview>

@@ -1,0 +1,218 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add pagination -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/pagination.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const paginationVariants = tv({
+  slots: {
+    root: "mx-auto flex w-full justify-center",
+    trigger:
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 min-w-8",
+    item: [
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground",
+      "h-8 min-w-8",
+      "data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary data-[selected]:hover:text-primary-foreground",
+    ],
+    ellipsis: "flex h-8 min-w-8 items-center justify-center text-sm",
+  },
+  variants: {
+    size: {
+      sm: {
+        item: "h-7 min-w-7",
+        ellipsis: "h-7 min-w-7",
+      },
+      md: {
+        item: "h-8 min-w-8",
+        ellipsis: "h-8 min-w-8",
+      },
+      lg: {
+        item: "h-9 min-w-9",
+        ellipsis: "h-9 min-w-9",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export type PaginationVariants = VariantProps<typeof paginationVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/pagination/pagination.base.tsx`:
+
+```tsx
+"use client";
+
+import { createContext, useContext } from "react";
+import { Pagination as ArkPagination } from "@ark-ui/react/pagination";
+import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+
+type PaginationVariantContextValue = Pick<PaginationVariants, "size">;
+
+const PaginationVariantContext = createContext<PaginationVariantContextValue | undefined>(
+  undefined,
+);
+
+const usePaginationVariant = () => useContext(PaginationVariantContext);
+
+const styles = paginationVariants();
+
+function Root({ className, size, ...props }: ArkPagination.RootProps & PaginationVariants) {
+  return (
+    <PaginationVariantContext.Provider value={{ size }}>
+      <ArkPagination.Root className={styles.root({ className, size })} {...props} />
+    </PaginationVariantContext.Provider>
+  );
+}
+
+function RootProvider({
+  className,
+  size,
+  ...props
+}: ArkPagination.RootProviderProps & PaginationVariants) {
+  return (
+    <PaginationVariantContext.Provider value={{ size }}>
+      <ArkPagination.RootProvider className={styles.root({ className, size })} {...props} />
+    </PaginationVariantContext.Provider>
+  );
+}
+
+function Ellipsis({ className, size, ...props }: ArkPagination.EllipsisProps & PaginationVariants) {
+  const ctx = usePaginationVariant();
+  return (
+    <ArkPagination.Ellipsis
+      className={styles.ellipsis({ className, size: size ?? ctx?.size })}
+      {...props}
+    />
+  );
+}
+
+function FirstTrigger({ className, ...props }: ArkPagination.FirstTriggerProps) {
+  return <ArkPagination.FirstTrigger className={styles.trigger({ className })} {...props} />;
+}
+
+function Item({ className, size, ...props }: ArkPagination.ItemProps & PaginationVariants) {
+  const ctx = usePaginationVariant();
+  return (
+    <ArkPagination.Item
+      className={styles.item({
+        className,
+        size: size ?? ctx?.size,
+      })}
+      {...props}
+    />
+  );
+}
+
+function LastTrigger({ className, ...props }: ArkPagination.LastTriggerProps) {
+  return <ArkPagination.LastTrigger className={styles.trigger({ className })} {...props} />;
+}
+
+function NextTrigger({ className, ...props }: ArkPagination.NextTriggerProps) {
+  return <ArkPagination.NextTrigger className={styles.trigger({ className })} {...props} />;
+}
+
+function PrevTrigger({ className, ...props }: ArkPagination.PrevTriggerProps) {
+  return <ArkPagination.PrevTrigger className={styles.trigger({ className })} {...props} />;
+}
+
+export const Pagination = {
+  Root,
+  RootProvider,
+  Ellipsis,
+  FirstTrigger,
+  Item,
+  LastTrigger,
+  NextTrigger,
+  PrevTrigger,
+};
+
+export { PaginationVariantContext, usePaginationVariant };
+```
+
+`src/components/pagination/index.tsx`:
+
+```tsx
+"use client";
+
+import { Pagination as ArkPagination } from "@ark-ui/react/pagination";
+import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+import { Pagination as PaginationBase } from "./pagination.base";
+
+function Pagination({
+  className,
+  size,
+  children,
+  ...props
+}: ArkPagination.RootProps & PaginationVariants) {
+  return (
+    <PaginationBase.Root className={className} size={size} {...props}>
+      {children}
+    </PaginationBase.Root>
+  );
+}
+
+const PaginationRoot = Pagination;
+
+function PaginationItem({ className, ...props }: ArkPagination.ItemProps & PaginationVariants) {
+  return <PaginationBase.Item className={className} {...props} />;
+}
+
+const PaginationPrevTrigger = PaginationBase.PrevTrigger;
+const PaginationNextTrigger = PaginationBase.NextTrigger;
+const PaginationFirstTrigger = PaginationBase.FirstTrigger;
+const PaginationLastTrigger = PaginationBase.LastTrigger;
+const PaginationEllipsis = PaginationBase.Ellipsis;
+
+function PaginationPageList() {
+  return (
+    <ArkPagination.Context>
+      {(pagination) =>
+        pagination.pages.map((page, index) =>
+          page.type === "page" ? (
+            <PaginationBase.Item key={page.value} type="page" value={page.value}>
+              {page.value}
+            </PaginationBase.Item>
+          ) : (
+            <PaginationBase.Ellipsis key={`ellipsis-${index}`} index={index}>
+              ...
+            </PaginationBase.Ellipsis>
+          ),
+        )
+      }
+    </ArkPagination.Context>
+  );
+}
+
+export {
+  Pagination,
+  PaginationRoot,
+  PaginationItem,
+  PaginationPrevTrigger,
+  PaginationNextTrigger,
+  PaginationFirstTrigger,
+  PaginationLastTrigger,
+  PaginationEllipsis,
+  PaginationPageList,
+  PaginationBase,
+  paginationVariants,
+  type PaginationVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

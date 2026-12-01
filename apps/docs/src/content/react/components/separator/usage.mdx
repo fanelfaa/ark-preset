@@ -1,0 +1,22 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SeparatorBasicDemo from '@react-demos/separator-demo/SeparatorBasicDemo.tsx';
+import SeparatorBasicDemoCode from '@react-demos/separator-demo/SeparatorBasicDemo.tsx?code';
+import SeparatorVerticalDemo from '@react-demos/separator-demo/SeparatorVerticalDemo.tsx';
+import SeparatorVerticalDemoCode from '@react-demos/separator-demo/SeparatorVerticalDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={SeparatorBasicDemoCode}>
+  <SeparatorBasicDemo client:load />
+</ComponentPreview>
+
+### Vertical
+
+Set the <code>orientation</code> prop to <code>"vertical"</code> for a vertical separator.
+
+<ComponentPreview code={SeparatorVerticalDemoCode}>
+  <SeparatorVerticalDemo client:load />
+</ComponentPreview>

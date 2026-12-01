@@ -1,0 +1,33 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SpinnerBasicDemo from '@react-demos/spinner-demo/SpinnerBasicDemo.tsx';
+import SpinnerBasicDemoCode from '@react-demos/spinner-demo/SpinnerBasicDemo.tsx?code';
+import SpinnerSizesDemo from '@react-demos/spinner-demo/SpinnerSizesDemo.tsx';
+import SpinnerSizesDemoCode from '@react-demos/spinner-demo/SpinnerSizesDemo.tsx?code';
+import SpinnerWithTextDemo from '@react-demos/spinner-demo/SpinnerWithTextDemo.tsx';
+import SpinnerWithTextDemoCode from '@react-demos/spinner-demo/SpinnerWithTextDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={SpinnerBasicDemoCode}>
+  <SpinnerBasicDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the <code>size</code> prop to change the spinner size.
+
+<ComponentPreview code={SpinnerSizesDemoCode}>
+  <SpinnerSizesDemo client:load />
+</ComponentPreview>
+
+### With Text
+
+Display a text label alongside the spinner.
+
+<ComponentPreview code={SpinnerWithTextDemoCode}>
+  <SpinnerWithTextDemo client:load />
+</ComponentPreview>
+
