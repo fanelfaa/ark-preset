@@ -22,9 +22,7 @@ function App() {
 
 ## Components
 
-10 MVP components available:
-
-`badge`, `button`, `card`, `checkbox`, `dialog`, `input`, `scroll-area`, `select`, `tabs`, `toast`.
+46 components available, matching `@ark-preset/solid`. See [COMPONENT_TODOS.md](../../COMPONENT_TODOS.md) for the full list.
 
 ## Peer Dependencies
 

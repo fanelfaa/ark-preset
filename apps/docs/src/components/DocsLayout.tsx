@@ -6,7 +6,12 @@ import {
   DrawerTrigger,
   DrawerContent,
   DrawerBase,
+  Select,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
 } from "@ark-preset/solid";
+import { createListCollection } from "@ark-ui/solid";
 import { sidebarNav } from "../sidebar-nav";
 import { GitHubIcon } from "./GitHubIcon";
 import { ThemeToggle } from "./ThemeToggle";
@@ -17,10 +22,25 @@ interface DocsLayoutProps {
   isHome?: boolean;
   currentPath?: string;
   availableComponents?: string[];
+  availableByFramework?: Record<string, string[]>;
 }
+
+const frameworks = createListCollection({
+  items: [
+    { label: "Solid", value: "solid" },
+    { label: "React", value: "react" },
+  ],
+});
 
 export const DocsLayout: Component<DocsLayoutProps> = (props) => {
   const framework = () => props.currentFramework || "solid";
+
+  const switchFramework = (next: string) => {
+    if (next === framework()) return;
+    const slug = window.location.pathname.match(/^\/(?:solid|react)\/components\/([^/]+)\/?$/)?.[1];
+    const target = slug && props.availableByFramework?.[next]?.includes(slug) ? slug : "button";
+    window.location.href = `/${next}/components/${target}`;
+  };
 
   return (
     <>
@@ -55,18 +75,21 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
             </div>
             <div class="flex items-center gap-4">
               <ThemeToggle />
-              <select
-                id="framework-selector"
-                class="bg-transparent border border-border rounded-md px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-primary"
-                data-testid="framework-selector"
-              >
-                <option value="solid" selected={framework() === "solid"}>
-                  Solid
-                </option>
-                <option value="react" selected={framework() === "react"}>
-                  React
-                </option>
-              </select>
+              <div class="w-28">
+                <Select
+                  collection={frameworks}
+                  value={[framework()]}
+                  onValueChange={(details) => switchFramework(details.value[0])}
+                  positioning={{ placement: "bottom-end" }}
+                >
+                  <SelectTrigger data-testid="framework-selector" />
+                  <SelectContent>
+                    <Index each={frameworks.items}>
+                      {(item) => <SelectItem item={item()}>{item().label}</SelectItem>}
+                    </Index>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
           </div>
         </header>

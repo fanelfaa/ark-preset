@@ -13,6 +13,9 @@ const REACT_MVP = [
   "toast",
 ];
 
+// Pure HTML/CSS components (shadcn parity) have no Ark UI docs page to link to.
+const NO_ARK_DOCS = new Set(["badge", "button", "card"]);
+
 test.describe("React Docs Islands", () => {
   for (const slug of REACT_MVP) {
     test(`/react/components/${slug} renders without console or page errors`, async ({ page }) => {
@@ -25,10 +28,12 @@ test.describe("React Docs Islands", () => {
       const response = await page.goto(`/react/components/${slug}`);
       expect(response?.status()).toBe(200);
       await expect(page.locator("main h1")).toBeVisible();
-      await expect(
-        page.locator("main").getByRole("link", { name: "Docs", exact: true }),
-      ).toBeVisible();
-      await expect(page.locator('[data-testid="framework-selector"]')).toHaveValue("react");
+      if (!NO_ARK_DOCS.has(slug)) {
+        await expect(
+          page.locator("main").getByRole("link", { name: "Docs", exact: true }),
+        ).toBeVisible();
+      }
+      await expect(page.locator('[data-testid="framework-selector"]')).toContainText("React");
       expect(errors).toEqual([]);
     });
   }
