@@ -6,7 +6,7 @@
 
 ## OVERVIEW
 
-Monorepo UI library with Ark UI primitives, Solid.js implementations, CLI tool, and documentation site. 51/88 components done.
+Monorepo UI library with Ark UI primitives, Solid.js and React implementations, CLI tool, and documentation site. 51/88 components done.
 
 ## STRUCTURE
 
@@ -15,6 +15,7 @@ Monorepo UI library with Ark UI primitives, Solid.js implementations, CLI tool, 
 ├── packages/          # UI libraries and CLI
 │   ├── core/          # 47 styling recipes (tailwind-variants)
 │   ├── solid/         # 46 Solid.js component wrappers
+│   ├── react/         # 46 React 19+ component wrappers
 │   └── cli/           # CLI for component generation (@ark-preset/cli)
 ├── apps/              # Applications
 │   └── docs/          # Documentation site (Astro + Solid.js + TanStack Router)
@@ -29,6 +30,7 @@ Monorepo UI library with Ark UI primitives, Solid.js implementations, CLI tool, 
 | ------------------------ | ------------------------------- | -------------------------------------------------- |
 | Add new component recipe | packages/core/src/recipes/      | Create \*.ts file with tv() slots and variants     |
 | Add Solid.js component   | packages/solid/src/<component>/ | Create directory with .base.tsx + index.tsx        |
+| Add React component      | packages/react/src/<component>/ | Same layout as solid; see packages/react/AGENTS.md |
 | Update CLI templates     | packages/cli/src/               | Run `generate-manifest` after source changes       |
 | Update documentation     | apps/docs/src/content/docs/     | Edit MDX files per component                       |
 | Add component demo       | apps/docs/src/components/demos/ | Create demo directory with island component        |
@@ -91,6 +93,7 @@ moon run solid:dev             # Solid package watch mode
 # Build
 moon run core:build            # Build core recipes
 moon run solid:build           # Build Solid components (depends on core:build)
+moon run react:build           # Build React components (depends on core:build)
 moon run cli:build             # Build CLI (generate manifest + tsup + copy)
 moon run docs:build            # Build docs site (depends on typecheck)
 
@@ -107,7 +110,7 @@ moon ci                        # CI pipeline
 - Component completeness tracked in COMPONENT_TODOS.md (51/88 done as of June 2026)
 - Ark UI version locked via dependencies; check package.json for exact version
 - Solid.js components use inline SVG icons to avoid extra dependencies
-- React package temporarily removed — focus on Solid.js components first
+- React package (`@ark-preset/react`) is back with parity to Solid (46 components); docs have a Solid/React framework selector in the navbar
 - All 3 formerly flat .tsx files (combobox, select, drawer) refactored to directory pattern
 - TypeScript version: ^5.0.0 in packages, ^6.0.2 in docs
 - Vite version: ^6 in solid, ^8 in docs
