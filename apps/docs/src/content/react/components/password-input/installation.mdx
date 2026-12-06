@@ -1,0 +1,236 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add password-input -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/password-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const passwordInputVariants = tv({
+  slots: {
+    root: "grid gap-1.5",
+    control: "relative",
+    input:
+      "flex h-8 w-full rounded-md border border-input bg-background px-2.5 py-1.5 pr-8 text-base md:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[invalid]:border-destructive data-[invalid]:focus-visible:ring-destructive",
+    visibilityTrigger:
+      "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center size-6 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    indicator: "inline-flex items-center justify-center",
+  },
+  variants: {
+    disabled: {
+      true: {
+        root: "opacity-50 cursor-not-allowed",
+        visibilityTrigger: "pointer-events-none",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+});
+
+export type PasswordInputVariants = VariantProps<typeof passwordInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/password-input/password-input.base.tsx`:
+
+```tsx
+"use client";
+
+import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input";
+import { passwordInputVariants, labelVariants } from "../recipes/password-input";
+
+const styles = passwordInputVariants();
+
+function PasswordInputRoot({ className, ...props }: ArkPasswordInput.RootProps) {
+  return <ArkPasswordInput.Root className={styles.root({ className })} {...props} />;
+}
+
+function PasswordInputRootProvider({ className, ...props }: ArkPasswordInput.RootProviderProps) {
+  return <ArkPasswordInput.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function PasswordInputLabel({
+  className,
+  error,
+  ...props
+}: ArkPasswordInput.LabelProps & { error?: boolean }) {
+  return <ArkPasswordInput.Label className={labelVariants({ className, error })} {...props} />;
+}
+
+function PasswordInputControl({ className, ...props }: ArkPasswordInput.ControlProps) {
+  return <ArkPasswordInput.Control className={styles.control({ className })} {...props} />;
+}
+
+function PasswordInputField({ className, ...props }: ArkPasswordInput.InputProps) {
+  return <ArkPasswordInput.Input className={styles.input({ className })} {...props} />;
+}
+
+function PasswordInputVisibilityTrigger({
+  className,
+  ...props
+}: ArkPasswordInput.VisibilityTriggerProps) {
+  return (
+    <ArkPasswordInput.VisibilityTrigger
+      className={styles.visibilityTrigger({ className })}
+      {...props}
+    />
+  );
+}
+
+function PasswordInputIndicator({ className, ...props }: ArkPasswordInput.IndicatorProps) {
+  return <ArkPasswordInput.Indicator className={styles.indicator({ className })} {...props} />;
+}
+
+export const PasswordInput = {
+  Root: PasswordInputRoot,
+  RootProvider: PasswordInputRootProvider,
+  Label: PasswordInputLabel,
+  Control: PasswordInputControl,
+  Field: PasswordInputField,
+  VisibilityTrigger: PasswordInputVisibilityTrigger,
+  Indicator: PasswordInputIndicator,
+};
+```
+
+`src/components/password-input/index.tsx`:
+
+```tsx
+"use client";
+
+import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input";
+import { passwordInputVariants, type PasswordInputVariants } from "../recipes/password-input";
+import { PasswordInput as PasswordInputBase } from "./password-input.base";
+
+function EyeIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+function EyeOffIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+      <line x1="1" y1="1" x2="23" y2="23" />
+    </svg>
+  );
+}
+
+function PasswordInputControl(props: ArkPasswordInput.InputProps) {
+  return (
+    <PasswordInputBase.Control>
+      <PasswordInputBase.Field {...props} />
+      <PasswordInputBase.VisibilityTrigger>
+        <PasswordInputBase.Indicator fallback={<EyeOffIcon />}>
+          <EyeIcon />
+        </PasswordInputBase.Indicator>
+      </PasswordInputBase.VisibilityTrigger>
+    </PasswordInputBase.Control>
+  );
+}
+
+function PasswordInput({
+  className,
+  label,
+  error,
+  value,
+  onChange,
+  onBlur,
+  name,
+  placeholder,
+  disabled,
+  readOnly,
+  required,
+  id,
+  autoComplete,
+  type,
+  form,
+  ...rootProps
+}: ArkPasswordInput.RootProps &
+  ArkPasswordInput.InputProps & { label?: string; error?: boolean }) {
+  const inputProps = {
+    value,
+    onChange,
+    onBlur,
+    name,
+    placeholder,
+    disabled,
+    readOnly,
+    required,
+    id,
+    autoComplete,
+    type,
+    form,
+  };
+  return (
+    <PasswordInputBase.Root className={className} {...rootProps}>
+      {label && <PasswordInputBase.Label error={error}>{label}</PasswordInputBase.Label>}
+      <PasswordInputControl {...inputProps} />
+    </PasswordInputBase.Root>
+  );
+}
+
+function PasswordInputRootProvider({
+  className,
+  label,
+  error,
+  placeholder,
+  ...props
+}: ArkPasswordInput.RootProviderProps & {
+  label?: string;
+  error?: boolean;
+  placeholder?: string;
+}) {
+  return (
+    <PasswordInputBase.RootProvider className={className} {...props}>
+      {label && <PasswordInputBase.Label error={error}>{label}</PasswordInputBase.Label>}
+      <PasswordInputControl placeholder={placeholder} />
+    </PasswordInputBase.RootProvider>
+  );
+}
+
+export {
+  PasswordInput,
+  PasswordInputRootProvider,
+  PasswordInputBase,
+  passwordInputVariants,
+  type PasswordInputVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

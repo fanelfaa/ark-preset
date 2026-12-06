@@ -1,0 +1,53 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TypographyHeadingsDemo from "@react-demos/typography-demo/TypographyHeadingsDemo.tsx";
+import TypographyHeadingsDemoCode from "@react-demos/typography-demo/TypographyHeadingsDemo.tsx?code";
+import TypographyBodyDemo from "@react-demos/typography-demo/TypographyBodyDemo.tsx";
+import TypographyBodyDemoCode from "@react-demos/typography-demo/TypographyBodyDemo.tsx?code";
+import TypographyInlineCodeDemo from "@react-demos/typography-demo/TypographyInlineCodeDemo.tsx";
+import TypographyInlineCodeDemoCode from "@react-demos/typography-demo/TypographyInlineCodeDemo.tsx?code";
+import TypographyBlockquoteDemo from "@react-demos/typography-demo/TypographyBlockquoteDemo.tsx";
+import TypographyBlockquoteDemoCode from "@react-demos/typography-demo/TypographyBlockquoteDemo.tsx?code";
+import TypographyListDemo from "@react-demos/typography-demo/TypographyListDemo.tsx";
+import TypographyListDemoCode from "@react-demos/typography-demo/TypographyListDemo.tsx?code";
+
+## Usage
+
+### Headings
+
+Heading component with `level` prop for structured document titles.
+
+<ComponentPreview code={TypographyHeadingsDemoCode}>
+  <TypographyHeadingsDemo client:load />
+</ComponentPreview>
+
+### Body Text
+
+Components for paragraphs, lead text, large, small, and muted copy.
+
+<ComponentPreview code={TypographyBodyDemoCode}>
+  <TypographyBodyDemo client:load />
+</ComponentPreview>
+
+### Inline Elements
+
+Use the <code>TextInlineCode</code> component for displaying inline snippets of code.
+
+<ComponentPreview code={TypographyInlineCodeDemoCode}>
+  <TypographyInlineCodeDemo client:load />
+</ComponentPreview>
+
+### Blockquote
+
+Use the <code>TextBlockquote</code> component for quoted text callouts.
+
+<ComponentPreview code={TypographyBlockquoteDemoCode}>
+  <TypographyBlockquoteDemo client:load />
+</ComponentPreview>
+
+### List
+
+Use the <code>TextList</code> component for formatted bulleted lists.
+
+<ComponentPreview code={TypographyListDemoCode}>
+  <TypographyListDemo client:load />
+</ComponentPreview>

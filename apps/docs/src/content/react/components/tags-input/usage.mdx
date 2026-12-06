@@ -1,0 +1,90 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import TagsInputBasicDemo from '@react-demos/tags-input-demo/TagsInputBasicDemo.tsx';
+import TagsInputBasicDemoCode from '@react-demos/tags-input-demo/TagsInputBasicDemo.tsx?code';
+import TagsInputControlledDemo from '@react-demos/tags-input-demo/TagsInputControlledDemo.tsx';
+import TagsInputControlledDemoCode from '@react-demos/tags-input-demo/TagsInputControlledDemo.tsx?code';
+import TagsInputDisabledDemo from '@react-demos/tags-input-demo/TagsInputDisabledDemo.tsx';
+import TagsInputDisabledDemoCode from '@react-demos/tags-input-demo/TagsInputDisabledDemo.tsx?code';
+import TagsInputInvalidDemo from '@react-demos/tags-input-demo/TagsInputInvalidDemo.tsx';
+import TagsInputInvalidDemoCode from '@react-demos/tags-input-demo/TagsInputInvalidDemo.tsx?code';
+import TagsInputRootProviderDemo from '@react-demos/tags-input-demo/TagsInputRootProviderDemo.tsx';
+import TagsInputRootProviderDemoCode from '@react-demos/tags-input-demo/TagsInputRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={TagsInputBasicDemoCode}>
+  <TagsInputBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Value
+
+Use `value` and `onValueChange` to control the tag values externally:
+
+<ComponentPreview code={TagsInputControlledDemoCode}>
+  <TagsInputControlledDemo  client:load />
+</ComponentPreview>
+
+### Disabled
+
+Use the `disabled` prop to disable the tags input:
+
+<ComponentPreview code={TagsInputDisabledDemoCode}>
+  <TagsInputDisabledDemo  client:load />
+</ComponentPreview>
+
+### Invalid State
+
+Use the `invalid` prop (from Ark UI) to mark the input as invalid:
+
+<ComponentPreview code={TagsInputInvalidDemoCode}>
+  <TagsInputInvalidDemo  client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `TagsInputBase`:
+
+```tsx
+import { TagsInputBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the tags input machine, use `useTagsInput` (from `@ark-ui/react/tags-input`) with `TagsInputBase.RootProvider`:
+
+<ComponentPreview code={TagsInputRootProviderDemoCode}>
+  <TagsInputRootProviderDemo  client:load />
+</ComponentPreview>
+
+### Custom Tag Rendering with TagsInputItem
+
+For custom tag rendering (e.g., custom delete icon), use `TagsInputItem`:
+
+```tsx
+import { TagsInputBase, TagsInputItem } from "~/components/ui";
+
+export function CustomItemDemo() {
+  return (
+    <TagsInputBase.Root defaultValue={["React", "Solid"]}>
+      <TagsInputBase.Label>Frameworks</TagsInputBase.Label>
+      <TagsInputBase.Context>
+        {(api) => (
+          <TagsInputBase.Control>
+            {api.value.map((value, index) => (
+              <TagsInputItem key={`${index}-${value}`} index={index} value={value}>
+                {value}
+              </TagsInputItem>
+            ))}
+            <TagsInputBase.Input />
+          </TagsInputBase.Control>
+        )}
+      </TagsInputBase.Context>
+      <TagsInputBase.HiddenInput />
+    </TagsInputBase.Root>
+  );
+}
+```

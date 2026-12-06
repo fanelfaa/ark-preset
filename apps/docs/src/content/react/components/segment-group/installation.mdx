@@ -1,0 +1,226 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add segment-group -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/segment-group.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const segmentGroupVariants = tv({
+  slots: {
+    root: "relative inline-flex items-center p-1 rounded-md bg-muted isolation-inline",
+    item: [
+      "relative z-10 inline-flex items-center justify-center gap-2 px-3 h-7 rounded-sm cursor-pointer select-none transition-colors duration-150 ease-out",
+      "data-[state=checked]:text-foreground data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    ],
+    itemText: "relative z-10 text-sm font-medium",
+    itemControl: "hidden",
+    indicator:
+      "absolute z-0 rounded-sm bg-background shadow-sm w-(--width) h-(--height) left-(--left) transition-[left,top,width,height] ease-out will-change-[left,top,width,height]",
+  },
+  variants: {
+    variant: {
+      solid: {
+        root: "bg-muted",
+        item: "text-muted-foreground data-[state=checked]:text-foreground",
+      },
+      outline: {
+        root: "bg-transparent border border-border",
+        item: "text-muted-foreground data-[state=checked]:text-foreground",
+        indicator: "border border-border shadow-none will-change-[left,top,width,height]",
+      },
+    },
+    orientation: {
+      horizontal: {
+        root: "flex-row",
+        item: "flex-1 justify-center",
+      },
+      vertical: {
+        root: "flex-col items-stretch h-auto",
+        item: "w-full justify-center",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "solid",
+    orientation: "horizontal",
+  },
+});
+
+export type SegmentGroupVariants = VariantProps<typeof segmentGroupVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/segment-group/segment-group.base.tsx`:
+
+```tsx
+"use client";
+
+import { createContext, useContext } from "react";
+import { SegmentGroup as ArkSegmentGroup } from "@ark-ui/react/segment-group";
+import { segmentGroupVariants, labelVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+
+type SegmentGroupVariantContextValue = Pick<SegmentGroupVariants, "variant" | "orientation">;
+
+const SegmentGroupVariantContext = createContext<SegmentGroupVariantContextValue>({});
+
+const useSegmentGroupVariant = () => useContext(SegmentGroupVariantContext);
+
+const styles = segmentGroupVariants();
+
+function Root({
+  className,
+  variant,
+  orientation,
+  ...props
+}: ArkSegmentGroup.RootProps & SegmentGroupVariants) {
+  return (
+    <SegmentGroupVariantContext.Provider value={{ variant, orientation }}>
+      <ArkSegmentGroup.Root
+        className={styles.root({ className, variant, orientation })}
+        orientation={orientation}
+        {...props}
+      />
+    </SegmentGroupVariantContext.Provider>
+  );
+}
+
+function RootProvider({
+  className,
+  variant,
+  orientation,
+  ...props
+}: ArkSegmentGroup.RootProviderProps & SegmentGroupVariants) {
+  return (
+    <SegmentGroupVariantContext.Provider value={{ variant, orientation }}>
+      <ArkSegmentGroup.RootProvider
+        className={styles.root({ className, variant, orientation })}
+        {...props}
+      />
+    </SegmentGroupVariantContext.Provider>
+  );
+}
+
+function Label({ className, ...props }: ArkSegmentGroup.LabelProps) {
+  return <ArkSegmentGroup.Label className={labelVariants({ className })} {...props} />;
+}
+
+function Item({
+  className,
+  variant,
+  orientation,
+  ...props
+}: ArkSegmentGroup.ItemProps & SegmentGroupVariants) {
+  const ctx = useSegmentGroupVariant();
+  return (
+    <ArkSegmentGroup.Item
+      className={styles.item({
+        className,
+        variant: variant ?? ctx.variant,
+        orientation: orientation ?? ctx.orientation,
+      })}
+      {...props}
+    />
+  );
+}
+
+function ItemText({ className, ...props }: ArkSegmentGroup.ItemTextProps) {
+  return <ArkSegmentGroup.ItemText className={styles.itemText({ className })} {...props} />;
+}
+
+function ItemControl({ className, ...props }: ArkSegmentGroup.ItemControlProps) {
+  return <ArkSegmentGroup.ItemControl className={styles.itemControl({ className })} {...props} />;
+}
+
+const ItemHiddenInput = ArkSegmentGroup.ItemHiddenInput;
+
+function Indicator({
+  className,
+  variant,
+  orientation,
+  ...props
+}: ArkSegmentGroup.IndicatorProps & SegmentGroupVariants) {
+  const ctx = useSegmentGroupVariant();
+  return (
+    <ArkSegmentGroup.Indicator
+      className={styles.indicator({
+        className,
+        variant: variant ?? ctx.variant,
+        orientation: orientation ?? ctx.orientation,
+      })}
+      {...props}
+    />
+  );
+}
+
+export const SegmentGroup = {
+  Root,
+  RootProvider,
+  Label,
+  Item,
+  ItemText,
+  ItemControl,
+  ItemHiddenInput,
+  Indicator,
+};
+
+export { SegmentGroupVariantContext, useSegmentGroupVariant };
+```
+
+`src/components/segment-group/index.tsx`:
+
+```tsx
+"use client";
+
+import { SegmentGroup as ArkSegmentGroup } from "@ark-ui/react/segment-group";
+import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+import { SegmentGroup as SegmentGroupBase } from "./segment-group.base";
+
+function SegmentGroup({
+  variant,
+  orientation,
+  children,
+  ...props
+}: ArkSegmentGroup.RootProps & SegmentGroupVariants) {
+  return (
+    <SegmentGroupBase.Root variant={variant} orientation={orientation} {...props}>
+      <SegmentGroupBase.Indicator />
+      {children}
+    </SegmentGroupBase.Root>
+  );
+}
+
+function SegmentGroupItem({
+  children,
+  ...props
+}: ArkSegmentGroup.ItemProps & SegmentGroupVariants) {
+  return (
+    <SegmentGroupBase.Item {...props}>
+      <SegmentGroupBase.ItemText>{children}</SegmentGroupBase.ItemText>
+      <SegmentGroupBase.ItemControl />
+      <SegmentGroupBase.ItemHiddenInput />
+    </SegmentGroupBase.Item>
+  );
+}
+
+export {
+  SegmentGroup,
+  SegmentGroupItem,
+  SegmentGroupBase,
+  segmentGroupVariants,
+  type SegmentGroupVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

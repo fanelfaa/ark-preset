@@ -1,0 +1,60 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import RatingGroupBasicDemo from '@react-demos/rating-group-demo/RatingGroupBasicDemo.tsx';
+import RatingGroupBasicDemoCode from '@react-demos/rating-group-demo/RatingGroupBasicDemo.tsx?code';
+import RatingGroupControlledDemo from '@react-demos/rating-group-demo/RatingGroupControlledDemo.tsx';
+import RatingGroupControlledDemoCode from '@react-demos/rating-group-demo/RatingGroupControlledDemo.tsx?code';
+import RatingGroupHalfStarDemo from '@react-demos/rating-group-demo/RatingGroupHalfStarDemo.tsx';
+import RatingGroupHalfStarDemoCode from '@react-demos/rating-group-demo/RatingGroupHalfStarDemo.tsx?code';
+import RatingGroupDisabledDemo from '@react-demos/rating-group-demo/RatingGroupDisabledDemo.tsx';
+import RatingGroupDisabledDemoCode from '@react-demos/rating-group-demo/RatingGroupDisabledDemo.tsx?code';
+import RatingGroupRootProviderDemo from '@react-demos/rating-group-demo/RatingGroupRootProviderDemo.tsx';
+import RatingGroupRootProviderDemoCode from '@react-demos/rating-group-demo/RatingGroupRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={RatingGroupBasicDemoCode}>
+  <RatingGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Use `value` and `onValueChange` to control the rating value externally:
+
+<ComponentPreview code={RatingGroupControlledDemoCode}>
+  <RatingGroupControlledDemo client:load />
+</ComponentPreview>
+
+### Half Star
+
+Allow `0.5` value steps by setting the `allowHalf` prop to `true`:
+
+<ComponentPreview code={RatingGroupHalfStarDemoCode}>
+  <RatingGroupHalfStarDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+To make the rating group disabled, set the `disabled` prop to `true`:
+
+<ComponentPreview code={RatingGroupDisabledDemoCode}>
+  <RatingGroupDisabledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `RatingGroupBase`:
+
+```tsx
+import { RatingGroupBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the rating group machine, use `useRatingGroup` with `RatingGroupBase.RootProvider`:
+
+<ComponentPreview code={RatingGroupRootProviderDemoCode}>
+  <RatingGroupRootProviderDemo client:load />
+</ComponentPreview>

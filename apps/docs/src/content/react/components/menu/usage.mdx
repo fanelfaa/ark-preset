@@ -1,0 +1,36 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import MenuBasicDemo from "@react-demos/menu-demo/MenuBasicDemo.tsx";
+import MenuBasicDemoCode from "@react-demos/menu-demo/MenuBasicDemo.tsx?code";
+import MenuNestedDemo from "@react-demos/menu-demo/MenuNestedDemo.tsx";
+import MenuNestedDemoCode from "@react-demos/menu-demo/MenuNestedDemo.tsx?code";
+import MenuSeparatorDemo from "@react-demos/menu-demo/MenuSeparatorDemo.tsx";
+import MenuSeparatorDemoCode from "@react-demos/menu-demo/MenuSeparatorDemo.tsx?code";
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--accent`, `--border`, `--popover`, etc.) or override the utility classes to match your design system.
+
+## Usage
+
+
+### Basic Usage
+
+A basic dropdown menu with actionable items.
+
+<ComponentPreview code={MenuBasicDemoCode}>
+  <MenuBasicDemo client:load />
+</ComponentPreview>
+
+### Nested Submenus
+
+Nest menus within submenus using `NestedMenuContent` and `MenuTriggerItem`.
+
+<ComponentPreview code={MenuNestedDemoCode}>
+  <MenuNestedDemo client:load />
+</ComponentPreview>
+
+### With Separator
+
+Use `MenuSeparator` to group related items within the menu.
+
+<ComponentPreview code={MenuSeparatorDemoCode}>
+  <MenuSeparatorDemo client:load />
+</ComponentPreview>

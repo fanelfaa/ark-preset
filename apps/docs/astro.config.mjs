@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import react from "@astrojs/react";
 import solidJs from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
@@ -10,11 +11,19 @@ import { installationWatcherPlugin } from "./src/plugins/installation-watcher.ts
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [solidJs(), mdx()],
+  integrations: [
+    solidJs({
+      exclude: ["**/src/content/react/**", "**/packages/react/**"],
+    }),
+    react({
+      include: ["**/src/content/react/**", "**/packages/react/**"],
+    }),
+    mdx(),
+  ],
   vite: {
     plugins: [tailwindcss(), demoCodePlugin(), installationWatcherPlugin()],
     optimizeDeps: {
-      // Pre-bundle deps used by Solid islands so hydration never hits a
+      // Pre-bundle deps used by islands so hydration never hits a
       // mid-session re-optimization ("Outdated Optimize Dep" -> dead islands).
       include: [
         "@tanstack/solid-form",
@@ -24,6 +33,10 @@ export default defineConfig({
         "solid-js",
         "solid-js/web",
         "solid-js/store",
+        "react",
+        "react-dom",
+        "react-dom/client",
+        "@ark-ui/react",
       ],
     },
   },

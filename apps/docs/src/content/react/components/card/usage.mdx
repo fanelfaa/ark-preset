@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import CardBasicDemo from "@react-demos/card-demo/CardBasicDemo.tsx";
+import CardBasicDemoCode from "@react-demos/card-demo/CardBasicDemo.tsx?code";
+import CardNotificationsDemo from "@react-demos/card-demo/CardNotificationsDemo.tsx";
+import CardNotificationsDemoCode from "@react-demos/card-demo/CardNotificationsDemo.tsx?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={CardBasicDemoCode}>
+  <CardBasicDemo client:load />
+</ComponentPreview>
+
+### Notifications
+
+A card example displaying notification items.
+
+<ComponentPreview code={CardNotificationsDemoCode}>
+  <CardNotificationsDemo client:load />
+</ComponentPreview>

@@ -1,0 +1,186 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add drawer -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/drawer.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const drawerVariants = tv({
+  slots: {
+    root: "",
+    trigger:
+      "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2",
+    backdrop:
+      "fixed inset-0 z-50 bg-black/50 dark:bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:pointer-events-none",
+    positioner:
+      "fixed inset-0 z-50 flex data-[state=closed]:pointer-events-none data-[swipe-direction=left]:justify-start data-[swipe-direction=right]:justify-end data-[swipe-direction=up]:items-start data-[swipe-direction=up]:justify-center data-[swipe-direction=down]:items-end data-[swipe-direction=down]:justify-center",
+    content:
+      "relative z-50 flex flex-col w-full max-w-md bg-background shadow-lg p-2 data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe-direction=left]:h-full data-[swipe-direction=right]:h-full data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=left]:data-[state=open]:slide-in-from-left data-[swipe-direction=left]:data-[state=closed]:slide-out-to-left data-[swipe-direction=right]:data-[state=open]:slide-in-from-right data-[swipe-direction=right]:data-[state=closed]:slide-out-to-right data-[swipe-direction=down]:data-[state=open]:slide-in-from-bottom data-[swipe-direction=down]:data-[state=closed]:slide-out-to-bottom data-[swipe-direction=up]:data-[state=open]:slide-in-from-top data-[swipe-direction=up]:data-[state=closed]:slide-out-to-top data-[state=closed]:pointer-events-none",
+    title: "text-lg font-semibold tracking-tight text-left",
+    description: "text-sm text-muted-foreground text-left",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+    grabber:
+      "absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center cursor-grab w-6 h-12 z-10",
+    grabberIndicator: "w-1 h-8 bg-muted-foreground/30 rounded-full",
+  },
+});
+
+export type DrawerVariants = VariantProps<typeof drawerVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/drawer/drawer.base.tsx`:
+
+```tsx
+"use client";
+
+import { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
+import { buttonVariants, drawerVariants, type ButtonVariants } from "../recipes/drawer";
+
+const styles = drawerVariants();
+
+const Root = ArkDrawer.Root;
+const RootProvider = ArkDrawer.RootProvider;
+
+function Trigger({ className, variant, size, ...props }: ArkDrawer.TriggerProps & ButtonVariants) {
+  return <ArkDrawer.Trigger className={buttonVariants({ variant, size, className })} {...props} />;
+}
+
+function Backdrop({ className, ...props }: ArkDrawer.BackdropProps) {
+  return <ArkDrawer.Backdrop className={styles.backdrop({ className })} {...props} />;
+}
+
+function Positioner({ className, ...props }: ArkDrawer.PositionerProps) {
+  return <ArkDrawer.Positioner className={styles.positioner({ className })} {...props} />;
+}
+
+function Content({ className, ...props }: ArkDrawer.ContentProps) {
+  return <ArkDrawer.Content className={styles.content({ className })} {...props} />;
+}
+
+function CloseTrigger({ className, ...props }: ArkDrawer.CloseTriggerProps) {
+  return <ArkDrawer.CloseTrigger className={styles.closeTrigger({ className })} {...props} />;
+}
+
+function Title({ className, ...props }: ArkDrawer.TitleProps) {
+  return <ArkDrawer.Title className={styles.title({ className })} {...props} />;
+}
+
+function Description({ className, ...props }: ArkDrawer.DescriptionProps) {
+  return <ArkDrawer.Description className={styles.description({ className })} {...props} />;
+}
+
+function Grabber({ className, ...props }: ArkDrawer.GrabberProps) {
+  return <ArkDrawer.Grabber className={styles.grabber({ className })} {...props} />;
+}
+
+function GrabberIndicator({ className, ...props }: ArkDrawer.GrabberIndicatorProps) {
+  return (
+    <ArkDrawer.GrabberIndicator className={styles.grabberIndicator({ className })} {...props} />
+  );
+}
+
+const Context = ArkDrawer.Context;
+const Indent = ArkDrawer.Indent;
+const IndentBackground = ArkDrawer.IndentBackground;
+const SwipeArea = ArkDrawer.SwipeArea;
+
+export const Drawer = {
+  Root,
+  RootProvider,
+  Trigger,
+  Backdrop,
+  Positioner,
+  Content,
+  CloseTrigger,
+  Title,
+  Description,
+  Grabber,
+  GrabberIndicator,
+  Context,
+  Indent,
+  IndentBackground,
+  SwipeArea,
+};
+```
+
+`src/components/drawer/index.tsx`:
+
+```tsx
+"use client";
+
+import type { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
+import { Portal } from "@ark-ui/react/portal";
+import { Drawer as DrawerBase } from "./drawer.base";
+
+function DrawerContent({ className, children, ...props }: ArkDrawer.ContentProps) {
+  return (
+    <Portal>
+      <DrawerBase.Backdrop />
+      <DrawerBase.Positioner>
+        <DrawerBase.Content className={className} {...props}>
+          {children}
+          <DrawerBase.CloseTrigger aria-label="Close">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="size-4"
+            >
+              <path d="M18 6L6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </DrawerBase.CloseTrigger>
+        </DrawerBase.Content>
+      </DrawerBase.Positioner>
+    </Portal>
+  );
+}
+
+const Drawer = DrawerBase.Root;
+const DrawerRootProvider = DrawerBase.RootProvider;
+const DrawerTrigger = DrawerBase.Trigger;
+const DrawerTitle = DrawerBase.Title;
+const DrawerDescription = DrawerBase.Description;
+
+function DrawerGrabber({ className, children, ...props }: ArkDrawer.GrabberProps) {
+  return (
+    <DrawerBase.Grabber className={className} {...props}>
+      {children ?? <DrawerBase.GrabberIndicator />}
+    </DrawerBase.Grabber>
+  );
+}
+
+export {
+  Drawer,
+  DrawerRootProvider,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerGrabber,
+  DrawerBase,
+};
+
+export { drawerVariants, type DrawerVariants } from "../recipes/drawer";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/react/components/button).

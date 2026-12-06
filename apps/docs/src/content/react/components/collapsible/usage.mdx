@@ -1,0 +1,39 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import CollapsibleBasicDemo from '@react-demos/collapsible-demo/CollapsibleBasicDemo.tsx';
+import CollapsibleBasicDemoCode from '@react-demos/collapsible-demo/CollapsibleBasicDemo.tsx?code';
+import CollapsibleIndicatorDemo from '@react-demos/collapsible-demo/CollapsibleIndicatorDemo.tsx';
+import CollapsibleIndicatorDemoCode from '@react-demos/collapsible-demo/CollapsibleIndicatorDemo.tsx?code';
+import CollapsibleRootProviderDemo from '@react-demos/collapsible-demo/CollapsibleRootProviderDemo.tsx';
+import CollapsibleRootProviderDemoCode from '@react-demos/collapsible-demo/CollapsibleRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={CollapsibleBasicDemoCode}>
+  <CollapsibleBasicDemo client:load />
+</ComponentPreview>
+
+### With Indicator
+
+The indicator rotates when the content is expanded. Use `CollapsibleIndicator` inside the trigger to show the chevron icon. The rotation is styled via the `indicator` slot in the recipe.
+
+<ComponentPreview code={CollapsibleIndicatorDemoCode}>
+  <CollapsibleIndicatorDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `CollapsibleRootProvider` when you need to access the collapsible state outside of the component tree. This pattern uses the `useCollapsible` hook from Ark UI to create a shared context that both the component and external elements can reference.
+
+<ComponentPreview code={CollapsibleRootProviderDemoCode}>
+  <CollapsibleRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Collapsible` (Root)** — manages its own state internally. Use for simple, self-contained usage.
+- **`CollapsibleRootProvider`** — accepts a pre-created context via `useCollapsible`. Use when you need to read or control the collapsible state from outside the component tree.

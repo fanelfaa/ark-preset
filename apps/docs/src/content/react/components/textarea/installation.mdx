@@ -1,0 +1,113 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add textarea -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/textarea.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const textareaVariants = tv({
+  slots: {
+    root: "grid gap-1.5",
+    textarea:
+      "flex min-h-[80px] w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+    description: "text-sm text-muted-foreground",
+    error: "text-sm text-destructive",
+  },
+  variants: {
+    error: {
+      true: {
+        textarea: "border-destructive focus-visible:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type TextareaVariants = VariantProps<typeof textareaVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/textarea/textarea.base.tsx`:
+
+```tsx
+"use client";
+
+import { Field as ArkField } from "@ark-ui/react/field";
+import { textareaVariants, labelVariants, type TextareaVariants } from "../recipes/textarea";
+
+const styles = textareaVariants();
+
+function TextareaRoot({ className, ...props }: ArkField.RootProps) {
+  return <ArkField.Root className={styles.root({ className })} {...props} />;
+}
+
+function TextareaLabel({ className, ...props }: ArkField.LabelProps) {
+  return <ArkField.Label className={labelVariants({ className })} {...props} />;
+}
+
+function TextareaField({ className, error, ...props }: ArkField.TextareaProps & TextareaVariants) {
+  return <ArkField.Textarea className={styles.textarea({ className, error })} {...props} />;
+}
+
+function TextareaDescription({ className, ...props }: ArkField.HelperTextProps) {
+  return <ArkField.HelperText className={styles.description({ className })} {...props} />;
+}
+
+function TextareaErrorText({ className, ...props }: ArkField.ErrorTextProps) {
+  return <ArkField.ErrorText className={styles.error({ className })} {...props} />;
+}
+
+export const Textarea = {
+  Root: TextareaRoot,
+  Label: TextareaLabel,
+  Field: TextareaField,
+  Description: TextareaDescription,
+  ErrorText: TextareaErrorText,
+};
+```
+
+`src/components/textarea/index.tsx`:
+
+```tsx
+"use client";
+
+import { Field as ArkField } from "@ark-ui/react/field";
+import { type TextareaVariants } from "../recipes/textarea";
+import { Textarea as TextareaBase } from "./textarea.base";
+
+type TextareaProps = {
+  label?: string;
+  description?: string;
+  error?: string;
+} & ArkField.TextareaProps &
+  Omit<TextareaVariants, "error">;
+
+function Textarea({ className, label, description, error, ...props }: TextareaProps) {
+  return (
+    <TextareaBase.Root className={className} invalid={!!error}>
+      {label && <TextareaBase.Label>{label}</TextareaBase.Label>}
+      <TextareaBase.Field error={!!error} {...props} />
+      {description && !error && <TextareaBase.Description>{description}</TextareaBase.Description>}
+      {error && <TextareaBase.ErrorText>{error}</TextareaBase.ErrorText>}
+    </TextareaBase.Root>
+  );
+}
+
+export { Textarea, TextareaBase };
+export { textareaVariants, type TextareaVariants } from "../recipes/textarea";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

@@ -1,0 +1,72 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import HoverCardBasicDemo from "@react-demos/hover-card-demo/HoverCardBasicDemo.tsx";
+import HoverCardBasicDemoCode from "@react-demos/hover-card-demo/HoverCardBasicDemo.tsx?code";
+import HoverCardControlledDemo from "@react-demos/hover-card-demo/HoverCardControlledDemo.tsx";
+import HoverCardControlledDemoCode from "@react-demos/hover-card-demo/HoverCardControlledDemo.tsx?code";
+import HoverCardDelayDemo from "@react-demos/hover-card-demo/HoverCardDelayDemo.tsx";
+import HoverCardDelayDemoCode from "@react-demos/hover-card-demo/HoverCardDelayDemo.tsx?code";
+import HoverCardPositioningDemo from "@react-demos/hover-card-demo/HoverCardPositioningDemo.tsx";
+import HoverCardPositioningDemoCode from "@react-demos/hover-card-demo/HoverCardPositioningDemo.tsx?code";
+import HoverCardRootProviderDemo from "@react-demos/hover-card-demo/HoverCardRootProviderDemo.tsx";
+import HoverCardRootProviderDemoCode from "@react-demos/hover-card-demo/HoverCardRootProviderDemo.tsx?code";
+import HoverCardArrowDemo from "@react-demos/hover-card-demo/HoverCardArrowDemo.tsx";
+import HoverCardArrowDemoCode from "@react-demos/hover-card-demo/HoverCardArrowDemo.tsx?code";
+
+## Usage
+
+
+### Basic Usage
+
+A basic hover card that displays preview content on hover.
+
+<ComponentPreview code={HoverCardBasicDemoCode}>
+  <HoverCardBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Open State
+
+Use `open` and `onOpenChange` to control the hover card visibility externally.
+
+<ComponentPreview code={HoverCardControlledDemoCode}>
+  <HoverCardControlledDemo client:load />
+</ComponentPreview>
+
+### Custom Delay
+
+Adjust the hover open and close delays using `openDelay` and `closeDelay`.
+
+<ComponentPreview code={HoverCardDelayDemoCode}>
+  <HoverCardDelayDemo client:load />
+</ComponentPreview>
+
+### Custom Positioning
+
+Position the hover card at different sides using the `positioning` prop.
+
+<ComponentPreview code={HoverCardPositioningDemoCode}>
+  <HoverCardPositioningDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite `HoverCard` does not provide enough control, import the raw primitive parts via `HoverCardBase`:
+
+```tsx
+import { HoverCardBase } from "~/components/ui";
+```
+
+### Root Provider
+
+For machine-controlled usage with `useHoverCard` and `HoverCardBase.RootProvider`.
+
+<ComponentPreview code={HoverCardRootProviderDemoCode}>
+  <HoverCardRootProviderDemo client:load />
+</ComponentPreview>
+
+### Custom Arrow
+
+For custom arrow styling or positioning, compose the parts manually using `HoverCardBase`.
+
+<ComponentPreview code={HoverCardArrowDemoCode}>
+  <HoverCardArrowDemo client:load />
+</ComponentPreview>

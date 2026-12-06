@@ -1,0 +1,367 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add select -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/select.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const selectVariants = tv({
+  slots: {
+    root: "grid gap-1.5 w-full",
+    control:
+      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+    trigger:
+      "flex flex-1 items-center justify-between self-stretch px-2.5 [&[data-state=open]>svg]:rotate-180",
+    valueText: "text-base md:text-sm data-[placeholder-shown]:text-muted-foreground",
+    indicator: "size-4 transition-transform text-muted-foreground",
+    clearTrigger:
+      "size-4 text-muted-foreground hover:text-foreground transition-colors pointer-events-auto",
+    searchInput:
+      "mx-1 mb-1.5 flex h-8 items-center rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring",
+    positioner: "z-50",
+    content:
+      "z-50 min-w-[8rem] w-[var(--reference-width)] rounded-md border border-border bg-background p-1 shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+    item: "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+    itemText: "flex-1",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  },
+  variants: {
+    error: {
+      true: {
+        control: "border-destructive focus-within:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type SelectVariants = VariantProps<typeof selectVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/select/select.base.tsx`:
+
+```tsx
+"use client";
+
+import type { CollectionItem } from "@ark-ui/react/collection";
+import { Select as ArkSelect } from "@ark-ui/react/select";
+import { selectVariants, labelVariants } from "../recipes/select";
+
+const styles = selectVariants();
+
+export type SelectRootProps<T extends CollectionItem = { label: string; value: string }> =
+  ArkSelect.RootProps<T> & {
+    error?: boolean;
+  };
+
+function Root<T extends CollectionItem = { label: string; value: string }>({
+  className,
+  error,
+  ...props
+}: SelectRootProps<T>) {
+  const localStyles = selectVariants({ error: !!error });
+  return <ArkSelect.Root className={localStyles.root({ className })} {...props} />;
+}
+
+export type SelectRootProviderProps<T extends CollectionItem = { label: string; value: string }> =
+  ArkSelect.RootProviderProps<T>;
+
+function RootProvider<T extends CollectionItem = { label: string; value: string }>({
+  className,
+  ...props
+}: SelectRootProviderProps<T>) {
+  return <ArkSelect.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function Label({ className, error, ...props }: ArkSelect.LabelProps & { error?: boolean }) {
+  return <ArkSelect.Label className={labelVariants({ className, error })} {...props} />;
+}
+
+function Trigger({ className, ...props }: ArkSelect.TriggerProps) {
+  return <ArkSelect.Trigger className={styles.trigger({ className })} {...props} />;
+}
+
+function ValueText({ className, ...props }: ArkSelect.ValueTextProps) {
+  return <ArkSelect.ValueText className={styles.valueText({ className })} {...props} />;
+}
+
+function Positioner({ className, ...props }: ArkSelect.PositionerProps) {
+  return <ArkSelect.Positioner className={styles.positioner({ className })} {...props} />;
+}
+
+function Item({ className, ...props }: ArkSelect.ItemProps) {
+  return <ArkSelect.Item className={styles.item({ className })} {...props} />;
+}
+
+function ItemText({ className, ...props }: ArkSelect.ItemTextProps) {
+  return <ArkSelect.ItemText className={styles.itemText({ className })} {...props} />;
+}
+
+function ItemIndicator({ className, ...props }: ArkSelect.ItemIndicatorProps) {
+  return <ArkSelect.ItemIndicator className={styles.itemIndicator({ className })} {...props} />;
+}
+
+function Control({ className, ...props }: ArkSelect.ControlProps) {
+  return <ArkSelect.Control className={styles.control({ className })} {...props} />;
+}
+
+function ClearTrigger({ className, ...props }: ArkSelect.ClearTriggerProps) {
+  return <ArkSelect.ClearTrigger className={styles.clearTrigger({ className })} {...props} />;
+}
+
+function Indicator({ className, ...props }: ArkSelect.IndicatorProps) {
+  return <ArkSelect.Indicator className={styles.indicator({ className })} {...props} />;
+}
+
+function Content({ className, ...props }: ArkSelect.ContentProps) {
+  return <ArkSelect.Content className={styles.content({ className })} {...props} />;
+}
+
+export const Select = {
+  Root,
+  RootProvider,
+  Label,
+  Trigger,
+  ValueText,
+  Positioner,
+  Item,
+  ItemText,
+  ItemIndicator,
+  Control,
+  Indicator,
+  Content,
+  ClearTrigger,
+  HiddenSelect: ArkSelect.HiddenSelect,
+  ItemGroup: ArkSelect.ItemGroup,
+  ItemGroupLabel: ArkSelect.ItemGroupLabel,
+  List: ArkSelect.List,
+};
+```
+
+`src/components/select/index.tsx`:
+
+```tsx
+"use client";
+
+import { createContext, useContext, useState } from "react";
+import type { CollectionItem } from "@ark-ui/react/collection";
+import { Portal } from "@ark-ui/react/portal";
+import type { Select as ArkSelect, SelectOpenChangeDetails } from "@ark-ui/react/select";
+import { selectVariants, type SelectVariants } from "../recipes/select";
+import { ScrollArea } from "../scroll-area";
+import { Select as SelectBase } from "./select.base";
+
+function XIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </svg>
+  );
+}
+
+function ChevronDownIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
+const styles = selectVariants();
+
+type SearchableContextValue = {
+  searchable: boolean;
+  searchValue: string;
+  onSearch: (value: string) => void;
+};
+
+const SelectSearchableContext = createContext<SearchableContextValue | undefined>(undefined);
+
+const useSelectSearchable = () => useContext(SelectSearchableContext);
+
+export type SelectProps<T extends CollectionItem = { label: string; value: string }> =
+  ArkSelect.RootProps<T> & {
+    error?: boolean;
+    searchable?: boolean;
+    onSearch?: (value: string) => void;
+  };
+
+function Select<T extends CollectionItem = { label: string; value: string }>({
+  searchable = false,
+  onSearch,
+  onOpenChange,
+  className,
+  error,
+  positioning,
+  ...props
+}: SelectProps<T>) {
+  const [searchValue, setSearchValue] = useState("");
+
+  const handleSearch = (value: string) => {
+    setSearchValue(value);
+    onSearch?.(value);
+  };
+
+  const handleOpenChange = (details: SelectOpenChangeDetails) => {
+    if (details.open && searchable) {
+      setSearchValue("");
+      onSearch?.("");
+    }
+    onOpenChange?.(details);
+  };
+
+  return (
+    <SelectSearchableContext.Provider
+      value={{
+        searchable,
+        searchValue,
+        onSearch: handleSearch,
+      }}
+    >
+      <SelectBase.Root
+        className={className}
+        error={error}
+        onOpenChange={handleOpenChange}
+        positioning={{ placement: "bottom", sameWidth: true, ...positioning }}
+        {...props}
+      />
+    </SelectSearchableContext.Provider>
+  );
+}
+
+const SelectLabel = SelectBase.Label;
+
+export type SelectTriggerProps = ArkSelect.TriggerProps & {
+  placeholder?: string;
+};
+
+function SelectTrigger({ className, placeholder = "Select...", ...props }: SelectTriggerProps) {
+  return (
+    <SelectBase.Control className={className}>
+      <SelectBase.Trigger {...props}>
+        <SelectBase.ValueText placeholder={placeholder} />
+        <SelectBase.Indicator>
+          <ChevronDownIcon />
+        </SelectBase.Indicator>
+      </SelectBase.Trigger>
+      <SelectBase.ClearTrigger className="absolute right-13">
+        <XIcon />
+      </SelectBase.ClearTrigger>
+    </SelectBase.Control>
+  );
+}
+
+function SelectContent({ className, children, ...props }: ArkSelect.ContentProps) {
+  const ctx = useSelectSearchable();
+  return (
+    <Portal>
+      <SelectBase.Positioner>
+        <SelectBase.Content className={className} {...props}>
+          {ctx?.searchable && (
+            <input
+              type="text"
+              value={ctx.searchValue}
+              onChange={(e) => ctx.onSearch(e.currentTarget.value)}
+              placeholder="Search..."
+              className={styles.searchInput()}
+              onPointerDown={(e) => e.stopPropagation()}
+            />
+          )}
+          <ScrollArea className="max-h-60" orientation="vertical">
+            {children}
+          </ScrollArea>
+        </SelectBase.Content>
+      </SelectBase.Positioner>
+    </Portal>
+  );
+}
+
+function SelectItem({ children, ...props }: ArkSelect.ItemProps) {
+  return (
+    <SelectBase.Item {...props}>
+      {typeof children === "string" ? (
+        <SelectBase.ItemText>{children}</SelectBase.ItemText>
+      ) : (
+        children
+      )}
+      <SelectBase.ItemIndicator>
+        <CheckIcon />
+      </SelectBase.ItemIndicator>
+    </SelectBase.Item>
+  );
+}
+
+const SelectRootProvider = SelectBase.RootProvider;
+
+export {
+  Select,
+  SelectLabel,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+  SelectRootProvider,
+  SelectBase,
+  selectVariants,
+  type SelectVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [scroll-area](/react/components/scroll-area).

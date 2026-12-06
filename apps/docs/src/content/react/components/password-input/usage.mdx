@@ -1,0 +1,31 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import PasswordInputBasicDemo from '@react-demos/password-input-demo/PasswordInputBasicDemo.tsx';
+import PasswordInputBasicDemoCode from '@react-demos/password-input-demo/PasswordInputBasicDemo.tsx?code';
+import PasswordInputRootProviderDemo from '@react-demos/password-input-demo/PasswordInputRootProviderDemo.tsx';
+import PasswordInputRootProviderDemoCode from '@react-demos/password-input-demo/PasswordInputRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic password input field with a toggle visibility button.
+
+<ComponentPreview code={PasswordInputBasicDemoCode}>
+  <PasswordInputBasicDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `PasswordInputRootProvider` when you need to control the password input state externally.
+
+<ComponentPreview code={PasswordInputRootProviderDemoCode}>
+  <PasswordInputRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`PasswordInput` (Root)** — manages its own state internally. Use for simple, self-contained password inputs.
+- **`PasswordInputRootProvider`** — accepts a pre-created password input context via `usePasswordInput`. Use when you need to read or control the password input state from outside the component tree.

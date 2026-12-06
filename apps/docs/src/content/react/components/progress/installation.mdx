@@ -1,0 +1,123 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add progress -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/progress.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const progressVariants = tv({
+  slots: {
+    root: "relative w-full",
+    track: "h-2 w-full overflow-hidden rounded-full bg-muted",
+    range:
+      "h-full w-full flex-1 bg-primary transition-all data-[state=indeterminate]:animate-progress-indeterminate",
+    valueText: "text-base md:text-sm font-medium tabular-nums text-muted-foreground",
+    view: "",
+  },
+});
+
+export type ProgressVariants = VariantProps<typeof progressVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/progress/progress.base.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import { Progress as ArkProgress } from "@ark-ui/react/progress";
+import { progressVariants, labelVariants } from "../recipes/progress";
+
+const styles = progressVariants();
+
+function Root({ className, ...props }: ComponentProps<typeof ArkProgress.Root>) {
+  return <ArkProgress.Root className={styles.root({ className })} {...props} />;
+}
+
+function RootProvider({ className, ...props }: ComponentProps<typeof ArkProgress.RootProvider>) {
+  return <ArkProgress.RootProvider className={styles.root({ className })} {...props} />;
+}
+
+function Label({ className, ...props }: ComponentProps<typeof ArkProgress.Label>) {
+  return <ArkProgress.Label className={labelVariants({ className })} {...props} />;
+}
+
+function Track({ className, ...props }: ComponentProps<typeof ArkProgress.Track>) {
+  return <ArkProgress.Track className={styles.track({ className })} {...props} />;
+}
+
+function Range({ className, ...props }: ComponentProps<typeof ArkProgress.Range>) {
+  return <ArkProgress.Range className={styles.range({ className })} {...props} />;
+}
+
+function ValueText({ className, ...props }: ComponentProps<typeof ArkProgress.ValueText>) {
+  return <ArkProgress.ValueText className={styles.valueText({ className })} {...props} />;
+}
+
+function View({ className, ...props }: ComponentProps<typeof ArkProgress.View>) {
+  return <ArkProgress.View className={styles.view({ className })} {...props} />;
+}
+
+export const Progress = {
+  Root,
+  RootProvider,
+  Label,
+  Track,
+  Range,
+  ValueText,
+  View,
+  Circle: ArkProgress.Circle,
+  CircleRange: ArkProgress.CircleRange,
+  CircleTrack: ArkProgress.CircleTrack,
+};
+```
+
+`src/components/progress/index.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import { Progress as ArkProgress } from "@ark-ui/react/progress";
+import { progressVariants, type ProgressVariants } from "../recipes/progress";
+import { Progress as ProgressBase } from "./progress.base";
+
+const Progress = ProgressBase.Root;
+const ProgressRootProvider = ProgressBase.RootProvider;
+const ProgressLabel = ProgressBase.Label;
+const ProgressValueText = ProgressBase.ValueText;
+
+function ProgressTrack({ children, ...props }: ComponentProps<typeof ArkProgress.Track>) {
+  return (
+    <ProgressBase.Track {...props}>
+      <ProgressBase.Range />
+      {children}
+    </ProgressBase.Track>
+  );
+}
+
+export {
+  Progress,
+  ProgressRootProvider,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValueText,
+  ProgressBase,
+  progressVariants,
+  type ProgressVariants,
+};
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

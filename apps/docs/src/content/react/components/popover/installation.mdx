@@ -1,0 +1,173 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add popover -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/popover.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const popoverVariants = tv({
+  slots: {
+    root: "relative inline-flex",
+    trigger: "inline-flex",
+    positioner: "fixed",
+    content:
+      "z-50 w-72 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+    title: "text-lg font-semibold leading-none tracking-tight mb-1",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none",
+    arrow: "",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+    indicator: "h-4 w-4",
+  },
+});
+
+export type PopoverVariants = VariantProps<typeof popoverVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/popover/popover.base.tsx`:
+
+```tsx
+"use client";
+
+import type { CSSProperties } from "react";
+import { Popover as ArkPopover } from "@ark-ui/react/popover";
+import { buttonVariants, popoverVariants, type ButtonVariants } from "../recipes/popover";
+
+const styles = popoverVariants();
+
+const Root = ArkPopover.Root;
+const RootProvider = ArkPopover.RootProvider;
+
+function Trigger({ className, variant, size, ...props }: ArkPopover.TriggerProps & ButtonVariants) {
+  return <ArkPopover.Trigger className={buttonVariants({ variant, size, className })} {...props} />;
+}
+
+function Content({ className, style, ...props }: ArkPopover.ContentProps) {
+  return (
+    <ArkPopover.Content
+      className={styles.content({ className })}
+      style={{ "--arrow-size": "10px", ...style } as CSSProperties}
+      {...props}
+    />
+  );
+}
+
+function Title({ className, ...props }: ArkPopover.TitleProps) {
+  return <ArkPopover.Title className={styles.title({ className })} {...props} />;
+}
+
+function Description({ className, ...props }: ArkPopover.DescriptionProps) {
+  return <ArkPopover.Description className={styles.description({ className })} {...props} />;
+}
+
+function CloseTrigger({ className, ...props }: ArkPopover.CloseTriggerProps) {
+  return <ArkPopover.CloseTrigger className={styles.closeTrigger({ className })} {...props} />;
+}
+
+function Arrow({ className, children, ...props }: ArkPopover.ArrowProps) {
+  return (
+    <ArkPopover.Arrow className={styles.arrow({ className })} {...props}>
+      {children ?? <ArkPopover.ArrowTip className={styles.arrowTip()} />}
+    </ArkPopover.Arrow>
+  );
+}
+
+function Indicator({ className, ...props }: ArkPopover.IndicatorProps) {
+  return <ArkPopover.Indicator className={styles.indicator({ className })} {...props} />;
+}
+
+function Positioner({ className, ...props }: ArkPopover.PositionerProps) {
+  return <ArkPopover.Positioner className={styles.positioner({ className })} {...props} />;
+}
+
+const Anchor = ArkPopover.Anchor;
+const ArrowTip = ArkPopover.ArrowTip;
+const Context = ArkPopover.Context;
+
+export const Popover = {
+  Root,
+  RootProvider,
+  Trigger,
+  Content,
+  Title,
+  Description,
+  CloseTrigger,
+  Arrow,
+  Indicator,
+  Positioner,
+  Anchor,
+  ArrowTip,
+  Context,
+};
+```
+
+`src/components/popover/index.tsx`:
+
+```tsx
+"use client";
+
+import type { Popover as ArkPopover } from "@ark-ui/react/popover";
+import { Portal } from "@ark-ui/react/portal";
+import { popoverVariants, type PopoverVariants } from "../recipes/popover";
+import { Popover as PopoverBase } from "./popover.base";
+
+function PopoverCloseTrigger({ className, ...props }: ArkPopover.CloseTriggerProps) {
+  return (
+    <PopoverBase.CloseTrigger aria-label="Close" className={className} {...props}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        className="size-4"
+      >
+        <path d="M18 6L6 18" />
+        <path d="M6 6l12 12" />
+      </svg>
+    </PopoverBase.CloseTrigger>
+  );
+}
+
+export function PopoverContent({ className, children, ...props }: ArkPopover.ContentProps) {
+  return (
+    <Portal>
+      <PopoverBase.Positioner>
+        <PopoverBase.Content className={className} {...props}>
+          <PopoverBase.Arrow />
+          {children}
+          <PopoverCloseTrigger />
+        </PopoverBase.Content>
+      </PopoverBase.Positioner>
+    </Portal>
+  );
+}
+
+const Popover = PopoverBase.Root;
+const PopoverTrigger = PopoverBase.Trigger;
+const PopoverTitle = PopoverBase.Title;
+const PopoverDescription = PopoverBase.Description;
+
+export { Popover, PopoverTrigger, PopoverTitle, PopoverDescription, PopoverBase };
+
+export { popoverVariants, type PopoverVariants };
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/react/components/button).

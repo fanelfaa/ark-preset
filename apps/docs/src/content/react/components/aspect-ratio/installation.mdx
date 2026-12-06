@@ -1,0 +1,55 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add aspect-ratio -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/aspect-ratio.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const aspectRatioVariants = tv({
+  base: "relative w-full",
+});
+
+export type AspectRatioVariants = VariantProps<typeof aspectRatioVariants>;
+```
+
+Create the component file at `src/components/aspect-ratio/index.tsx`:
+
+```tsx
+"use client";
+
+import type { ComponentProps } from "react";
+import { ark } from "@ark-ui/react/factory";
+import { aspectRatioVariants, type AspectRatioVariants } from "../recipes/aspect-ratio";
+
+export type AspectRatioProps = ComponentProps<typeof ark.div> & {
+  ratio?: number;
+};
+
+function AspectRatio({ className, ratio = 16 / 9, style, children, ...props }: AspectRatioProps) {
+  return (
+    <ark.div
+      className={aspectRatioVariants({ className })}
+      style={{ paddingBottom: `${100 / ratio}%`, ...style }}
+      {...props}
+    >
+      <ark.div className="absolute inset-0" style={{ position: "absolute", inset: 0 }}>
+        {children}
+      </ark.div>
+    </ark.div>
+  );
+}
+
+export { AspectRatio, aspectRatioVariants, type AspectRatioVariants };
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

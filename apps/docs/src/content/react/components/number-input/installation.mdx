@@ -1,0 +1,229 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add number-input -f react
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/number-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const numberInputVariants = tv({
+  slots: {
+    root: "inline-flex flex-col gap-2",
+    control:
+      "inline-flex items-center rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    input:
+      "flex h-8 w-20 flex-1 appearance-none text-start text-base md:text-sm font-medium px-2 focus-visible:outline-none",
+    incrementTrigger:
+      "flex items-center justify-center h-4 w-6 rounded-r-md text-sm hover:bg-accent not-disabled:cursor-pointer disabled:opacity-50",
+    decrementTrigger:
+      "flex items-center justify-center h-4 w-6 rounded-r-md text-sm hover:bg-accent not-disabled:cursor-pointer disabled:opacity-50",
+    triggerGroup: "flex flex-col items-center",
+    scrubber: "flex h-1 w-0 grow bg-transparent",
+    valueText: "text-base md:text-sm font-mono text-foreground",
+  },
+  variants: {
+    disabled: {
+      true: {
+        control: "opacity-50 pointer-events-none",
+        input: "opacity-50",
+        incrementTrigger: "opacity-50",
+        decrementTrigger: "opacity-50",
+      },
+    },
+    invalid: {
+      true: {
+        control: "border-destructive focus-within:ring-destructive",
+        input: "text-destructive",
+        incrementTrigger: "text-destructive",
+        decrementTrigger: "text-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+    invalid: false,
+  },
+});
+
+export type NumberInputVariants = VariantProps<typeof numberInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/number-input/number-input.base.tsx`:
+
+```tsx
+"use client";
+
+import { NumberInput as ArkNumberInput } from "@ark-ui/react/number-input";
+import type { ComponentProps } from "react";
+import { numberInputVariants, labelVariants } from "../recipes/number-input";
+
+const styles = numberInputVariants();
+
+function NumberInputRoot({ className, ...props }: ArkNumberInput.RootProps) {
+  return <ArkNumberInput.Root className={styles.root({ className })} {...props} />;
+}
+
+function NumberInputLabel({ className, ...props }: ArkNumberInput.LabelProps) {
+  return <ArkNumberInput.Label className={labelVariants({ className })} {...props} />;
+}
+
+function NumberInputControl({ className, ...props }: ArkNumberInput.ControlProps) {
+  return <ArkNumberInput.Control className={styles.control({ className })} {...props} />;
+}
+
+function NumberInputInput({ className, ...props }: ArkNumberInput.InputProps) {
+  return <ArkNumberInput.Input className={styles.input({ className })} {...props} />;
+}
+
+function NumberInputIncrementTrigger({
+  className,
+  ...props
+}: ArkNumberInput.IncrementTriggerProps) {
+  return (
+    <ArkNumberInput.IncrementTrigger
+      className={styles.incrementTrigger({ className })}
+      {...props}
+    />
+  );
+}
+
+function NumberInputDecrementTrigger({
+  className,
+  ...props
+}: ArkNumberInput.DecrementTriggerProps) {
+  return (
+    <ArkNumberInput.DecrementTrigger
+      className={styles.decrementTrigger({ className })}
+      {...props}
+    />
+  );
+}
+
+function NumberInputScrubber({ className, ...props }: ArkNumberInput.ScrubberProps) {
+  return <ArkNumberInput.Scrubber className={styles.scrubber({ className })} {...props} />;
+}
+
+function NumberInputValueText({ className, ...props }: ArkNumberInput.ValueTextProps) {
+  return <ArkNumberInput.ValueText className={styles.valueText({ className })} {...props} />;
+}
+
+const NumberInputRootProvider = ArkNumberInput.RootProvider;
+
+function NumberInputTriggerGroup({ className, ...props }: ComponentProps<"div">) {
+  return <div className={styles.triggerGroup({ className })} {...props} />;
+}
+
+export const NumberInput = {
+  Root: NumberInputRoot,
+  Label: NumberInputLabel,
+  Control: NumberInputControl,
+  Input: NumberInputInput,
+  IncrementTrigger: NumberInputIncrementTrigger,
+  DecrementTrigger: NumberInputDecrementTrigger,
+  Scrubber: NumberInputScrubber,
+  ValueText: NumberInputValueText,
+  RootProvider: NumberInputRootProvider,
+  TriggerGroup: NumberInputTriggerGroup,
+};
+```
+
+`src/components/number-input/index.tsx`:
+
+```tsx
+"use client";
+
+import type { NumberInput as ArkNumberInput } from "@ark-ui/react/number-input";
+import { NumberInput as NumberInputBase } from "./number-input.base";
+
+const NumberInputControl = () => (
+  <>
+    <NumberInputBase.Control>
+      <NumberInputBase.Input />
+      <NumberInputBase.TriggerGroup>
+        <NumberInputBase.IncrementTrigger>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </NumberInputBase.IncrementTrigger>
+        <NumberInputBase.DecrementTrigger>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </NumberInputBase.DecrementTrigger>
+      </NumberInputBase.TriggerGroup>
+    </NumberInputBase.Control>
+    <NumberInputBase.Scrubber>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="9" cy="12" r="1" />
+        <circle cx="15" cy="12" r="1" />
+        <circle cx="9" cy="5" r="1" />
+        <circle cx="15" cy="5" r="1" />
+        <circle cx="9" cy="19" r="1" />
+        <circle cx="15" cy="19" r="1" />
+      </svg>
+    </NumberInputBase.Scrubber>
+  </>
+);
+
+type NumberInputProps = Omit<ArkNumberInput.RootProps, "children"> & {
+  label?: string;
+  className?: string;
+  error?: boolean;
+};
+
+function NumberInput({ className, label, disabled, error, ...props }: NumberInputProps) {
+  return (
+    <NumberInputBase.Root className={className} disabled={disabled} invalid={error} {...props}>
+      {label && <NumberInputBase.Label>{label}</NumberInputBase.Label>}
+      <NumberInputControl />
+    </NumberInputBase.Root>
+  );
+}
+
+export { NumberInput, NumberInputBase };
+
+export { numberInputVariants, type NumberInputVariants } from "../recipes/number-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
