@@ -181,8 +181,7 @@ function PasswordInput({
   type,
   form,
   ...rootProps
-}: ArkPasswordInput.RootProps &
-  ArkPasswordInput.InputProps & { label?: string; error?: boolean }) {
+}: ArkPasswordInput.RootProps & ArkPasswordInput.InputProps & { label?: string; error?: boolean }) {
   const inputProps = {
     value,
     onChange,

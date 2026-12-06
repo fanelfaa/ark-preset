@@ -74,25 +74,9 @@ const availableComponents = availableByFramework[currentFramework] ?? availableB
       isHome={isHome}
       currentPath={Astro.url.pathname}
       availableComponents={availableComponents}
+      availableByFramework={availableByFramework}
     >
       <slot />
     </DocsLayout>
-    <script is:inline define:vars={{ availableByFramework }}>
-      document.addEventListener('change', (e) => {
-        if (e.target && e.target.id === 'framework-selector') {
-          const newFramework = e.target.value;
-          const path = window.location.pathname;
-          const available = availableByFramework[newFramework] || [];
-          const match = path.match(/^\/(?:solid|react)\/components\/([^/]+)\/?$/);
-          if (match) {
-            const slug = match[1];
-            const targetSlug = available.includes(slug) ? slug : 'button';
-            window.location.href = `/${newFramework}/components/${targetSlug}`;
-          } else {
-            window.location.href = `/${newFramework}/components/button`;
-          }
-        }
-      });
-    </script>
   </body>
 </html>

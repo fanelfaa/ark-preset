@@ -1,6 +1,6 @@
 # `@ark-preset/cli` — UI Component Generator
 
-CLI tool to generate Ark UI components into your Solid.js project.
+CLI tool to generate Ark UI components into your Solid.js or React project.
 
 ```bash
 npx @ark-preset/cli add button
@@ -17,6 +17,7 @@ npx @ark-preset/cli add card -o ./src/components/ui
 
 # Specify framework
 npx @ark-preset/cli add button -f solid
+npx @ark-preset/cli add button -f react
 ```
 
 ## Options

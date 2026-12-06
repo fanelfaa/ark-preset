@@ -138,4 +138,4 @@
 
 ---
 
-**Solid Progress: 46 components implemented** | **React Progress: 38 components implemented**
+**Solid Progress: 46 components implemented** | **React Progress: 46 components implemented**
