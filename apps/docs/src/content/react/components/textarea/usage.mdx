@@ -1,0 +1,33 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TextareaBasicDemo from "@react-demos/textarea-demo/TextareaBasicDemo.tsx";
+import TextareaBasicDemoCode from "@react-demos/textarea-demo/TextareaBasicDemo.tsx?code";
+import TextareaDescriptionDemo from "@react-demos/textarea-demo/TextareaDescriptionDemo.tsx";
+import TextareaDescriptionDemoCode from "@react-demos/textarea-demo/TextareaDescriptionDemo.tsx?code";
+import TextareaErrorDemo from "@react-demos/textarea-demo/TextareaErrorDemo.tsx";
+import TextareaErrorDemoCode from "@react-demos/textarea-demo/TextareaErrorDemo.tsx?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview code={TextareaBasicDemoCode}>
+  <TextareaBasicDemo client:load />
+</ComponentPreview>
+
+### With Description
+
+Add a description below the textarea to provide additional guidance.
+
+<ComponentPreview code={TextareaDescriptionDemoCode}>
+  <TextareaDescriptionDemo client:load />
+</ComponentPreview>
+
+### Error State
+
+Use the <code>error</code> prop to display an error message and indicate an invalid state.
+
+<ComponentPreview code={TextareaErrorDemoCode}>
+  <TextareaErrorDemo client:load />
+</ComponentPreview>
+
