@@ -28,6 +28,7 @@ export * from "./progress";
 export * from "./radio-group";
 export * from "./rating-group";
 export * from "./scroll-area";
+export * from "./segment-group";
 export * from "./select";
 export * from "./separator";
 export * from "./skeleton";

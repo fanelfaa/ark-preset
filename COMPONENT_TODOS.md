@@ -71,7 +71,7 @@
 | [x] spinner               | ✅ Done        | ✅ Done        |
 | [x] rating-group          | ✅ Done        | ✅ Done        |
 | [x] scroll-area           | ✅ Done        | ✅ Done        |
-| [x] segment-group         | ✅ Done        | ⬜ Not started |
+| [x] segment-group         | ✅ Done        | ✅ Done        |
 | [x] Separator (shadcn)    | ✅ Done        | ✅ Done        |
 | [x] Spinner (shadcn)      | ✅ Done        | ✅ Done        |
 | [x] Table (shadcn)        | ✅ Done        | ✅ Done        |
