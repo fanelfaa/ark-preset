@@ -25,7 +25,7 @@
 | [x] input          | ✅ Done | ✅ Done        |
 | [x] menu           | ✅ Done | ✅ Done        |
 | [x] number-input   | ✅ Done | ✅ Done        |
-| [x] password-input | ✅ Done | ⬜ Not started |
+| [x] password-input | ✅ Done | ✅ Done        |
 | [x] pin-input      | ✅ Done | ⬜ Not started |
 | [x] popover        | ✅ Done | ✅ Done        |
 | [x] radio-group    | ✅ Done | ✅ Done        |
