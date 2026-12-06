@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.1.6 (2026-12-07)
+
+### Features
+
+- **react**: Add `@ark-preset/react` with 46 React 19+ components at parity with Solid, built on the same `@ark-preset/core` recipes
+- **cli**: Add React framework support to component generation and the MCP server
+- **docs**: Add Solid/React framework selector (Select) in the navbar, with React demos for every component
+- **docs**: Add authentication and pricing section blocks
+- **scroll-area**: Support horizontal and dual orientation with improved thumb styles
+- **typography**: Use readable component names and add h5/h6 variants
+- **cli**: Add batch export generation to components `index.ts`
+
+### Fixes
+
+- **drawer**: Export `DrawerRootProvider`
+- **spinner**: Ensure inline-block sizing and block svg layout
+- **core**: Generate correct TypeScript declarations using `tsc`
+- **core**: Improve card recipe border contrast in light/dark mode
+- **docs**: Output user-facing import paths in demo code blocks
+- **docs**: Repair corrupted combobox and select MDX files
+
+### Docs
+
+- Update READMEs for React support
+
+---
+
+## 0.1.5 (2026-08-11)
+
+### Features
+
+- **docs**: Add `ComponentPreview` demo cards with code tabs for all components
+- **button**: Add hover lift and click press animation, icon sizes and `data-icon` support; remove `loading` prop
+- **core**: Refresh dark theme to zinc palette; rounder dialog/alert-dialog content with grey footer
+- **docs**: Responsive gradient cloud background with reduced-motion gating
+
+### Fixes
+
+- **date-picker**: Anchor popup near trigger with bottom-end placement
+- **number-input**: Fix focus styling
+- **segment-group**: Add `will-change` for smoother mobile indicator animation
+- **core**: Align alert-dialog backdrop with dialog
+
 ## 0.1.4 (2026-07-18)
 
 ### Features
