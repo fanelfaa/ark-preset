@@ -69,7 +69,7 @@
 | [x] progress              | ✅ Done        | ✅ Done        |
 | [x] separator             | ✅ Done        | ✅ Done        |
 | [x] spinner               | ✅ Done        | ✅ Done        |
-| [x] rating-group          | ✅ Done        | ⬜ Not started |
+| [x] rating-group          | ✅ Done        | ✅ Done        |
 | [x] scroll-area           | ✅ Done        | ✅ Done        |
 | [x] segment-group         | ✅ Done        | ⬜ Not started |
 | [x] Separator (shadcn)    | ✅ Done        | ✅ Done        |

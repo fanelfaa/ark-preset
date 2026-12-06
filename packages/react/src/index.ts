@@ -26,6 +26,7 @@ export * from "./pin-input";
 export * from "./popover";
 export * from "./progress";
 export * from "./radio-group";
+export * from "./rating-group";
 export * from "./scroll-area";
 export * from "./select";
 export * from "./separator";
