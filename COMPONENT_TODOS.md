@@ -75,7 +75,7 @@
 | [x] Separator (shadcn)    | ✅ Done        | ✅ Done        |
 | [x] Spinner (shadcn)      | ✅ Done        | ✅ Done        |
 | [x] Table (shadcn)        | ✅ Done        | ✅ Done        |
-| [x] tags-input            | ✅ Done        | ⬜ Not started |
+| [x] tags-input            | ✅ Done        | ✅ Done        |
 | [x] textarea              | ✅ Done        | ⬜ Not started |
 | [x] typography            | ✅ Done        | ✅ Done        |
 
