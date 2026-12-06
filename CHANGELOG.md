@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.8 (2026-12-07)
+
+### Chores
+
+- **ci**: Publish to npm via trusted publishing (OIDC) instead of `NPM_TOKEN`
+
+---
+
 ## 0.1.7 (2026-12-07)
 
 ### Features

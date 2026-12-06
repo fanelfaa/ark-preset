@@ -1,6 +1,6 @@
 {
   "name": "@ark-preset/core",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Tailwind-variants styling recipes for Ark UI primitives",
   "keywords": [
     "ark-ui",

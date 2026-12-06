@@ -1,6 +1,6 @@
 {
   "name": "@ark-preset/solid",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Solid.js component library — Ark UI primitives styled with tailwind-variants",
   "keywords": [
     "ark-ui",
