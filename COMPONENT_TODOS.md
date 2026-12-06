@@ -8,35 +8,35 @@
 
 ## Implemented Core Set
 
-| Component          | Solid   | React          |
-| ------------------ | ------- | -------------- |
-| [x] accordion      | ✅ Done | ✅ Done        |
-| [x] alert          | ✅ Done | ✅ Done        |
-| [x] alert-dialog   | ✅ Done | ✅ Done        |
-| [x] aspect-ratio   | ✅ Done | ✅ Done        |
-| [x] button         | ✅ Done | ✅ Done        |
-| [x] carousel       | ✅ Done | ✅ Done        |
-| [x] checkbox       | ✅ Done | ✅ Done        |
-| [x] collapsible    | ✅ Done | ✅ Done        |
-| [x] combobox       | ✅ Done | ✅ Done        |
-| [x] date-picker    | ✅ Done | ✅ Done        |
-| [x] dialog         | ✅ Done | ✅ Done        |
-| [x] drawer         | ✅ Done | ✅ Done        |
-| [x] input          | ✅ Done | ✅ Done        |
-| [x] menu           | ✅ Done | ✅ Done        |
-| [x] number-input   | ✅ Done | ✅ Done        |
-| [x] password-input | ✅ Done | ✅ Done        |
-| [x] pin-input      | ✅ Done | ⬜ Not started |
-| [x] popover        | ✅ Done | ✅ Done        |
-| [x] radio-group    | ✅ Done | ✅ Done        |
-| [x] select         | ✅ Done | ✅ Done        |
-| [x] slider         | ✅ Done | ✅ Done        |
-| [x] switch         | ✅ Done | ✅ Done        |
-| [x] tabs           | ✅ Done | ✅ Done        |
-| [x] toast          | ✅ Done | ✅ Done        |
-| [x] toggle         | ✅ Done | ✅ Done        |
-| [x] toggle-group   | ✅ Done | ✅ Done        |
-| [x] tooltip        | ✅ Done | ✅ Done        |
+| Component          | Solid   | React   |
+| ------------------ | ------- | ------- |
+| [x] accordion      | ✅ Done | ✅ Done |
+| [x] alert          | ✅ Done | ✅ Done |
+| [x] alert-dialog   | ✅ Done | ✅ Done |
+| [x] aspect-ratio   | ✅ Done | ✅ Done |
+| [x] button         | ✅ Done | ✅ Done |
+| [x] carousel       | ✅ Done | ✅ Done |
+| [x] checkbox       | ✅ Done | ✅ Done |
+| [x] collapsible    | ✅ Done | ✅ Done |
+| [x] combobox       | ✅ Done | ✅ Done |
+| [x] date-picker    | ✅ Done | ✅ Done |
+| [x] dialog         | ✅ Done | ✅ Done |
+| [x] drawer         | ✅ Done | ✅ Done |
+| [x] input          | ✅ Done | ✅ Done |
+| [x] menu           | ✅ Done | ✅ Done |
+| [x] number-input   | ✅ Done | ✅ Done |
+| [x] password-input | ✅ Done | ✅ Done |
+| [x] pin-input      | ✅ Done | ✅ Done |
+| [x] popover        | ✅ Done | ✅ Done |
+| [x] radio-group    | ✅ Done | ✅ Done |
+| [x] select         | ✅ Done | ✅ Done |
+| [x] slider         | ✅ Done | ✅ Done |
+| [x] switch         | ✅ Done | ✅ Done |
+| [x] tabs           | ✅ Done | ✅ Done |
+| [x] toast          | ✅ Done | ✅ Done |
+| [x] toggle         | ✅ Done | ✅ Done |
+| [x] toggle-group   | ✅ Done | ✅ Done |
+| [x] tooltip        | ✅ Done | ✅ Done |
 
 ## Remaining Components & Shadcn Parity
 

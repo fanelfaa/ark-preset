@@ -1,0 +1,41 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import PinInputBasicDemo from '@react-demos/pin-input-demo/PinInputBasicDemo.tsx';
+import PinInputBasicDemoCode from '@react-demos/pin-input-demo/PinInputBasicDemo.tsx?code';
+import PinInputMaskedDemo from '@react-demos/pin-input-demo/PinInputMaskedDemo.tsx';
+import PinInputMaskedDemoCode from '@react-demos/pin-input-demo/PinInputMaskedDemo.tsx?code';
+import PinInputRootProviderDemo from '@react-demos/pin-input-demo/PinInputRootProviderDemo.tsx';
+import PinInputRootProviderDemoCode from '@react-demos/pin-input-demo/PinInputRootProviderDemo.tsx?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic multi-input field for PIN and verification codes.
+
+<ComponentPreview code={PinInputBasicDemoCode}>
+  <PinInputBasicDemo client:load />
+</ComponentPreview>
+
+### Masked
+
+Use the `mask` prop to obscure sensitive input values.
+
+<ComponentPreview code={PinInputMaskedDemoCode}>
+  <PinInputMaskedDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `PinInputRootProvider` when you need to control the pin input state externally.
+
+<ComponentPreview code={PinInputRootProviderDemoCode}>
+  <PinInputRootProviderDemo  client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`PinInput` (Root)** — manages its own state internally. Use for simple, self-contained pin inputs.
+- **`PinInputRootProvider`** — accepts a pre-created pin input context via `usePinInput`. Use when you need to read or control the pin input state from outside the component tree.
