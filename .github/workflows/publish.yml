@@ -124,7 +124,7 @@ jobs:
             rest="${pair#*:}"
             status="${rest%%:*}"
             outcome="${rest#*:}"
-            icon="${ICONS[$status]:-❌}"
+            icon="${ICONS[${status:-none}]:-❌}"
             if [ "$outcome" = "failure" ]; then
               echo "❌ **@ark-preset/$pkg** — FAILED" >> $GITHUB_STEP_SUMMARY
             else
