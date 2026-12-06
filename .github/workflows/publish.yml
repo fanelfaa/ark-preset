@@ -40,7 +40,7 @@ jobs:
       #
       # npm has no practical rollback. If core publishes but solid
       # fails, core@<version> is live and shouldn't be reused.
-      # Bump all three versions for the retry tag.
+      # Bump all four versions for the retry tag.
 
       - name: Publish @ark-preset/core
         id: core
@@ -72,6 +72,21 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Publish @ark-preset/react
+        id: react
+        continue-on-error: true
+        run: |
+          VERSION=$(jq -r .version packages/react/package.json)
+          if npm view "@ark-preset/react@$VERSION" version &>/dev/null; then
+            echo "status=skipped" >> "$GITHUB_OUTPUT"
+            echo "⏭️ @ark-preset/react@$VERSION already published, skipping"
+          else
+            pnpm publish --filter @ark-preset/react --access public --no-git-checks
+            echo "status=published" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       - name: Publish @ark-preset/cli
         id: cli
         continue-on-error: true
@@ -96,13 +111,15 @@ jobs:
 
           STATUS_CORE="${{ steps.core.outputs.status }}"
           STATUS_SOLID="${{ steps.solid.outputs.status }}"
+          STATUS_REACT="${{ steps.react.outputs.status }}"
           STATUS_CLI="${{ steps.cli.outputs.status }}"
           OUTCORE_CORE="${{ steps.core.outcome }}"
           OUTCORE_SOLID="${{ steps.solid.outcome }}"
+          OUTCORE_REACT="${{ steps.react.outcome }}"
           OUTCORE_CLI="${{ steps.cli.outcome }}"
 
           declare -A ICONS=([published]="✅" [skipped]="⏭️")
-          for pair in "core:$STATUS_CORE:$OUTCORE_CORE" "solid:$STATUS_SOLID:$OUTCORE_SOLID" "cli:$STATUS_CLI:$OUTCORE_CLI"; do
+          for pair in "core:$STATUS_CORE:$OUTCORE_CORE" "solid:$STATUS_SOLID:$OUTCORE_SOLID" "react:$STATUS_REACT:$OUTCORE_REACT" "cli:$STATUS_CLI:$OUTCORE_CLI"; do
             pkg="${pair%%:*}"
             rest="${pair#*:}"
             status="${rest%%:*}"
@@ -123,5 +140,5 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**To retry:**" >> $GITHUB_STEP_SUMMARY
           echo "1. Fix the issue" >> $GITHUB_STEP_SUMMARY
-          echo "2. Bump versions in all three \`package.json\` files" >> $GITHUB_STEP_SUMMARY
+          echo "2. Bump versions in all four \`package.json\` files" >> $GITHUB_STEP_SUMMARY
           echo "3. Push a new tag (e.g. \`v0.1.1\`)" >> $GITHUB_STEP_SUMMARY
