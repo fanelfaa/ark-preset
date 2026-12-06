@@ -24,7 +24,7 @@
 | [x] drawer         | ✅ Done | ✅ Done        |
 | [x] input          | ✅ Done | ✅ Done        |
 | [x] menu           | ✅ Done | ✅ Done        |
-| [x] number-input   | ✅ Done | ⬜ Not started |
+| [x] number-input   | ✅ Done | ✅ Done        |
 | [x] password-input | ✅ Done | ⬜ Not started |
 | [x] pin-input      | ✅ Done | ⬜ Not started |
 | [x] popover        | ✅ Done | ✅ Done        |
