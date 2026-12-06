@@ -23,7 +23,7 @@
 | [x] dialog         | ✅ Done | ✅ Done        |
 | [x] drawer         | ✅ Done | ✅ Done        |
 | [x] input          | ✅ Done | ✅ Done        |
-| [x] menu           | ✅ Done | ⬜ Not started |
+| [x] menu           | ✅ Done | ✅ Done        |
 | [x] number-input   | ✅ Done | ⬜ Not started |
 | [x] password-input | ✅ Done | ⬜ Not started |
 | [x] pin-input      | ✅ Done | ⬜ Not started |
