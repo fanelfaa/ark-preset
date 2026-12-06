@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.7 (2026-12-07)
+
+### Features
+
+- **react**: First npm release of `@ark-preset/react` (React 19+, 46 components), versioned in lockstep with core, solid and cli
+
+### Chores
+
+- **ci**: Publish `@ark-preset/react` from the release workflow
+
+---
+
 ## 0.1.6 (2026-12-07)
 
 ### Features

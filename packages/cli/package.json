@@ -1,6 +1,6 @@
 {
   "name": "@ark-preset/cli",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "CLI to generate Ark UI components into your Solid.js or React project",
   "keywords": [
     "ark-ui",
