@@ -125,6 +125,14 @@
 | [ ] presence       | ⬜ Not started | ⬜ Not started |
 | [ ] portal         | ⬜ Not started | ⬜ Not started |
 
+### Blocks (docs)
+
+Blocks pages (`/blocks`, `/blocks/auth`, `/blocks/pricing`) are Solid-only today.
+
+- [ ] React versions of the auth blocks (card, modal, split) and pricing cards
+- [ ] Make the blocks pages framework-aware (`/[framework]/blocks/...`) so the framework selector works there
+- [ ] Update the "built with @ark-preset/solid" copy once React blocks exist
+
 ### Out of Scope (for reference)
 
 | Component             | Reason                 |
