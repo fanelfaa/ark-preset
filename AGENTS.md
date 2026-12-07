@@ -6,7 +6,7 @@
 
 ## OVERVIEW
 
-Monorepo UI library with Ark UI primitives, Solid.js and React implementations, CLI tool, and documentation site. 51/88 components done.
+Monorepo UI library with Ark UI primitives, Solid.js, React and Vue implementations, CLI tool, and documentation site. 51/88 components done.
 
 ## STRUCTURE
 
@@ -16,6 +16,7 @@ Monorepo UI library with Ark UI primitives, Solid.js and React implementations, 
 │   ├── core/          # 47 styling recipes (tailwind-variants)
 │   ├── solid/         # 46 Solid.js component wrappers
 │   ├── react/         # 46 React 19+ component wrappers
+│   ├── vue/           # 46 Vue 3.5+ SFC components
 │   └── cli/           # CLI for component generation (@ark-preset/cli)
 ├── apps/              # Applications
 │   └── docs/          # Documentation site (Astro + Solid.js islands, Solid/React content collections)
@@ -26,16 +27,17 @@ Monorepo UI library with Ark UI primitives, Solid.js and React implementations, 
 
 ## WHERE TO LOOK
 
-| Task                     | Location                        | Notes                                              |
-| ------------------------ | ------------------------------- | -------------------------------------------------- |
-| Add new component recipe | packages/core/src/recipes/      | Create \*.ts file with tv() slots and variants     |
-| Add Solid.js component   | packages/solid/src/<component>/ | Create directory with .base.tsx + index.tsx        |
-| Add React component      | packages/react/src/<component>/ | Same layout as solid; see packages/react/AGENTS.md |
-| Update CLI templates     | packages/cli/src/               | Run `generate-manifest` after source changes       |
-| Update documentation     | apps/docs/src/content/docs/     | Edit MDX files per component                       |
-| Add component demo       | apps/docs/src/components/demos/ | Create demo directory with island component        |
-| Check component status   | COMPONENT_TODOS.md              | 51 done, 37 pending                                |
-| Check .agents rules      | .agents/rules/                  | moon/, solid/ subdirectories with convention files |
+| Task                     | Location                        | Notes                                                    |
+| ------------------------ | ------------------------------- | -------------------------------------------------------- |
+| Add new component recipe | packages/core/src/recipes/      | Create \*.ts file with tv() slots and variants           |
+| Add Solid.js component   | packages/solid/src/<component>/ | Create directory with .base.tsx + index.tsx              |
+| Add React component      | packages/react/src/<component>/ | Same layout as solid; see packages/react/AGENTS.md       |
+| Add Vue component        | packages/vue/src/<component>/   | One .vue per part + index.ts; see packages/vue/AGENTS.md |
+| Update CLI templates     | packages/cli/src/               | Run `generate-manifest` after source changes             |
+| Update documentation     | apps/docs/src/content/docs/     | Edit MDX files per component                             |
+| Add component demo       | apps/docs/src/components/demos/ | Create demo directory with island component              |
+| Check component status   | COMPONENT_TODOS.md              | 51 done, 37 pending                                      |
+| Check .agents rules      | .agents/rules/                  | moon/, solid/ subdirectories with convention files       |
 
 ## CODE MAP
 
