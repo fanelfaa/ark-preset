@@ -30,6 +30,20 @@ describe("detectFramework", () => {
     expect(detectFramework(tmpDir)).toBe("solid");
   });
 
+  it("detects vue from vue dependency", async () => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), {
+      dependencies: { vue: "^3.5.0" },
+    });
+    expect(detectFramework(tmpDir)).toBe("vue");
+  });
+
+  it("falls back to solid when vue is declared alongside react or solid-js", async () => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), {
+      dependencies: { vue: "^3.5.0", "solid-js": "^1.9.0" },
+    });
+    expect(detectFramework(tmpDir)).toBe("solid");
+  });
+
   it("falls back to solid when neither or both are present", async () => {
     await fs.writeJson(path.join(tmpDir, "package.json"), {
       dependencies: { react: "^19.0.0", "solid-js": "^1.9.0" },
@@ -106,5 +120,43 @@ describe("addComponent (react)", () => {
     ).rejects.toThrow();
 
     expect(await fs.pathExists(path.join(outputDir, "button", "index.tsx"))).toBe(false);
+  });
+});
+
+describe("addComponent (vue)", () => {
+  let tmpDir: string;
+
+  beforeEach(async () => {
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "ark-preset-add-vue-"));
+  });
+
+  afterEach(async () => {
+    await fs.remove(tmpDir);
+  });
+
+  it("auto-detects vue and copies .vue and .ts files with the recipe import rewritten", async () => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), {
+      dependencies: { vue: "^3.5.0" },
+    });
+    const outputDir = path.join(tmpDir, "src", "components", "ui");
+
+    await addComponent("select", outputDir);
+
+    const selectDir = path.join(outputDir, "select");
+    expect(await fs.pathExists(path.join(selectDir, "select.vue"))).toBe(true);
+    expect(await fs.pathExists(path.join(selectDir, "select-trigger.base.vue"))).toBe(true);
+    expect(await fs.pathExists(path.join(selectDir, "select.base.ts"))).toBe(true);
+    expect(await fs.pathExists(path.join(selectDir, "index.ts"))).toBe(true);
+    expect(
+      await fs.pathExists(path.join(tmpDir, "src", "components", "recipes", "select.ts")),
+    ).toBe(true);
+
+    const trigger = await fs.readFile(path.join(selectDir, "select-trigger.base.vue"), "utf-8");
+    expect(trigger).toContain("@ark-ui/vue/select");
+    expect(trigger).toContain("from '../../recipes'");
+    expect(trigger).not.toContain("@ark-preset/core");
+
+    const uiIndex = await fs.readFile(path.join(outputDir, "index.ts"), "utf-8");
+    expect(uiIndex).toContain("export * from './select'");
   });
 });

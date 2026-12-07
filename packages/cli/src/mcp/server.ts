@@ -2,7 +2,7 @@
  * ark-preset MCP Server
  *
  * Provides MCP tools for AI agents to interact with the ark-preset component library
- * across supported frameworks (Solid.js and React).
+ * across supported frameworks (Solid.js, React and Vue).
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -32,7 +32,7 @@ const frameworkSchema = z
   .enum(SUPPORTED_FRAMEWORKS)
   .optional()
   .default("solid")
-  .describe("Target framework: solid or react");
+  .describe("Target framework: solid, react or vue");
 
 function readFileSafe(filePath: string): string | null {
   try {

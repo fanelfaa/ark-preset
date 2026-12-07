@@ -8,7 +8,8 @@
     "code-generator",
     "react",
     "solid-js",
-    "ui-components"
+    "ui-components",
+    "vue"
   ],
   "homepage": "https://github.com/fanelfaa/ark-preset#readme",
   "bugs": {
@@ -44,6 +45,7 @@
     "@ark-preset/core": "workspace:*",
     "@ark-preset/react": "workspace:*",
     "@ark-preset/solid": "workspace:*",
+    "@ark-preset/vue": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "commander": "^13.0.0",
     "fs-extra": "^11.0.0"
