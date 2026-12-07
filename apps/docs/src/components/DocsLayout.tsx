@@ -83,7 +83,7 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
                   deselectable={false}
                   positioning={{ placement: "bottom-end" }}
                 >
-                  <SelectTrigger data-testid="framework-selector" clearable={false} />
+                  <SelectTrigger data-testid="framework-selector" />
                   <SelectContent>
                     <Index each={frameworks.items}>
                       {(item) => <SelectItem item={item()}>{item().label}</SelectItem>}

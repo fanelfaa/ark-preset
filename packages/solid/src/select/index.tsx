@@ -153,7 +153,7 @@ const SelectTrigger: Component<SelectTriggerProps> = (props) => {
           <ChevronDownIcon />
         </SelectBase.Indicator>
       </SelectBase.Trigger>
-      <Show when={local.clearable ?? true}>
+      <Show when={local.clearable}>
         <SelectBase.ClearTrigger class="absolute right-13">
           <XIcon />
         </SelectBase.ClearTrigger>
