@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import solidJs from "@astrojs/solid-js";
+import vue from "@astrojs/vue";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import { rehypeCustomCodeBlock } from "./src/plugins/rehype-custom-code-block.mjs";
@@ -8,6 +9,11 @@ import { unified } from "@astrojs/markdown-remark";
 
 import { demoCodePlugin } from "./src/plugins/demo-code.ts";
 import { installationWatcherPlugin } from "./src/plugins/installation-watcher.ts";
+
+// Dev only: React Refresh instruments `use*` calls (e.g. `useDialog`) in Vue SFC scripts, and the
+// Refresh globals do not exist during SSR. Stub them so Vue modules evaluate (client stub: Layout.astro).
+globalThis.$RefreshSig$ ??= () => (type) => type;
+globalThis.$RefreshReg$ ??= () => {};
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,6 +24,7 @@ export default defineConfig({
     react({
       include: ["**/src/content/react/**", "**/packages/react/**"],
     }),
+    vue(),
     mdx(),
   ],
   vite: {
@@ -37,6 +44,8 @@ export default defineConfig({
         "react-dom",
         "react-dom/client",
         "@ark-ui/react",
+        "vue",
+        "@ark-ui/vue",
       ],
     },
   },

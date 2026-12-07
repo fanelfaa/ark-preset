@@ -4,6 +4,7 @@ stack: frontend
 dependsOn:
   - react
   - solid
+  - vue
 
 tasks:
   typecheck:
