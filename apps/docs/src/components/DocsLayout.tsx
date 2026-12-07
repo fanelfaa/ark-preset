@@ -1,4 +1,4 @@
-import { type JSX, type Component, Index, onMount } from "solid-js";
+import { type JSX, type Component, Index, createSignal, onMount } from "solid-js";
 import {
   ScrollArea,
   Button,
@@ -33,10 +33,40 @@ const frameworks = createListCollection({
 });
 
 export const DocsLayout: Component<DocsLayoutProps> = (props) => {
-  const framework = () => props.currentFramework || "solid";
+  const [homeFramework, setHomeFramework] = createSignal<string>();
+  const framework = () =>
+    (props.isHome ? homeFramework() : undefined) ?? props.currentFramework ?? "solid";
+
+  onMount(() => {
+    if (!props.isHome) return;
+    try {
+      const saved = localStorage.getItem("ui-framework");
+      if (saved === "solid" || saved === "react") setHomeFramework(saved);
+    } catch {}
+  });
 
   const switchFramework = (next?: string) => {
     if (!next || next === framework()) return;
+    try {
+      localStorage.setItem("ui-framework", next);
+    } catch {}
+    if (props.isHome) {
+      // Stay on the home page; just retarget its component links.
+      setHomeFramework(next);
+      document
+        .querySelectorAll<HTMLAnchorElement>('a[href^="/solid/"], a[href^="/react/"]')
+        .forEach((a) => {
+          a.setAttribute(
+            "href",
+            a.getAttribute("href")!.replace(/^\/(?:solid|react)\//, `/${next}/`),
+          );
+        });
+      return;
+    }
+    if (/^\/(?:solid|react)\/integrations\/form\/?$/.test(window.location.pathname)) {
+      window.location.href = `/${next}/integrations/form`;
+      return;
+    }
     const slug = window.location.pathname.match(/^\/(?:solid|react)\/components\/([^/]+)\/?$/)?.[1];
     const target = slug && props.availableByFramework?.[next]?.includes(slug) ? slug : "button";
     window.location.href = `/${next}/components/${target}`;
@@ -184,6 +214,9 @@ export function SidebarNav(props: {
     // If it's a docs link, map it to the current framework
     if (originalHref.startsWith("/docs/components/")) {
       return `/${props.currentFramework}/components/${originalHref.split("/").pop()}`;
+    }
+    if (originalHref.startsWith("/docs/integrations/")) {
+      return `/${props.currentFramework}/integrations/${originalHref.split("/").pop()}`;
     }
     return originalHref;
   };

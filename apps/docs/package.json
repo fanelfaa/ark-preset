@@ -21,6 +21,7 @@
     "@solidjs/testing-library": "^0.8.10",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.18",
+    "@tanstack/react-form": "^1.33.6",
     "@tanstack/solid-form": "^1.33.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

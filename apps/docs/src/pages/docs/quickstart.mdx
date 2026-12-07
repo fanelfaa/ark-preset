@@ -160,15 +160,22 @@ Add these CSS custom properties to your main CSS file. They define the design to
 
 ## Using a component
 
-Browse the [component library](/solid/components/button), find the component you need, and copy the code. Each component page includes the recipe (styling) and the component source — paste both into your project and customize as needed.
+Add a component with the CLI:
 
-For example, to use the Button component, create `src/components/recipes/button.ts` with the recipe and `src/components/button.tsx` with the component code from the [Button page](/solid/components/button).
+```bash
+# Solid.js (default)
+npx @ark-preset/cli@latest add button
 
-> **Tip:** A CLI (`@ark-preset/cli`) to automate this setup will be available in a future release.
+# React
+npx @ark-preset/cli@latest add button -f react
+```
+
+The CLI copies the recipe to `src/components/recipes/button.ts` and the component to `src/components/button/`. To copy by hand instead, open the Button page ([Solid](/solid/components/button) or [React](/react/components/button)) and follow its Manual installation steps.
 
 ## Next steps
 
-- Browse the [component library](/solid/components/button) to find components
+- Browse the component library for [Solid](/solid/components/button) or [React](/react/components/button)
+- Integrate with forms using [TanStack Form](/solid/integrations/form) ([React](/react/integrations/form))
 - Check the [Ark UI documentation](https://ark-ui.com/docs/guides/composition) for composability patterns
 
 </Layout>

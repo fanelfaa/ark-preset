@@ -17,16 +17,7 @@ const react = defineCollection({
   }),
 });
 
-const vue = defineCollection({
-  loader: glob({ pattern: "*.{md,mdx}", base: "./src/content/vue" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-  }),
-});
-
 export const collections = {
   solid,
   react,
-  vue,
 };

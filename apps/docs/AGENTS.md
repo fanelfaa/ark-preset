@@ -4,7 +4,7 @@
 
 The docs site is an **Astro app** with Solid.js islands for interactive components.
 
-- Content lives in `src/content/` (Content Collections — multi-framework routing via `solid/`, `react/`, `vue/` subdirectories)
+- Content lives in `src/content/` (Content Collections — multi-framework routing via `solid/` and `react/` subdirectories)
 - Pages are Astro routes in `src/pages/`
 - Interactive components (DocsLayout, ThemeToggle, demos) are Solid.js islands with `client:load`
 - Syntax highlighting via Shiki with dual-theme (controlled by `html.dark` class)
@@ -20,7 +20,7 @@ Manage with `astro dev stop`, `astro dev status`, `astro dev logs`.
 
 ## Adding Component Docs
 
-Each component has a directory under `src/content/solid/components/<name>/`:
+Each component has a directory under `src/content/<solid|react>/components/<name>/` (keep both frameworks in parity):
 
 ```
 src/content/solid/components/<name>/
@@ -50,7 +50,7 @@ Or run the watcher plugin in dev mode — it auto-regenerates on source changes.
 | Framework selector  | `id="framework-selector"`, redirects via client-side JS                        |
 | Theme               | `html.dark` class + `ui-theme` localStorage key                                |
 | Sidebar nav         | Managed in `src/sidebar-nav.ts`                                                |
-| Content collections | `src/content.config.ts` — solid, react, vue entrypoints                        |
+| Content collections | `src/content.config.ts` — solid and react entrypoints                          |
 
 ## Full documentation
 
