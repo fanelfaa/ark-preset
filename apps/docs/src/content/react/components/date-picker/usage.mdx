@@ -7,6 +7,8 @@ import DatePickerMultipleDemo from '@react-demos/date-picker-demo/DatePickerMult
 import DatePickerMultipleDemoCode from '@react-demos/date-picker-demo/DatePickerMultipleDemo.tsx?code';
 import DatePickerControlledDemo from '@react-demos/date-picker-demo/DatePickerControlledDemo.tsx';
 import DatePickerControlledDemoCode from '@react-demos/date-picker-demo/DatePickerControlledDemo.tsx?code';
+import DatePickerClearableDemo from '@react-demos/date-picker-demo/DatePickerClearableDemo.tsx';
+import DatePickerClearableDemoCode from '@react-demos/date-picker-demo/DatePickerClearableDemo.tsx?code';
 
 ## Usage
 
@@ -15,6 +17,14 @@ import DatePickerControlledDemoCode from '@react-demos/date-picker-demo/DatePick
 
 <ComponentPreview code={DatePickerBasicDemoCode}>
   <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `DatePicker` to enable it. It works in single, range and multiple modes.
+
+<ComponentPreview code={DatePickerClearableDemoCode}>
+  <DatePickerClearableDemo client:load />
 </ComponentPreview>
 
 ### Selection Modes

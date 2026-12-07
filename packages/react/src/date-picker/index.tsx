@@ -182,16 +182,19 @@ function CalendarGridView({ view }: { view: "day" | "month" | "year" }) {
 type SingleControlProps = {
   placeholder?: string;
   clearLabel?: string | ReactNode;
+  clearable?: boolean;
   error?: boolean;
 };
 
-function SingleControl({ placeholder, error }: SingleControlProps) {
+function SingleControl({ placeholder, error, clearable }: SingleControlProps) {
   return (
     <>
       <DatePickerBase.Input placeholder={placeholder} error={error} />
-      <DatePickerBase.ClearTrigger>
-        <XIcon className="size-4" />
-      </DatePickerBase.ClearTrigger>
+      {clearable && (
+        <DatePickerBase.ClearTrigger>
+          <XIcon className="size-4" />
+        </DatePickerBase.ClearTrigger>
+      )}
       <DatePickerBase.Trigger>
         <CalendarIcon />
       </DatePickerBase.Trigger>
@@ -201,19 +204,22 @@ function SingleControl({ placeholder, error }: SingleControlProps) {
 
 type RangeControlProps = {
   clearLabel?: string | ReactNode;
+  clearable?: boolean;
   error?: boolean;
 };
 
-function RangeControl({ error }: RangeControlProps) {
+function RangeControl({ error, clearable }: RangeControlProps) {
   return (
     <>
       <DatePickerBase.Input placeholder="Start date" error={error} index={0} />
       <span className="text-sm text-muted-foreground select-none hidden sm:inline-block">—</span>
       <DatePickerBase.Input placeholder="End date" error={error} index={1} />
       <div className="flex items-center gap-1">
-        <DatePickerBase.ClearTrigger>
-          <XIcon className="size-4" />
-        </DatePickerBase.ClearTrigger>
+        {clearable && (
+          <DatePickerBase.ClearTrigger>
+            <XIcon className="size-4" />
+          </DatePickerBase.ClearTrigger>
+        )}
         <DatePickerBase.Trigger>
           <CalendarIcon />
         </DatePickerBase.Trigger>
@@ -225,10 +231,11 @@ function RangeControl({ error }: RangeControlProps) {
 type MultipleControlProps = {
   placeholder?: string;
   clearLabel?: string | ReactNode;
+  clearable?: boolean;
   error?: boolean;
 };
 
-function MultipleControl({ placeholder }: MultipleControlProps) {
+function MultipleControl({ placeholder, clearable }: MultipleControlProps) {
   return (
     <DatePickerBase.Context>
       {(ctx) => (
@@ -263,9 +270,11 @@ function MultipleControl({ placeholder }: MultipleControlProps) {
               </span>
             )}
           </div>
-          <DatePickerBase.ClearTrigger>
-            <XIcon className="size-4" />
-          </DatePickerBase.ClearTrigger>
+          {clearable && (
+            <DatePickerBase.ClearTrigger>
+              <XIcon className="size-4" />
+            </DatePickerBase.ClearTrigger>
+          )}
           <DatePickerBase.Trigger>
             <CalendarIcon />
           </DatePickerBase.Trigger>
@@ -279,6 +288,7 @@ type DatePickerProps = ComponentProps<typeof ArkDatePicker.Root> & {
   label?: string;
   placeholder?: string;
   clearLabel?: string | ReactNode;
+  clearable?: boolean;
   error?: boolean;
 };
 
@@ -287,6 +297,7 @@ function DatePicker({
   label,
   placeholder,
   clearLabel,
+  clearable = false,
   error,
   ...props
 }: DatePickerProps) {
@@ -301,11 +312,23 @@ function DatePicker({
       {label && <DatePickerBase.Label error={error}>{label}</DatePickerBase.Label>}
       <DatePickerBase.Control error={error}>
         {(selectionMode === "single" || selectionMode === undefined) && (
-          <SingleControl placeholder={placeholder} clearLabel={clearLabel} error={error} />
+          <SingleControl
+            placeholder={placeholder}
+            clearLabel={clearLabel}
+            clearable={clearable}
+            error={error}
+          />
         )}
-        {selectionMode === "range" && <RangeControl clearLabel={clearLabel} error={error} />}
+        {selectionMode === "range" && (
+          <RangeControl clearLabel={clearLabel} clearable={clearable} error={error} />
+        )}
         {selectionMode === "multiple" && (
-          <MultipleControl placeholder={placeholder} clearLabel={clearLabel} error={error} />
+          <MultipleControl
+            placeholder={placeholder}
+            clearLabel={clearLabel}
+            clearable={clearable}
+            error={error}
+          />
         )}
       </DatePickerBase.Control>
       <Portal>

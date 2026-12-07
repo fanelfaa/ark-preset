@@ -182,13 +182,16 @@ const CalendarGridView: Component<{ view: "day" | "month" | "year" }> = (props) 
 const SingleControl: Component<{
   placeholder?: string;
   clearLabel?: string | JSX.Element;
+  clearable?: boolean;
   error?: boolean;
 }> = (props) => (
   <>
     <DatePickerBase.Input placeholder={props.placeholder} error={props.error} />
-    <DatePickerBase.ClearTrigger>
-      <XIcon class="size-4" />
-    </DatePickerBase.ClearTrigger>
+    <Show when={props.clearable}>
+      <DatePickerBase.ClearTrigger>
+        <XIcon class="size-4" />
+      </DatePickerBase.ClearTrigger>
+    </Show>
     <DatePickerBase.Trigger>
       <CalendarIcon />
     </DatePickerBase.Trigger>
@@ -199,6 +202,7 @@ const SingleControl: Component<{
 
 const RangeControl: Component<{
   clearLabel?: string | JSX.Element;
+  clearable?: boolean;
   error?: boolean;
 }> = (props) => (
   <>
@@ -206,9 +210,11 @@ const RangeControl: Component<{
     <span class="text-sm text-muted-foreground select-none hidden sm:inline-block">—</span>
     <DatePickerBase.Input placeholder="End date" error={props.error} index={1} />
     <div class="flex items-center gap-1">
-      <DatePickerBase.ClearTrigger>
-        <XIcon class="size-4" />
-      </DatePickerBase.ClearTrigger>
+      <Show when={props.clearable}>
+        <DatePickerBase.ClearTrigger>
+          <XIcon class="size-4" />
+        </DatePickerBase.ClearTrigger>
+      </Show>
       <DatePickerBase.Trigger>
         <CalendarIcon />
       </DatePickerBase.Trigger>
@@ -221,6 +227,7 @@ const RangeControl: Component<{
 const MultipleControl: Component<{
   placeholder?: string;
   clearLabel?: string | JSX.Element;
+  clearable?: boolean;
   error?: boolean;
 }> = (props) => (
   <DatePickerBase.Context>
@@ -259,9 +266,11 @@ const MultipleControl: Component<{
             </For>
           </Show>
         </div>
-        <DatePickerBase.ClearTrigger>
-          <XIcon class="size-4" />
-        </DatePickerBase.ClearTrigger>
+        <Show when={props.clearable}>
+          <DatePickerBase.ClearTrigger>
+            <XIcon class="size-4" />
+          </DatePickerBase.ClearTrigger>
+        </Show>
         <DatePickerBase.Trigger>
           <CalendarIcon />
         </DatePickerBase.Trigger>
@@ -276,6 +285,7 @@ type DatePickerProps = ArkDatePicker.RootProps & {
   label?: string;
   placeholder?: string;
   clearLabel?: string | JSX.Element;
+  clearable?: boolean;
   error?: boolean;
 };
 
@@ -285,6 +295,7 @@ const DatePicker: Component<DatePickerProps> = (props) => {
     "label",
     "placeholder",
     "clearLabel",
+    "clearable",
     "error",
   ]);
 
@@ -304,16 +315,22 @@ const DatePicker: Component<DatePickerProps> = (props) => {
           <SingleControl
             placeholder={local.placeholder}
             clearLabel={local.clearLabel}
+            clearable={local.clearable}
             error={local.error}
           />
         </Show>
         <Show when={selectionMode() === "range"}>
-          <RangeControl clearLabel={local.clearLabel} error={local.error} />
+          <RangeControl
+            clearLabel={local.clearLabel}
+            clearable={local.clearable}
+            error={local.error}
+          />
         </Show>
         <Show when={selectionMode() === "multiple"}>
           <MultipleControl
             placeholder={local.placeholder}
             clearLabel={local.clearLabel}
+            clearable={local.clearable}
             error={local.error}
           />
         </Show>

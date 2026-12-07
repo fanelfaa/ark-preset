@@ -635,3 +635,14 @@ describe("AvatarBase", () => {
     expect(container.firstChild).toHaveAttribute("data-testid", "avatar-1");
   });
 });
+
+const clearTrigger = (c: HTMLElement) => c.querySelector('[data-part="clear-trigger"]');
+
+describe("DatePicker clearable", () => {
+  it.each(["single", "range", "multiple"] as const)("%s mode is opt-in", (selectionMode) => {
+    const off = render(() => <DatePicker selectionMode={selectionMode} />);
+    expect(clearTrigger(off.container)).toBeNull();
+    const on = render(() => <DatePicker selectionMode={selectionMode} clearable />);
+    expect(clearTrigger(on.container)).not.toBeNull();
+  });
+});
