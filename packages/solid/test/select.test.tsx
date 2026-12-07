@@ -1,6 +1,7 @@
 import { render } from "@solidjs/testing-library";
-import { Select, SelectBase, selectVariants } from "../src/select";
-import { Combobox, ComboboxBase, comboboxVariants } from "../src/combobox";
+import { createListCollection } from "@ark-ui/solid";
+import { Select, SelectBase, SelectTrigger, selectVariants } from "../src/select";
+import { Combobox, ComboboxBase, ComboboxInputTrigger, comboboxVariants } from "../src/combobox";
 import { Listbox, ListboxBase, listboxVariants } from "../src/listbox";
 
 // ------------------------------------------------------------------ //
@@ -211,5 +212,49 @@ describe("ListboxBase", () => {
   it("renders with collection", () => {
     const { container } = render(() => <ListboxBase.Root />);
     expect(container.firstChild).toBeInTheDocument();
+  });
+});
+
+const clearTrigger = (c: HTMLElement) => c.querySelector('[data-part="clear-trigger"]');
+
+const items = createListCollection({ items: [{ label: "Apple", value: "apple" }] });
+
+describe("Select clearable", () => {
+  it("hides the clear button by default", () => {
+    const { container } = render(() => (
+      <Select collection={items}>
+        <SelectTrigger />
+      </Select>
+    ));
+    expect(clearTrigger(container)).toBeNull();
+  });
+
+  it("shows the clear button when clearable", () => {
+    const { container } = render(() => (
+      <Select collection={items}>
+        <SelectTrigger clearable />
+      </Select>
+    ));
+    expect(clearTrigger(container)).not.toBeNull();
+  });
+});
+
+describe("Combobox clearable", () => {
+  it("hides the clear button by default", () => {
+    const { container } = render(() => (
+      <Combobox collection={items}>
+        <ComboboxInputTrigger />
+      </Combobox>
+    ));
+    expect(clearTrigger(container)).toBeNull();
+  });
+
+  it("shows the clear button when clearable", () => {
+    const { container } = render(() => (
+      <Combobox collection={items}>
+        <ComboboxInputTrigger clearable />
+      </Combobox>
+    ));
+    expect(clearTrigger(container)).not.toBeNull();
   });
 });

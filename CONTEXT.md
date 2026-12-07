@@ -24,6 +24,10 @@ _Avoid_: Adapter, binding, plugin
 The build-time generated `component-manifest.json` mapping each supported framework and component to its template files, `Recipe`s, and cross-component dependencies for CLI and MCP distribution.
 _Avoid_: Registry, catalog, index
 
+**Clearable**:
+An opt-in `Composite` capability that renders a clear button for resetting the value; off unless the consumer passes `clearable`. Applies to Select, Combobox, and Date Picker.
+_Avoid_: Resettable, always-clearable
+
 **Demo**:
 An interactive example component in `apps/docs` used both for live browser previews and as the source for extracted CLI usage snippets.
 _Avoid_: Story, playground, sample

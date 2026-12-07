@@ -78,3 +78,25 @@ describe("Select", () => {
     expect(typeof selectVariants).toBe("function");
   });
 });
+
+const clearTrigger = (c: HTMLElement) => c.querySelector('[data-part="clear-trigger"]');
+
+describe("Select clearable", () => {
+  it("hides the clear button by default", () => {
+    const { container } = render(
+      <Select collection={fruits}>
+        <SelectTrigger />
+      </Select>,
+    );
+    expect(clearTrigger(container)).toBeNull();
+  });
+
+  it("shows the clear button when clearable", () => {
+    const { container } = render(
+      <Select collection={fruits}>
+        <SelectTrigger clearable />
+      </Select>,
+    );
+    expect(clearTrigger(container)).not.toBeNull();
+  });
+});

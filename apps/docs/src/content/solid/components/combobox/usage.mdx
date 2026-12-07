@@ -5,6 +5,8 @@ import ComboboxErrorDemo from '@demos/combobox-demo/ComboboxErrorDemo.tsx';
 import ComboboxErrorDemoCode from '@demos/combobox-demo/ComboboxErrorDemo.tsx?code';
 import ComboboxRootProviderDemo from '@demos/combobox-demo/ComboboxRootProviderDemo.tsx';
 import ComboboxRootProviderDemoCode from '@demos/combobox-demo/ComboboxRootProviderDemo.tsx?code';
+import ComboboxClearableDemo from '@demos/combobox-demo/ComboboxClearableDemo.tsx';
+import ComboboxClearableDemoCode from '@demos/combobox-demo/ComboboxClearableDemo.tsx?code';
 
 ## Usage
 
@@ -15,6 +17,14 @@ Client-side filtering.
 
 <ComponentPreview code={ComboboxBasicDemoCode}>
   <ComboboxBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `ComboboxInputTrigger` to enable it.
+
+<ComponentPreview code={ComboboxClearableDemoCode}>
+  <ComboboxClearableDemo client:load />
 </ComponentPreview>
 
 ### Error State

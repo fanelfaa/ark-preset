@@ -16,7 +16,7 @@ export default function SelectMultipleDemo() {
     <div>
       <Select collection={frameworks} multiple>
         <SelectLabel>Framework</SelectLabel>
-        <SelectTrigger placeholder="Select a framework" />
+        <SelectTrigger placeholder="Select a framework" clearable />
         <SelectContent>
           {frameworks.items.map((item) => (
             <SelectItem key={item.value} item={item}>

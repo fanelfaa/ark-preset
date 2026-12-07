@@ -138,7 +138,7 @@ export type SelectTriggerProps = ArkSelect.TriggerProps & {
 function SelectTrigger({
   className,
   placeholder = "Select...",
-  clearable = true,
+  clearable = false,
   ...props
 }: SelectTriggerProps) {
   return (
