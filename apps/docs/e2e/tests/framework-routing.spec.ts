@@ -15,7 +15,7 @@ test.describe("Framework Routing", () => {
     const trigger = page.locator('[data-testid="framework-selector"]');
     await expect(trigger).toContainText("Solid");
     await openFrameworkMenu(page);
-    await expect(page.getByRole("option")).toHaveCount(2);
+    await expect(page.getByRole("option")).toHaveCount(3);
   });
 
   test("switches 1-to-1 when component exists in target framework", async ({ page }) => {

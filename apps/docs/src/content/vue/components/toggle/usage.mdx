@@ -1,0 +1,63 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ToggleBasicDemo from '@vue-demos/toggle-demo/ToggleBasicDemo.vue';
+import ToggleBasicDemoCode from '@vue-demos/toggle-demo/ToggleBasicDemo.vue?code';
+import ToggleDefaultPressedDemo from '@vue-demos/toggle-demo/ToggleDefaultPressedDemo.vue';
+import ToggleDefaultPressedDemoCode from '@vue-demos/toggle-demo/ToggleDefaultPressedDemo.vue?code';
+import ToggleControlledDemo from '@vue-demos/toggle-demo/ToggleControlledDemo.vue';
+import ToggleControlledDemoCode from '@vue-demos/toggle-demo/ToggleControlledDemo.vue?code';
+import ToggleDisabledDemo from '@vue-demos/toggle-demo/ToggleDisabledDemo.vue';
+import ToggleDisabledDemoCode from '@vue-demos/toggle-demo/ToggleDisabledDemo.vue?code';
+import ToggleIndicatorDemo from '@vue-demos/toggle-demo/ToggleIndicatorDemo.vue';
+import ToggleIndicatorDemoCode from '@vue-demos/toggle-demo/ToggleIndicatorDemo.vue?code';
+import ToggleSizesDemo from '@vue-demos/toggle-demo/ToggleSizesDemo.vue';
+import ToggleSizesDemoCode from '@vue-demos/toggle-demo/ToggleSizesDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={ToggleBasicDemoCode}>
+  <ToggleBasicDemo client:load />
+</ComponentPreview>
+
+### Default Pressed
+
+Use the <code>defaultPressed</code> prop to set the initial pressed state.
+
+<ComponentPreview lang="vue" code={ToggleDefaultPressedDemoCode}>
+  <ToggleDefaultPressedDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Control the pressed state programmatically using <code>v-model:pressed</code>.
+
+<ComponentPreview lang="vue" code={ToggleControlledDemoCode}>
+  <ToggleControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> prop to disable interaction.
+
+<ComponentPreview lang="vue" code={ToggleDisabledDemoCode}>
+  <ToggleDisabledDemo client:load />
+</ComponentPreview>
+
+### With Indicator
+
+`ToggleIndicator` renders different content based on the toggle state — the `fallback` is shown when off, and the children are shown when on.
+
+<ComponentPreview lang="vue" code={ToggleIndicatorDemoCode}>
+  <ToggleIndicatorDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the `size` prop to change the toggle size.
+
+<ComponentPreview lang="vue" code={ToggleSizesDemoCode}>
+  <ToggleSizesDemo client:load />
+</ComponentPreview>

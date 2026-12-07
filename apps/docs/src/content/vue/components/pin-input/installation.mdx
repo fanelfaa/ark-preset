@@ -1,0 +1,209 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add pin-input -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/pin-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const pinInputVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5",
+    control: "inline-flex gap-2",
+    input:
+      "size-8 text-center text-base font-medium rounded-md border border-input bg-background outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed data-[invalid]:border-destructive data-[invalid]:focus-visible:ring-destructive placeholder:text-muted-foreground",
+  },
+});
+
+export type PinInputVariants = VariantProps<typeof pinInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/pin-input/pin-input-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PinInputControl as ArkPinInputControl,
+  type PinInputControlProps,
+} from "@ark-ui/vue/pin-input";
+import type { ClassValue } from "tailwind-variants";
+import { pinInputVariants } from "../recipes/pin-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PinInputControlProps {}
+defineProps<Props>();
+
+const styles = pinInputVariants();
+</script>
+
+<template>
+  <ArkPinInputControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPinInputControl>
+</template>
+```
+
+`src/components/pin-input/pin-input-input.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { PinInputInput as ArkPinInputInput } from "@ark-ui/vue/pin-input";
+import type { ClassValue } from "tailwind-variants";
+import { pinInputVariants } from "../recipes/pin-input";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ index: number }>();
+
+const styles = pinInputVariants();
+</script>
+
+<template>
+  <ArkPinInputInput
+    :index="index"
+    v-bind="{ ...$attrs, class: styles.input({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPinInputInput>
+</template>
+```
+
+`src/components/pin-input/pin-input-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { PinInputLabel as ArkPinInputLabel, type PinInputLabelProps } from "@ark-ui/vue/pin-input";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/pin-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PinInputLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkPinInputLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPinInputLabel>
+</template>
+```
+
+`src/components/pin-input/pin-input-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  PinInputRootProvider as ArkPinInputRootProvider,
+  type PinInputRootProviderProps,
+} from "@ark-ui/vue/pin-input";
+import type { ClassValue } from "tailwind-variants";
+import { pinInputVariants } from "../recipes/pin-input";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<PinInputRootProviderProps["value"]>,
+    required: true,
+  },
+});
+
+const styles = pinInputVariants();
+</script>
+
+<template>
+  <ArkPinInputRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPinInputRootProvider>
+</template>
+```
+
+`src/components/pin-input/pin-input-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { PinInputRoot as ArkPinInputRoot, type PinInputRootProps } from "@ark-ui/vue/pin-input";
+import type { ClassValue } from "tailwind-variants";
+import { pinInputVariants } from "../recipes/pin-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PinInputRootProps {}
+defineProps<Props>();
+
+const styles = pinInputVariants();
+</script>
+
+<template>
+  <ArkPinInputRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPinInputRoot>
+</template>
+```
+
+`src/components/pin-input/pin-input.base.ts`:
+
+```ts
+import { PinInputHiddenInput } from "@ark-ui/vue/pin-input";
+import PinInputRoot from "./pin-input-root.base.vue";
+import PinInputRootProvider from "./pin-input-root-provider.base.vue";
+import PinInputControl from "./pin-input-control.base.vue";
+import PinInputInput from "./pin-input-input.base.vue";
+import PinInputLabel from "./pin-input-label.base.vue";
+
+export const PinInputBase = {
+  Root: PinInputRoot,
+  RootProvider: PinInputRootProvider,
+  Control: PinInputControl,
+  Input: PinInputInput,
+  Label: PinInputLabel,
+  HiddenInput: PinInputHiddenInput,
+};
+```
+
+`src/components/pin-input/index.ts`:
+
+```ts
+import { PinInputBase } from "./pin-input.base";
+
+const PinInput = PinInputBase.Root;
+const PinInputRootProvider = PinInputBase.RootProvider;
+const PinInputControl = PinInputBase.Control;
+const PinInputInput = PinInputBase.Input;
+const PinInputLabel = PinInputBase.Label;
+
+export {
+  PinInput,
+  PinInputRootProvider,
+  PinInputControl,
+  PinInputInput,
+  PinInputLabel,
+  PinInputBase,
+};
+export { pinInputVariants, type PinInputVariants } from "../recipes/pin-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

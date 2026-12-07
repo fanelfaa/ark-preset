@@ -1,0 +1,41 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import PinInputBasicDemo from '@vue-demos/pin-input-demo/PinInputBasicDemo.vue';
+import PinInputBasicDemoCode from '@vue-demos/pin-input-demo/PinInputBasicDemo.vue?code';
+import PinInputMaskedDemo from '@vue-demos/pin-input-demo/PinInputMaskedDemo.vue';
+import PinInputMaskedDemoCode from '@vue-demos/pin-input-demo/PinInputMaskedDemo.vue?code';
+import PinInputRootProviderDemo from '@vue-demos/pin-input-demo/PinInputRootProviderDemo.vue';
+import PinInputRootProviderDemoCode from '@vue-demos/pin-input-demo/PinInputRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic multi-input field for PIN and verification codes.
+
+<ComponentPreview lang="vue" code={PinInputBasicDemoCode}>
+  <PinInputBasicDemo client:load />
+</ComponentPreview>
+
+### Masked
+
+Use the `mask` prop to obscure sensitive input values.
+
+<ComponentPreview lang="vue" code={PinInputMaskedDemoCode}>
+  <PinInputMaskedDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `PinInputRootProvider` when you need to control the pin input state externally.
+
+<ComponentPreview lang="vue" code={PinInputRootProviderDemoCode}>
+  <PinInputRootProviderDemo  client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`PinInput` (Root)** — manages its own state internally. Use for simple, self-contained pin inputs.
+- **`PinInputRootProvider`** — accepts a pre-created pin input context via `usePinInput`. Use when you need to read or control the pin input state from outside the component tree.

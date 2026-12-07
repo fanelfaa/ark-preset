@@ -1,0 +1,392 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add pagination -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/pagination.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const paginationVariants = tv({
+  slots: {
+    root: "mx-auto flex w-full justify-center",
+    trigger:
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 min-w-8",
+    item: [
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground",
+      "h-8 min-w-8",
+      "data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary data-[selected]:hover:text-primary-foreground",
+    ],
+    ellipsis: "flex h-8 min-w-8 items-center justify-center text-sm",
+  },
+  variants: {
+    size: {
+      sm: {
+        item: "h-7 min-w-7",
+        ellipsis: "h-7 min-w-7",
+      },
+      md: {
+        item: "h-8 min-w-8",
+        ellipsis: "h-8 min-w-8",
+      },
+      lg: {
+        item: "h-9 min-w-9",
+        ellipsis: "h-9 min-w-9",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export type PaginationVariants = VariantProps<typeof paginationVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/pagination/pagination-context.ts`:
+
+```ts
+import type { InjectionKey, Ref } from "vue";
+import type { PaginationVariants } from "../recipes/pagination";
+
+export const paginationSizeKey: InjectionKey<Ref<PaginationVariants["size"]>> =
+  Symbol("pagination-size");
+```
+
+`src/components/pagination/pagination-ellipsis.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, type PropType } from "vue";
+import { PaginationEllipsis as ArkPaginationEllipsis } from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+import { paginationSizeKey } from "./pagination-context";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  index: { type: Number, required: true },
+  size: { type: String as PropType<PaginationVariants["size"]>, default: undefined },
+});
+
+const ctxSize = inject(paginationSizeKey, undefined);
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationEllipsis
+    :index="index"
+    v-bind="{
+      ...$attrs,
+      class: styles.ellipsis({ size: size ?? ctxSize, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationEllipsis>
+</template>
+```
+
+`src/components/pagination/pagination-first-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PaginationFirstTrigger as ArkPaginationFirstTrigger,
+  type PaginationFirstTriggerProps,
+} from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants } from "../recipes/pagination";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PaginationFirstTriggerProps {}
+defineProps<Props>();
+
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationFirstTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationFirstTrigger>
+</template>
+```
+
+`src/components/pagination/pagination-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, type PropType } from "vue";
+import { PaginationItem as ArkPaginationItem } from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+import { paginationSizeKey } from "./pagination-context";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  type: { type: String as PropType<"page">, required: true },
+  value: { type: Number, required: true },
+  size: { type: String as PropType<PaginationVariants["size"]>, default: undefined },
+});
+
+const ctxSize = inject(paginationSizeKey, undefined);
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationItem
+    :type="type"
+    :value="value"
+    v-bind="{
+      ...$attrs,
+      class: styles.item({ size: size ?? ctxSize, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationItem>
+</template>
+```
+
+`src/components/pagination/pagination-last-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PaginationLastTrigger as ArkPaginationLastTrigger,
+  type PaginationLastTriggerProps,
+} from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants } from "../recipes/pagination";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PaginationLastTriggerProps {}
+defineProps<Props>();
+
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationLastTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationLastTrigger>
+</template>
+```
+
+`src/components/pagination/pagination-next-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PaginationNextTrigger as ArkPaginationNextTrigger,
+  type PaginationNextTriggerProps,
+} from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants } from "../recipes/pagination";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PaginationNextTriggerProps {}
+defineProps<Props>();
+
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationNextTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationNextTrigger>
+</template>
+```
+
+`src/components/pagination/pagination-page-list.vue`:
+
+```vue
+<script setup lang="ts">
+import { PaginationContext } from "@ark-ui/vue/pagination";
+import { PaginationBase } from "./pagination.base";
+</script>
+
+<template>
+  <PaginationContext v-slot="pagination">
+    <template
+      v-for="(page, index) in pagination.pages"
+      :key="page.type === 'page' ? page.value : `ellipsis-${index}`"
+    >
+      <PaginationBase.Item v-if="page.type === 'page'" type="page" :value="page.value">
+        {{ page.value }}
+      </PaginationBase.Item>
+      <PaginationBase.Ellipsis v-else :index="index">...</PaginationBase.Ellipsis>
+    </template>
+  </PaginationContext>
+</template>
+```
+
+`src/components/pagination/pagination-prev-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PaginationPrevTrigger as ArkPaginationPrevTrigger,
+  type PaginationPrevTriggerProps,
+} from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants } from "../recipes/pagination";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PaginationPrevTriggerProps {}
+defineProps<Props>();
+
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationPrevTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationPrevTrigger>
+</template>
+```
+
+`src/components/pagination/pagination-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef, type PropType } from "vue";
+import {
+  PaginationRootProvider as ArkPaginationRootProvider,
+  type PaginationRootProviderProps,
+} from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+import { paginationSizeKey } from "./pagination-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  size: { type: String as PropType<PaginationVariants["size"]>, default: undefined },
+  value: {
+    type: Object as PropType<PaginationRootProviderProps["value"]>,
+    required: true,
+  },
+});
+
+provide(paginationSizeKey, toRef(props, "size"));
+
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ size, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationRootProvider>
+</template>
+```
+
+`src/components/pagination/pagination-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef, type PropType } from "vue";
+import { PaginationRoot as ArkPaginationRoot } from "@ark-ui/vue/pagination";
+import type { ClassValue } from "tailwind-variants";
+import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+import { paginationSizeKey } from "./pagination-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  size: { type: String as PropType<PaginationVariants["size"]>, default: undefined },
+});
+
+provide(paginationSizeKey, toRef(props, "size"));
+
+const styles = paginationVariants();
+</script>
+
+<template>
+  <ArkPaginationRoot
+    v-bind="{ ...$attrs, class: styles.root({ size, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPaginationRoot>
+</template>
+```
+
+`src/components/pagination/pagination.base.ts`:
+
+```ts
+import PaginationRoot from "./pagination-root.base.vue";
+import PaginationRootProvider from "./pagination-root-provider.base.vue";
+import PaginationEllipsis from "./pagination-ellipsis.base.vue";
+import PaginationFirstTrigger from "./pagination-first-trigger.base.vue";
+import PaginationItem from "./pagination-item.base.vue";
+import PaginationLastTrigger from "./pagination-last-trigger.base.vue";
+import PaginationNextTrigger from "./pagination-next-trigger.base.vue";
+import PaginationPrevTrigger from "./pagination-prev-trigger.base.vue";
+
+export const PaginationBase = {
+  Root: PaginationRoot,
+  RootProvider: PaginationRootProvider,
+  Ellipsis: PaginationEllipsis,
+  FirstTrigger: PaginationFirstTrigger,
+  Item: PaginationItem,
+  LastTrigger: PaginationLastTrigger,
+  NextTrigger: PaginationNextTrigger,
+  PrevTrigger: PaginationPrevTrigger,
+};
+```
+
+`src/components/pagination/index.ts`:
+
+```ts
+import { PaginationBase } from "./pagination.base";
+
+const Pagination = PaginationBase.Root;
+const PaginationRoot = PaginationBase.Root;
+const PaginationItem = PaginationBase.Item;
+const PaginationPrevTrigger = PaginationBase.PrevTrigger;
+const PaginationNextTrigger = PaginationBase.NextTrigger;
+const PaginationFirstTrigger = PaginationBase.FirstTrigger;
+const PaginationLastTrigger = PaginationBase.LastTrigger;
+const PaginationEllipsis = PaginationBase.Ellipsis;
+
+export { default as PaginationPageList } from "./pagination-page-list.vue";
+export {
+  Pagination,
+  PaginationRoot,
+  PaginationItem,
+  PaginationPrevTrigger,
+  PaginationNextTrigger,
+  PaginationFirstTrigger,
+  PaginationLastTrigger,
+  PaginationEllipsis,
+  PaginationBase,
+};
+export { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

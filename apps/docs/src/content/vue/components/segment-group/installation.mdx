@@ -1,0 +1,426 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add segment-group -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/segment-group.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const segmentGroupVariants = tv({
+  slots: {
+    root: "relative inline-flex items-center p-1 rounded-md bg-muted isolation-inline",
+    item: [
+      "relative z-10 inline-flex items-center justify-center gap-2 px-3 h-7 rounded-sm cursor-pointer select-none transition-colors duration-150 ease-out",
+      "data-[state=checked]:text-foreground data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    ],
+    itemText: "relative z-10 text-sm font-medium",
+    itemControl: "hidden",
+    indicator:
+      "absolute z-0 rounded-sm bg-background shadow-sm w-(--width) h-(--height) left-(--left) transition-[left,top,width,height] ease-out will-change-[left,top,width,height]",
+  },
+  variants: {
+    variant: {
+      solid: {
+        root: "bg-muted",
+        item: "text-muted-foreground data-[state=checked]:text-foreground",
+      },
+      outline: {
+        root: "bg-transparent border border-border",
+        item: "text-muted-foreground data-[state=checked]:text-foreground",
+        indicator: "border border-border shadow-none will-change-[left,top,width,height]",
+      },
+    },
+    orientation: {
+      horizontal: {
+        root: "flex-row",
+        item: "flex-1 justify-center",
+      },
+      vertical: {
+        root: "flex-col items-stretch h-auto",
+        item: "w-full justify-center",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "solid",
+    orientation: "horizontal",
+  },
+});
+
+export type SegmentGroupVariants = VariantProps<typeof segmentGroupVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/segment-group/segment-group-context.ts`:
+
+```ts
+import type { InjectionKey, Ref } from "vue";
+import type { SegmentGroupVariants } from "../recipes/segment-group";
+
+export type SegmentGroupVariantContext = {
+  variant: Ref<SegmentGroupVariants["variant"]>;
+  orientation: Ref<SegmentGroupVariants["orientation"]>;
+};
+
+export const segmentGroupVariantKey: InjectionKey<SegmentGroupVariantContext> =
+  Symbol("segment-group-variant");
+```
+
+`src/components/segment-group/segment-group-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, type PropType } from "vue";
+import { SegmentGroupIndicator as ArkSegmentGroupIndicator } from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+import { segmentGroupVariantKey } from "./segment-group-context";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<SegmentGroupVariants["variant"]>, default: undefined },
+  orientation: {
+    type: String as PropType<SegmentGroupVariants["orientation"]>,
+    default: undefined,
+  },
+});
+
+const ctx = inject(segmentGroupVariantKey, null);
+
+const styles = segmentGroupVariants();
+</script>
+
+<template>
+  <ArkSegmentGroupIndicator
+    v-bind="{
+      ...$attrs,
+      class: styles.indicator({
+        variant: variant ?? ctx?.variant.value,
+        orientation: orientation ?? ctx?.orientation.value,
+        class: $attrs.class as ClassValue,
+      }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupIndicator>
+</template>
+```
+
+`src/components/segment-group/segment-group-item-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SegmentGroupItemControl as ArkSegmentGroupItemControl,
+  type SegmentGroupItemControlProps,
+} from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { segmentGroupVariants } from "../recipes/segment-group";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SegmentGroupItemControlProps {}
+defineProps<Props>();
+
+const styles = segmentGroupVariants();
+</script>
+
+<template>
+  <ArkSegmentGroupItemControl
+    v-bind="{ ...$attrs, class: styles.itemControl({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupItemControl>
+</template>
+```
+
+`src/components/segment-group/segment-group-item-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SegmentGroupItemText as ArkSegmentGroupItemText,
+  type SegmentGroupItemTextProps,
+} from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { segmentGroupVariants } from "../recipes/segment-group";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SegmentGroupItemTextProps {}
+defineProps<Props>();
+
+const styles = segmentGroupVariants();
+</script>
+
+<template>
+  <ArkSegmentGroupItemText
+    v-bind="{ ...$attrs, class: styles.itemText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupItemText>
+</template>
+```
+
+`src/components/segment-group/segment-group-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, type PropType } from "vue";
+import { SegmentGroupItem as ArkSegmentGroupItem } from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+import { segmentGroupVariantKey } from "./segment-group-context";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: String, required: true },
+  variant: { type: String as PropType<SegmentGroupVariants["variant"]>, default: undefined },
+  orientation: {
+    type: String as PropType<SegmentGroupVariants["orientation"]>,
+    default: undefined,
+  },
+});
+
+const ctx = inject(segmentGroupVariantKey, null);
+
+const styles = segmentGroupVariants();
+</script>
+
+<template>
+  <ArkSegmentGroupItem
+    :value="value"
+    v-bind="{
+      ...$attrs,
+      class: styles.item({
+        variant: variant ?? ctx?.variant.value,
+        orientation: orientation ?? ctx?.orientation.value,
+        class: $attrs.class as ClassValue,
+      }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupItem>
+</template>
+```
+
+`src/components/segment-group/segment-group-item.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { SegmentGroupVariants } from "../recipes/segment-group";
+import { SegmentGroupBase } from "./segment-group.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: String, required: true },
+  variant: { type: String as PropType<SegmentGroupVariants["variant"]>, default: undefined },
+  orientation: {
+    type: String as PropType<SegmentGroupVariants["orientation"]>,
+    default: undefined,
+  },
+});
+</script>
+
+<template>
+  <SegmentGroupBase.Item
+    v-bind="$attrs"
+    :value="value"
+    :variant="variant"
+    :orientation="orientation"
+  >
+    <SegmentGroupBase.ItemText><slot /></SegmentGroupBase.ItemText>
+    <SegmentGroupBase.ItemControl />
+    <SegmentGroupBase.ItemHiddenInput />
+  </SegmentGroupBase.Item>
+</template>
+```
+
+`src/components/segment-group/segment-group-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SegmentGroupLabel as ArkSegmentGroupLabel,
+  type SegmentGroupLabelProps,
+} from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/segment-group";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SegmentGroupLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkSegmentGroupLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupLabel>
+</template>
+```
+
+`src/components/segment-group/segment-group-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef, type PropType } from "vue";
+import {
+  SegmentGroupRootProvider as ArkSegmentGroupRootProvider,
+  type SegmentGroupRootProviderProps,
+} from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+import { segmentGroupVariantKey } from "./segment-group-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  value: { type: Object as PropType<SegmentGroupRootProviderProps["value"]>, required: true },
+  variant: { type: String as PropType<SegmentGroupVariants["variant"]>, default: undefined },
+  orientation: {
+    type: String as PropType<SegmentGroupVariants["orientation"]>,
+    default: undefined,
+  },
+});
+
+provide(segmentGroupVariantKey, {
+  variant: toRef(() => props.variant),
+  orientation: toRef(() => props.orientation),
+});
+
+const styles = segmentGroupVariants();
+</script>
+
+<template>
+  <ArkSegmentGroupRootProvider
+    :value="value"
+    v-bind="{
+      ...$attrs,
+      class: styles.root({ variant, orientation, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupRootProvider>
+</template>
+```
+
+`src/components/segment-group/segment-group-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef, type PropType } from "vue";
+import { SegmentGroupRoot as ArkSegmentGroupRoot } from "@ark-ui/vue/segment-group";
+import type { ClassValue } from "tailwind-variants";
+import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+import { segmentGroupVariantKey } from "./segment-group-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  variant: { type: String as PropType<SegmentGroupVariants["variant"]>, default: undefined },
+  orientation: {
+    type: String as PropType<SegmentGroupVariants["orientation"]>,
+    default: undefined,
+  },
+});
+
+provide(segmentGroupVariantKey, {
+  variant: toRef(() => props.variant),
+  orientation: toRef(() => props.orientation),
+});
+
+const styles = segmentGroupVariants();
+</script>
+
+<template>
+  <ArkSegmentGroupRoot
+    :orientation="orientation"
+    v-bind="{
+      ...$attrs,
+      class: styles.root({ variant, orientation, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSegmentGroupRoot>
+</template>
+```
+
+`src/components/segment-group/segment-group.base.ts`:
+
+```ts
+import { SegmentGroupItemHiddenInput } from "@ark-ui/vue/segment-group";
+import SegmentGroupRoot from "./segment-group-root.base.vue";
+import SegmentGroupRootProvider from "./segment-group-root-provider.base.vue";
+import SegmentGroupLabel from "./segment-group-label.base.vue";
+import SegmentGroupItem from "./segment-group-item.base.vue";
+import SegmentGroupItemText from "./segment-group-item-text.base.vue";
+import SegmentGroupItemControl from "./segment-group-item-control.base.vue";
+import SegmentGroupIndicator from "./segment-group-indicator.base.vue";
+
+export const SegmentGroupBase = {
+  Root: SegmentGroupRoot,
+  RootProvider: SegmentGroupRootProvider,
+  Label: SegmentGroupLabel,
+  Item: SegmentGroupItem,
+  ItemText: SegmentGroupItemText,
+  ItemControl: SegmentGroupItemControl,
+  ItemHiddenInput: SegmentGroupItemHiddenInput,
+  Indicator: SegmentGroupIndicator,
+};
+```
+
+`src/components/segment-group/segment-group.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { SegmentGroupVariants } from "../recipes/segment-group";
+import { SegmentGroupBase } from "./segment-group.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<SegmentGroupVariants["variant"]>, default: undefined },
+  orientation: {
+    type: String as PropType<SegmentGroupVariants["orientation"]>,
+    default: undefined,
+  },
+});
+</script>
+
+<template>
+  <SegmentGroupBase.Root v-bind="$attrs" :variant="variant" :orientation="orientation">
+    <SegmentGroupBase.Indicator />
+    <slot />
+  </SegmentGroupBase.Root>
+</template>
+```
+
+`src/components/segment-group/index.ts`:
+
+```ts
+export { default as SegmentGroup } from "./segment-group.vue";
+export { default as SegmentGroupItem } from "./segment-group-item.vue";
+export { SegmentGroupBase } from "./segment-group.base";
+export { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

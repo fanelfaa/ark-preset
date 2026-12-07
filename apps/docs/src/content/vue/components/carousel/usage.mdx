@@ -1,0 +1,32 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import CarouselBasicDemo from '@vue-demos/carousel-demo/CarouselBasicDemo.vue';
+import CarouselBasicDemoCode from '@vue-demos/carousel-demo/CarouselBasicDemo.vue?code';
+import CarouselLoopDemo from '@vue-demos/carousel-demo/CarouselLoopDemo.vue';
+import CarouselLoopDemoCode from '@vue-demos/carousel-demo/CarouselLoopDemo.vue?code';
+import CarouselAutoplayDemo from '@vue-demos/carousel-demo/CarouselAutoplayDemo.vue';
+import CarouselAutoplayDemoCode from '@vue-demos/carousel-demo/CarouselAutoplayDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={CarouselBasicDemoCode}>
+  <CarouselBasicDemo client:load />
+</ComponentPreview>
+
+### With Loop
+
+Enable looping to allow the carousel to wrap around:
+
+<ComponentPreview lang="vue" code={CarouselLoopDemoCode}>
+  <CarouselLoopDemo client:load />
+</ComponentPreview>
+
+### With Autoplay
+
+Enable automatic scrolling:
+
+<ComponentPreview lang="vue" code={CarouselAutoplayDemoCode}>
+  <CarouselAutoplayDemo client:load />
+</ComponentPreview>

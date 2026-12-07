@@ -1,0 +1,433 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add slider -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/slider.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const sliderVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5 w-full",
+    valueText: "text-base md:text-sm font-medium",
+    control: "relative flex items-center w-full h-5",
+    track: "h-1.5 w-full rounded-full bg-muted overflow-hidden",
+    range:
+      "h-full rounded-full bg-primary transition-[left,right,width] duration-200 data-[dragging]:transition-[left,right,width] data-[dragging]:duration-75",
+    thumb:
+      "size-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-[left,right,width,height,box-shadow] duration-200 hover:size-6 data-[dragging]:size-6 data-[dragging]:ring-4 data-[dragging]:ring-ring/30 data-[dragging]:transition-[left,right,width,height,box-shadow] data-[dragging]:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    draggingIndicator: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
+    markerGroup: "flex justify-between w-full px-0.5",
+    marker: "text-xs text-muted-foreground",
+    hiddenInput: "sr-only",
+  },
+  variants: {
+    disabled: {
+      true: {
+        thumb: "disabled:pointer-events-none disabled:opacity-50",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+});
+
+export type SliderVariants = VariantProps<typeof sliderVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/slider/slider-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderControl as ArkSliderControl, type SliderControlProps } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderControlProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderControl>
+</template>
+```
+
+`src/components/slider/slider-control.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderBase } from "./slider.base";
+</script>
+
+<template>
+  <SliderBase.Control>
+    <SliderBase.Track>
+      <SliderBase.Range />
+    </SliderBase.Track>
+    <slot />
+  </SliderBase.Control>
+</template>
+```
+
+`src/components/slider/slider-dragging-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SliderDraggingIndicator as ArkSliderDraggingIndicator,
+  type SliderDraggingIndicatorProps,
+} from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderDraggingIndicatorProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderDraggingIndicator
+    v-bind="{ ...$attrs, class: styles.draggingIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderDraggingIndicator>
+</template>
+```
+
+`src/components/slider/slider-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderLabel as ArkSliderLabel, type SliderLabelProps } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkSliderLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderLabel>
+</template>
+```
+
+`src/components/slider/slider-marker-group.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SliderMarkerGroup as ArkSliderMarkerGroup,
+  type SliderMarkerGroupProps,
+} from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderMarkerGroupProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderMarkerGroup
+    v-bind="{ ...$attrs, class: styles.markerGroup({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderMarkerGroup>
+</template>
+```
+
+`src/components/slider/slider-marker.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderMarker as ArkSliderMarker } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ value: number }>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderMarker
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.marker({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderMarker>
+</template>
+```
+
+`src/components/slider/slider-range.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderRange as ArkSliderRange, type SliderRangeProps } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderRangeProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderRange
+    v-bind="{ ...$attrs, class: styles.range({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderRange>
+</template>
+```
+
+`src/components/slider/slider-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  SliderRootProvider as ArkSliderRootProvider,
+  type SliderRootProviderProps,
+} from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<SliderRootProviderProps["value"]>,
+    required: true,
+  },
+});
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderRootProvider>
+</template>
+```
+
+`src/components/slider/slider-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderRoot as ArkSliderRoot, type SliderRootProps } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderRootProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderRoot v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }">
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderRoot>
+</template>
+```
+
+`src/components/slider/slider-thumb.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderThumb as ArkSliderThumb } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ index: number }>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderThumb
+    :index="index"
+    v-bind="{ ...$attrs, class: styles.thumb({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderThumb>
+</template>
+```
+
+`src/components/slider/slider-thumb.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderBase } from "./slider.base";
+
+defineProps<{ index: number }>();
+</script>
+
+<template>
+  <SliderBase.Thumb :index="index">
+    <slot />
+    <SliderBase.HiddenInput />
+  </SliderBase.Thumb>
+</template>
+```
+
+`src/components/slider/slider-track.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SliderTrack as ArkSliderTrack, type SliderTrackProps } from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderTrackProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderTrack
+    v-bind="{ ...$attrs, class: styles.track({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderTrack>
+</template>
+```
+
+`src/components/slider/slider-value-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SliderValueText as ArkSliderValueText,
+  type SliderValueTextProps,
+} from "@ark-ui/vue/slider";
+import type { ClassValue } from "tailwind-variants";
+import { sliderVariants } from "../recipes/slider";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SliderValueTextProps {}
+defineProps<Props>();
+
+const styles = sliderVariants();
+</script>
+
+<template>
+  <ArkSliderValueText
+    v-bind="{ ...$attrs, class: styles.valueText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSliderValueText>
+</template>
+```
+
+`src/components/slider/slider.base.ts`:
+
+```ts
+import { SliderHiddenInput } from "@ark-ui/vue/slider";
+import SliderRoot from "./slider-root.base.vue";
+import SliderRootProvider from "./slider-root-provider.base.vue";
+import SliderLabel from "./slider-label.base.vue";
+import SliderValueText from "./slider-value-text.base.vue";
+import SliderControl from "./slider-control.base.vue";
+import SliderTrack from "./slider-track.base.vue";
+import SliderRange from "./slider-range.base.vue";
+import SliderThumb from "./slider-thumb.base.vue";
+import SliderDraggingIndicator from "./slider-dragging-indicator.base.vue";
+import SliderMarkerGroup from "./slider-marker-group.base.vue";
+import SliderMarker from "./slider-marker.base.vue";
+
+export const SliderBase = {
+  Root: SliderRoot,
+  RootProvider: SliderRootProvider,
+  Label: SliderLabel,
+  ValueText: SliderValueText,
+  Control: SliderControl,
+  Track: SliderTrack,
+  Range: SliderRange,
+  Thumb: SliderThumb,
+  HiddenInput: SliderHiddenInput,
+  DraggingIndicator: SliderDraggingIndicator,
+  MarkerGroup: SliderMarkerGroup,
+  Marker: SliderMarker,
+};
+```
+
+`src/components/slider/index.ts`:
+
+```ts
+import { SliderBase } from "./slider.base";
+
+const Slider = SliderBase.Root;
+const SliderRootProvider = SliderBase.RootProvider;
+const SliderLabel = SliderBase.Label;
+const SliderValueText = SliderBase.ValueText;
+const SliderMarker = SliderBase.Marker;
+const SliderMarkerGroup = SliderBase.MarkerGroup;
+const SliderDraggingIndicator = SliderBase.DraggingIndicator;
+
+export { default as SliderControl } from "./slider-control.vue";
+export { default as SliderThumb } from "./slider-thumb.vue";
+export {
+  Slider,
+  SliderRootProvider,
+  SliderLabel,
+  SliderValueText,
+  SliderMarker,
+  SliderMarkerGroup,
+  SliderDraggingIndicator,
+  SliderBase,
+};
+export { sliderVariants, type SliderVariants } from "../recipes/slider";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

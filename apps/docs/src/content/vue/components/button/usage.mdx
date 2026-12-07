@@ -1,0 +1,68 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ButtonBasicDemo from '@vue-demos/button-demo/ButtonBasicDemo.vue';
+import ButtonBasicDemoCode from '@vue-demos/button-demo/ButtonBasicDemo.vue?code';
+import ButtonVariantsDemo from '@vue-demos/button-demo/ButtonVariantsDemo.vue';
+import ButtonVariantsDemoCode from '@vue-demos/button-demo/ButtonVariantsDemo.vue?code';
+import ButtonSizesDemo from '@vue-demos/button-demo/ButtonSizesDemo.vue';
+import ButtonSizesDemoCode from '@vue-demos/button-demo/ButtonSizesDemo.vue?code';
+import ButtonDisabledDemo from '@vue-demos/button-demo/ButtonDisabledDemo.vue';
+import ButtonDisabledDemoCode from '@vue-demos/button-demo/ButtonDisabledDemo.vue?code';
+import ButtonIconsDemo from '@vue-demos/button-demo/ButtonIconsDemo.vue';
+import ButtonIconsDemoCode from '@vue-demos/button-demo/ButtonIconsDemo.vue?code';
+import ButtonSpinnerDemo from '@vue-demos/button-demo/ButtonSpinnerDemo.vue';
+import ButtonSpinnerDemoCode from '@vue-demos/button-demo/ButtonSpinnerDemo.vue?code';
+import ButtonLinkDemo from '@vue-demos/button-demo/ButtonLinkDemo.vue';
+import ButtonLinkDemoCode from '@vue-demos/button-demo/ButtonLinkDemo.vue?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={ButtonBasicDemoCode}>
+  <ButtonBasicDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the <code>variant</code> prop to change the visual style.
+
+<ComponentPreview lang="vue" code={ButtonVariantsDemoCode}>
+  <ButtonVariantsDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the <code>size</code> prop to change the button size.
+
+<ComponentPreview lang="vue" code={ButtonSizesDemoCode}>
+  <ButtonSizesDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> attribute to disable interaction.
+
+<ComponentPreview lang="vue" code={ButtonDisabledDemoCode}>
+  <ButtonDisabledDemo client:load />
+</ComponentPreview>
+
+### With Icon
+
+<ComponentPreview lang="vue" code={ButtonIconsDemoCode}>
+  <ButtonIconsDemo client:load />
+</ComponentPreview>
+
+### Spinner
+
+<ComponentPreview lang="vue" code={ButtonSpinnerDemoCode}>
+  <ButtonSpinnerDemo client:load />
+</ComponentPreview>
+
+### Link
+
+Use the <code>buttonVariants</code> helper to render a link that looks like a button.
+
+<ComponentPreview lang="vue" code={ButtonLinkDemoCode}>
+  <ButtonLinkDemo client:load />
+</ComponentPreview>
+

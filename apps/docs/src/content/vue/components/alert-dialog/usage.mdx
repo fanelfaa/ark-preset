@@ -1,0 +1,31 @@
+
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AlertDialogBasicDemo from "@vue-demos/alert-dialog-demo/AlertDialogBasicDemo.vue";
+import AlertDialogBasicDemoCode from "@vue-demos/alert-dialog-demo/AlertDialogBasicDemo.vue?code";
+import AlertDialogDeleteDemo from "@vue-demos/alert-dialog-demo/AlertDialogDeleteDemo.vue";
+import AlertDialogDeleteDemoCode from "@vue-demos/alert-dialog-demo/AlertDialogDeleteDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={AlertDialogBasicDemoCode}>
+  <AlertDialogBasicDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `AlertDialogBase.RootProvider` when you need to control the dialog state from outside its component tree. This pattern uses the `useDialog` composable from Ark UI and is useful for utility dialogs like delete confirmations that can be triggered from any element.
+
+<ComponentPreview lang="vue" code={AlertDialogDeleteDemoCode}>
+  <AlertDialogDeleteDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`AlertDialog`** — manages its own state internally. Use for simple, self-contained usage.
+- **`AlertDialogBase.RootProvider`** — accepts a pre-created context via `useDialog`. Use when you need to read or control the dialog state from outside the component tree. Ideal for reusable utility dialogs.
+

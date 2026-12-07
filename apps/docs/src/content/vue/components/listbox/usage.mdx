@@ -1,0 +1,52 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ListboxBasicDemo from '@vue-demos/listbox-demo/ListboxBasicDemo.vue';
+import ListboxBasicDemoCode from '@vue-demos/listbox-demo/ListboxBasicDemo.vue?code';
+import ListboxMultipleDemo from '@vue-demos/listbox-demo/ListboxMultipleDemo.vue';
+import ListboxMultipleDemoCode from '@vue-demos/listbox-demo/ListboxMultipleDemo.vue?code';
+import ListboxHorizontalDemo from '@vue-demos/listbox-demo/ListboxHorizontalDemo.vue';
+import ListboxHorizontalDemoCode from '@vue-demos/listbox-demo/ListboxHorizontalDemo.vue?code';
+import ListboxRootProviderDemo from '@vue-demos/listbox-demo/ListboxRootProviderDemo.vue';
+import ListboxRootProviderDemoCode from '@vue-demos/listbox-demo/ListboxRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic listbox for single-item selection.
+
+<ComponentPreview lang="vue" code={ListboxBasicDemoCode}>
+  <ListboxBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use `selection-mode="multiple"` to allow selecting multiple items:
+
+<ComponentPreview lang="vue" code={ListboxMultipleDemoCode}>
+  <ListboxMultipleDemo client:load />
+</ComponentPreview>
+
+### Horizontal Orientation
+
+Use `orientation="horizontal"` for a horizontal layout:
+
+<ComponentPreview lang="vue" code={ListboxHorizontalDemoCode}>
+  <ListboxHorizontalDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `ListboxBase`:
+
+```ts
+import { ListboxBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the listbox machine, use the `useListbox` composable with `ListboxBase.RootProvider`:
+
+<ComponentPreview lang="vue" code={ListboxRootProviderDemoCode}>
+  <ListboxRootProviderDemo client:load />
+</ComponentPreview>

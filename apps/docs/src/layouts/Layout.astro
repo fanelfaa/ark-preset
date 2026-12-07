@@ -17,9 +17,10 @@ const {
   isHome = false,
 } = Astro.props;
 
-const [solidEntries, reactEntries] = await Promise.all([
+const [solidEntries, reactEntries, vueEntries] = await Promise.all([
   getCollection('solid'),
   getCollection('react'),
+  getCollection('vue'),
 ]);
 
 const extractComponentIds = (entries: Array<{ id: string }>) =>
@@ -30,6 +31,7 @@ const extractComponentIds = (entries: Array<{ id: string }>) =>
 const availableByFramework: Record<string, string[]> = {
   solid: extractComponentIds(solidEntries),
   react: extractComponentIds(reactEntries),
+  vue: extractComponentIds(vueEntries),
 };
 
 const availableComponents = availableByFramework[currentFramework] ?? availableByFramework.solid;
@@ -48,6 +50,13 @@ const availableComponents = availableByFramework[currentFramework] ?? availableB
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
+    {import.meta.env.DEV && (
+      <script is:inline>
+        // Dev only: stub React Refresh globals for Vue modules; the React preamble overrides these.
+        window.$RefreshSig$ = window.$RefreshSig$ || function () { return function (type) { return type; }; };
+        window.$RefreshReg$ = window.$RefreshReg$ || function () {};
+      </script>
+    )}
     <script is:inline>
       (function () {
         if (typeof document === "undefined") return;

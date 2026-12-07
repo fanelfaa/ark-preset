@@ -1,0 +1,244 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add tooltip -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/tooltip.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tooltipVariants = tv({
+  slots: {
+    root: "inline-flex",
+    trigger:
+      "inline-flex items-center justify-center gap-2 rounded-md border border-input bg-transparent px-4 py-2 text-sm font-medium text-foreground ring-offset-background transition-colors hover:bg-accent max-sm:select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    positioner: "z-50",
+    content:
+      "z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+    arrow: "",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+  },
+});
+
+export type TooltipVariants = VariantProps<typeof tooltipVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/tooltip/tooltip-arrow-tip.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TooltipArrowTip as ArkTooltipArrowTip,
+  type TooltipArrowTipProps,
+} from "@ark-ui/vue/tooltip";
+import type { ClassValue } from "tailwind-variants";
+import { tooltipVariants } from "../recipes/tooltip";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TooltipArrowTipProps {}
+defineProps<Props>();
+
+const styles = tooltipVariants();
+</script>
+
+<template>
+  <ArkTooltipArrowTip
+    v-bind="{
+      ...$attrs,
+      class: styles.arrowTip({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTooltipArrowTip>
+</template>
+```
+
+`src/components/tooltip/tooltip-arrow.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { TooltipArrow as ArkTooltipArrow, type TooltipArrowProps } from "@ark-ui/vue/tooltip";
+import type { ClassValue } from "tailwind-variants";
+import { tooltipVariants } from "../recipes/tooltip";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TooltipArrowProps {}
+defineProps<Props>();
+
+const styles = tooltipVariants();
+</script>
+
+<template>
+  <ArkTooltipArrow
+    v-bind="{
+      ...$attrs,
+      class: styles.arrow({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTooltipArrow>
+</template>
+```
+
+`src/components/tooltip/tooltip-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { TooltipContent as ArkTooltipContent, type TooltipContentProps } from "@ark-ui/vue/tooltip";
+import type { ClassValue } from "tailwind-variants";
+import { tooltipVariants } from "../recipes/tooltip";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TooltipContentProps {}
+defineProps<Props>();
+
+const styles = tooltipVariants();
+</script>
+
+<template>
+  <ArkTooltipContent
+    v-bind="{
+      ...$attrs,
+      class: styles.content({ class: $attrs.class as ClassValue }),
+      style: [{ '--arrow-size': '10px' }, $attrs.style],
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTooltipContent>
+</template>
+```
+
+`src/components/tooltip/tooltip-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { TooltipBase } from "./tooltip.base";
+
+defineOptions({ inheritAttrs: false });
+
+/** When true, renders an arrow pointing to the trigger element */
+defineProps({ useArrow: { type: Boolean, default: false } });
+</script>
+
+<template>
+  <TooltipBase.Positioner>
+    <TooltipBase.Content v-bind="$attrs">
+      <TooltipBase.Arrow v-if="useArrow">
+        <TooltipBase.ArrowTip />
+      </TooltipBase.Arrow>
+      <slot />
+    </TooltipBase.Content>
+  </TooltipBase.Positioner>
+</template>
+```
+
+`src/components/tooltip/tooltip-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TooltipPositioner as ArkTooltipPositioner,
+  type TooltipPositionerProps,
+} from "@ark-ui/vue/tooltip";
+import type { ClassValue } from "tailwind-variants";
+import { tooltipVariants } from "../recipes/tooltip";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TooltipPositionerProps {}
+defineProps<Props>();
+
+const styles = tooltipVariants();
+</script>
+
+<template>
+  <ArkTooltipPositioner
+    v-bind="{
+      ...$attrs,
+      class: styles.positioner({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTooltipPositioner>
+</template>
+```
+
+`src/components/tooltip/tooltip-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { TooltipTrigger as ArkTooltipTrigger } from "@ark-ui/vue/tooltip";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/tooltip";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkTooltipTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTooltipTrigger>
+</template>
+```
+
+`src/components/tooltip/tooltip.base.ts`:
+
+```ts
+import { TooltipRoot, TooltipRootProvider } from "@ark-ui/vue/tooltip";
+import TooltipTrigger from "./tooltip-trigger.base.vue";
+import TooltipPositioner from "./tooltip-positioner.base.vue";
+import TooltipContent from "./tooltip-content.base.vue";
+import TooltipArrow from "./tooltip-arrow.base.vue";
+import TooltipArrowTip from "./tooltip-arrow-tip.base.vue";
+
+export const TooltipBase = {
+  Root: TooltipRoot,
+  RootProvider: TooltipRootProvider,
+  Trigger: TooltipTrigger,
+  Positioner: TooltipPositioner,
+  Content: TooltipContent,
+  Arrow: TooltipArrow,
+  ArrowTip: TooltipArrowTip,
+};
+```
+
+`src/components/tooltip/index.ts`:
+
+```ts
+import { TooltipBase } from "./tooltip.base";
+
+const Tooltip = TooltipBase.Root;
+const TooltipTrigger = TooltipBase.Trigger;
+
+export { default as TooltipContent } from "./tooltip-content.vue";
+export { Tooltip, TooltipTrigger, TooltipBase };
+export { tooltipVariants, type TooltipVariants } from "../recipes/tooltip";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/vue/components/button).

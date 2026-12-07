@@ -1,0 +1,288 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add scroll-area -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/scroll-area.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const scrollAreaVariants = tv({
+  slots: {
+    root: "relative flex flex-col",
+    viewport:
+      "flex-1 min-h-0 w-full rounded-[inherit] overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:size-0",
+    scrollbar:
+      "flex select-none touch-none transition-colors group [&[data-orientation=vertical]:not([data-overflow-y])]:hidden [&[data-orientation=horizontal]:not([data-overflow-x])]:hidden",
+    thumb:
+      "relative flex-1 rounded-full bg-border transition-colors duration-150 group-hover:bg-muted-foreground/40 data-[dragging]:bg-muted-foreground/50",
+    corner: "bg-background",
+  },
+  variants: {
+    orientation: {
+      vertical: {
+        scrollbar: "w-2.5 border-l border-l-transparent p-px",
+        thumb: "",
+      },
+      horizontal: {
+        scrollbar: "flex-col h-2.5 border-t border-t-transparent p-px",
+        thumb: "",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type ScrollAreaVariants = VariantProps<typeof scrollAreaVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/scroll-area/scroll-area-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ScrollAreaContent as ArkScrollAreaContent,
+  type ScrollAreaContentProps,
+} from "@ark-ui/vue/scroll-area";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ScrollAreaContentProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkScrollAreaContent v-bind="$attrs">
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkScrollAreaContent>
+</template>
+```
+
+`src/components/scroll-area/scroll-area-corner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ScrollAreaCorner as ArkScrollAreaCorner,
+  type ScrollAreaCornerProps,
+} from "@ark-ui/vue/scroll-area";
+import type { ClassValue } from "tailwind-variants";
+import { scrollAreaVariants } from "../recipes/scroll-area";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ScrollAreaCornerProps {}
+defineProps<Props>();
+
+const styles = scrollAreaVariants();
+</script>
+
+<template>
+  <ArkScrollAreaCorner
+    v-bind="{ ...$attrs, class: styles.corner({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkScrollAreaCorner>
+</template>
+```
+
+`src/components/scroll-area/scroll-area-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ScrollAreaRoot as ArkScrollAreaRoot,
+  type ScrollAreaRootProps,
+} from "@ark-ui/vue/scroll-area";
+import type { ClassValue } from "tailwind-variants";
+import { scrollAreaVariants } from "../recipes/scroll-area";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ScrollAreaRootProps {}
+defineProps<Props>();
+
+const styles = scrollAreaVariants();
+</script>
+
+<template>
+  <ArkScrollAreaRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkScrollAreaRoot>
+</template>
+```
+
+`src/components/scroll-area/scroll-area-scrollbar.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { ScrollAreaScrollbar as ArkScrollAreaScrollbar } from "@ark-ui/vue/scroll-area";
+import type { ClassValue } from "tailwind-variants";
+import { scrollAreaVariants } from "../recipes/scroll-area";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  orientation: {
+    type: String as PropType<"vertical" | "horizontal">,
+    default: undefined,
+  },
+});
+
+const styles = scrollAreaVariants();
+</script>
+
+<template>
+  <ArkScrollAreaScrollbar
+    :orientation="orientation"
+    v-bind="{
+      ...$attrs,
+      class: styles.scrollbar({ orientation, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkScrollAreaScrollbar>
+</template>
+```
+
+`src/components/scroll-area/scroll-area-thumb.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ScrollAreaThumb as ArkScrollAreaThumb,
+  type ScrollAreaThumbProps,
+} from "@ark-ui/vue/scroll-area";
+import type { ClassValue } from "tailwind-variants";
+import { scrollAreaVariants } from "../recipes/scroll-area";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ScrollAreaThumbProps {}
+defineProps<Props>();
+
+const styles = scrollAreaVariants();
+</script>
+
+<template>
+  <ArkScrollAreaThumb
+    v-bind="{ ...$attrs, class: styles.thumb({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkScrollAreaThumb>
+</template>
+```
+
+`src/components/scroll-area/scroll-area-viewport.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ScrollAreaViewport as ArkScrollAreaViewport,
+  type ScrollAreaViewportProps,
+} from "@ark-ui/vue/scroll-area";
+import type { ClassValue } from "tailwind-variants";
+import { scrollAreaVariants } from "../recipes/scroll-area";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ScrollAreaViewportProps {}
+defineProps<Props>();
+
+const styles = scrollAreaVariants();
+</script>
+
+<template>
+  <ArkScrollAreaViewport
+    v-bind="{ ...$attrs, class: styles.viewport({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkScrollAreaViewport>
+</template>
+```
+
+`src/components/scroll-area/scroll-area.base.ts`:
+
+```ts
+import { ScrollAreaRootProvider } from "@ark-ui/vue/scroll-area";
+import ScrollAreaRoot from "./scroll-area-root.base.vue";
+import ScrollAreaViewport from "./scroll-area-viewport.base.vue";
+import ScrollAreaContent from "./scroll-area-content.base.vue";
+import ScrollAreaScrollbar from "./scroll-area-scrollbar.base.vue";
+import ScrollAreaThumb from "./scroll-area-thumb.base.vue";
+import ScrollAreaCorner from "./scroll-area-corner.base.vue";
+
+export const ScrollAreaBase = {
+  Root: ScrollAreaRoot,
+  RootProvider: ScrollAreaRootProvider,
+  Viewport: ScrollAreaViewport,
+  Content: ScrollAreaContent,
+  Scrollbar: ScrollAreaScrollbar,
+  Thumb: ScrollAreaThumb,
+  Corner: ScrollAreaCorner,
+};
+```
+
+`src/components/scroll-area/scroll-area.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { ScrollAreaBase } from "./scroll-area.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  orientation: {
+    type: String as PropType<"vertical" | "horizontal" | "both">,
+    default: "vertical",
+  },
+});
+</script>
+
+<template>
+  <ScrollAreaBase.Root v-bind="$attrs">
+    <ScrollAreaBase.Viewport>
+      <ScrollAreaBase.Content><slot /></ScrollAreaBase.Content>
+    </ScrollAreaBase.Viewport>
+    <ScrollAreaBase.Scrollbar
+      v-if="orientation === 'vertical' || orientation === 'both'"
+      orientation="vertical"
+    >
+      <ScrollAreaBase.Thumb />
+    </ScrollAreaBase.Scrollbar>
+    <ScrollAreaBase.Scrollbar
+      v-if="orientation === 'horizontal' || orientation === 'both'"
+      orientation="horizontal"
+    >
+      <ScrollAreaBase.Thumb />
+    </ScrollAreaBase.Scrollbar>
+    <ScrollAreaBase.Corner />
+  </ScrollAreaBase.Root>
+</template>
+```
+
+`src/components/scroll-area/index.ts`:
+
+```ts
+export { default as ScrollArea } from "./scroll-area.vue";
+export { ScrollAreaBase } from "./scroll-area.base";
+export { scrollAreaVariants, type ScrollAreaVariants } from "../recipes/scroll-area";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

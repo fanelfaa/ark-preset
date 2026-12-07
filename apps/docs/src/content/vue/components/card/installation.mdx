@@ -1,0 +1,164 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add card -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/card.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const cardVariants = tv({
+  slots: {
+    root: "flex flex-col gap-4 rounded-xl border border-foreground/15 dark:border-foreground/20 bg-card text-card-foreground shadow-sm p-4",
+    header: "flex flex-col gap-1.5",
+    title: "leading-none font-semibold tracking-tight",
+    description: "text-sm text-muted-foreground",
+    content: "",
+    footer: "flex items-center",
+  },
+});
+
+export type CardVariants = VariantProps<typeof cardVariants>;
+```
+
+Create the component file at `src/components/card/card-content.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { cardVariants } from "../recipes/card";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = cardVariants();
+</script>
+
+<template>
+  <ark.div v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/card/card-description.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { cardVariants } from "../recipes/card";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = cardVariants();
+</script>
+
+<template>
+  <ark.p v-bind="{ ...$attrs, class: styles.description({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.p>
+</template>
+```
+
+Create the component file at `src/components/card/card-footer.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { cardVariants } from "../recipes/card";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = cardVariants();
+</script>
+
+<template>
+  <ark.div v-bind="{ ...$attrs, class: styles.footer({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/card/card-header.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { cardVariants } from "../recipes/card";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = cardVariants();
+</script>
+
+<template>
+  <ark.div v-bind="{ ...$attrs, class: styles.header({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/card/card-title.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { cardVariants } from "../recipes/card";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = cardVariants();
+</script>
+
+<template>
+  <ark.h3 v-bind="{ ...$attrs, class: styles.title({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.h3>
+</template>
+```
+
+Create the component file at `src/components/card/card.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { cardVariants } from "../recipes/card";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = cardVariants();
+</script>
+
+<template>
+  <ark.div v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/card/index.ts`:
+
+```ts
+export { default as Card } from "./card.vue";
+export { default as CardHeader } from "./card-header.vue";
+export { default as CardTitle } from "./card-title.vue";
+export { default as CardDescription } from "./card-description.vue";
+export { default as CardContent } from "./card-content.vue";
+export { default as CardFooter } from "./card-footer.vue";
+export { cardVariants, type CardVariants } from "../recipes/card";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

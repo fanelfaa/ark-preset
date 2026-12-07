@@ -1,0 +1,186 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add table -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/table.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tableVariants = tv({
+  slots: {
+    table: "w-full caption-bottom text-sm",
+    header: "[&_tr]:border-b",
+    body: "[&_tr:last-child]:border-0",
+    row: "border-b border-muted transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+    head: "h-10 px-2 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+    cell: "p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+    caption: "mt-4 text-sm text-muted-foreground",
+  },
+});
+
+export type TableVariants = VariantProps<typeof tableVariants>;
+```
+
+Create the component file at `src/components/table/table-body.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.tbody v-bind="{ ...$attrs, class: styles.body({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.tbody>
+</template>
+```
+
+Create the component file at `src/components/table/table-caption.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.caption v-bind="{ ...$attrs, class: styles.caption({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.caption>
+</template>
+```
+
+Create the component file at `src/components/table/table-cell.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.td v-bind="{ ...$attrs, class: styles.cell({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.td>
+</template>
+```
+
+Create the component file at `src/components/table/table-head.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.th v-bind="{ ...$attrs, class: styles.head({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.th>
+</template>
+```
+
+Create the component file at `src/components/table/table-header.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.thead v-bind="{ ...$attrs, class: styles.header({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.thead>
+</template>
+```
+
+Create the component file at `src/components/table/table-row.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.tr v-bind="{ ...$attrs, class: styles.row({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.tr>
+</template>
+```
+
+Create the component file at `src/components/table/table.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { tableVariants } from "../recipes/table";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = tableVariants();
+</script>
+
+<template>
+  <ark.table v-bind="{ ...$attrs, class: styles.table({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.table>
+</template>
+```
+
+Create the component file at `src/components/table/index.ts`:
+
+```ts
+export { default as Table } from "./table.vue";
+export { default as TableHeader } from "./table-header.vue";
+export { default as TableBody } from "./table-body.vue";
+export { default as TableRow } from "./table-row.vue";
+export { default as TableHead } from "./table-head.vue";
+export { default as TableCell } from "./table-cell.vue";
+export { default as TableCaption } from "./table-caption.vue";
+export { tableVariants, type TableVariants } from "../recipes/table";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

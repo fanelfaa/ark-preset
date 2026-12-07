@@ -1,0 +1,239 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add collapsible -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/collapsible.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const collapsibleVariants = tv({
+  slots: {
+    root: "w-full",
+    trigger:
+      "flex items-center justify-between gap-3 w-full p-2.5 text-sm font-medium border border-neutral-200 rounded-lg bg-transparent cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+    content:
+      "overflow-hidden data-[state=open]:animate-accordion-expand data-[state=closed]:animate-accordion-collapse duration-500",
+    indicator: "size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-90",
+  },
+});
+
+export type CollapsibleVariants = VariantProps<typeof collapsibleVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/collapsible/collapsible-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CollapsibleContent as ArkCollapsibleContent,
+  type CollapsibleContentProps,
+} from "@ark-ui/vue/collapsible";
+import type { ClassValue } from "tailwind-variants";
+import { collapsibleVariants } from "../recipes/collapsible";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CollapsibleContentProps {}
+defineProps<Props>();
+
+const styles = collapsibleVariants();
+</script>
+
+<template>
+  <ArkCollapsibleContent
+    v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCollapsibleContent>
+</template>
+```
+
+`src/components/collapsible/collapsible-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CollapsibleIndicator as ArkCollapsibleIndicator,
+  type CollapsibleIndicatorProps,
+} from "@ark-ui/vue/collapsible";
+import type { ClassValue } from "tailwind-variants";
+import { collapsibleVariants } from "../recipes/collapsible";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CollapsibleIndicatorProps {}
+defineProps<Props>();
+
+const styles = collapsibleVariants();
+</script>
+
+<template>
+  <ArkCollapsibleIndicator
+    v-bind="{ ...$attrs, class: styles.indicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCollapsibleIndicator>
+</template>
+```
+
+`src/components/collapsible/collapsible-indicator.vue`:
+
+```vue
+<script setup lang="ts">
+import { CollapsibleBase } from "./collapsible.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <CollapsibleBase.Indicator v-bind="$attrs">
+    <slot>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </slot>
+  </CollapsibleBase.Indicator>
+</template>
+```
+
+`src/components/collapsible/collapsible-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  CollapsibleRootProvider as ArkCollapsibleRootProvider,
+  type CollapsibleRootProviderProps,
+} from "@ark-ui/vue/collapsible";
+import type { ClassValue } from "tailwind-variants";
+import { collapsibleVariants } from "../recipes/collapsible";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<CollapsibleRootProviderProps["value"]>, required: true },
+});
+
+const styles = collapsibleVariants();
+</script>
+
+<template>
+  <ArkCollapsibleRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCollapsibleRootProvider>
+</template>
+```
+
+`src/components/collapsible/collapsible-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CollapsibleRoot as ArkCollapsibleRoot,
+  type CollapsibleRootProps,
+} from "@ark-ui/vue/collapsible";
+import type { ClassValue } from "tailwind-variants";
+import { collapsibleVariants } from "../recipes/collapsible";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CollapsibleRootProps {}
+defineProps<Props>();
+
+const styles = collapsibleVariants();
+</script>
+
+<template>
+  <ArkCollapsibleRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCollapsibleRoot>
+</template>
+```
+
+`src/components/collapsible/collapsible-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CollapsibleTrigger as ArkCollapsibleTrigger,
+  type CollapsibleTriggerProps,
+} from "@ark-ui/vue/collapsible";
+import type { ClassValue } from "tailwind-variants";
+import { collapsibleVariants } from "../recipes/collapsible";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CollapsibleTriggerProps {}
+defineProps<Props>();
+
+const styles = collapsibleVariants();
+</script>
+
+<template>
+  <ArkCollapsibleTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCollapsibleTrigger>
+</template>
+```
+
+`src/components/collapsible/collapsible.base.ts`:
+
+```ts
+import CollapsibleRoot from "./collapsible-root.base.vue";
+import CollapsibleRootProvider from "./collapsible-root-provider.base.vue";
+import CollapsibleTrigger from "./collapsible-trigger.base.vue";
+import CollapsibleContent from "./collapsible-content.base.vue";
+import CollapsibleIndicator from "./collapsible-indicator.base.vue";
+
+export const CollapsibleBase = {
+  Root: CollapsibleRoot,
+  RootProvider: CollapsibleRootProvider,
+  Trigger: CollapsibleTrigger,
+  Content: CollapsibleContent,
+  Indicator: CollapsibleIndicator,
+};
+```
+
+`src/components/collapsible/index.ts`:
+
+```ts
+import { CollapsibleBase } from "./collapsible.base";
+
+const Collapsible = CollapsibleBase.Root;
+const CollapsibleTrigger = CollapsibleBase.Trigger;
+const CollapsibleContent = CollapsibleBase.Content;
+
+export { default as CollapsibleIndicator } from "./collapsible-indicator.vue";
+export { Collapsible, CollapsibleTrigger, CollapsibleContent, CollapsibleBase };
+export { collapsibleVariants, type CollapsibleVariants } from "../recipes/collapsible";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

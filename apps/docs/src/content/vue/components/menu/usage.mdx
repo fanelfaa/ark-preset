@@ -1,0 +1,36 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import MenuBasicDemo from "@vue-demos/menu-demo/MenuBasicDemo.vue";
+import MenuBasicDemoCode from "@vue-demos/menu-demo/MenuBasicDemo.vue?code";
+import MenuNestedDemo from "@vue-demos/menu-demo/MenuNestedDemo.vue";
+import MenuNestedDemoCode from "@vue-demos/menu-demo/MenuNestedDemo.vue?code";
+import MenuSeparatorDemo from "@vue-demos/menu-demo/MenuSeparatorDemo.vue";
+import MenuSeparatorDemoCode from "@vue-demos/menu-demo/MenuSeparatorDemo.vue?code";
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--accent`, `--border`, `--popover`, etc.) or override the utility classes to match your design system.
+
+## Usage
+
+
+### Basic Usage
+
+A basic dropdown menu with actionable items.
+
+<ComponentPreview lang="vue" code={MenuBasicDemoCode}>
+  <MenuBasicDemo client:load />
+</ComponentPreview>
+
+### Nested Submenus
+
+Nest menus within submenus using `NestedMenuContent` and `MenuTriggerItem`.
+
+<ComponentPreview lang="vue" code={MenuNestedDemoCode}>
+  <MenuNestedDemo client:load />
+</ComponentPreview>
+
+### With Separator
+
+Use `MenuSeparator` to group related items within the menu.
+
+<ComponentPreview lang="vue" code={MenuSeparatorDemoCode}>
+  <MenuSeparatorDemo client:load />
+</ComponentPreview>

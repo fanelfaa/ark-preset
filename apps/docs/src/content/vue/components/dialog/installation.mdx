@@ -1,0 +1,404 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add dialog -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/dialog.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const dialogVariants = tv({
+  slots: {
+    backdrop:
+      "fixed inset-0 z-50 bg-background/10 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    positioner: "fixed inset-0 z-50 flex items-center justify-center",
+    content:
+      "relative z-50 grid w-full max-w-lg gap-4 border border-border bg-background p-4 shadow-lg rounded-2xl mx-2 sm:mx-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    header: "flex flex-col space-y-1.5 text-center sm:text-left",
+    footer:
+      "flex flex-col-reverse sm:flex-row sm:justify-end gap-2 bg-muted/50 p-4 -mx-4 -mb-4 rounded-b-2xl border-t border-border",
+    title: "text-lg font-semibold tracking-tight",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 p-1",
+  },
+});
+
+export type DialogVariants = VariantProps<typeof dialogVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/dialog/dialog-backdrop.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DialogBackdrop as ArkDialogBackdrop, type DialogBackdropProps } from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DialogBackdropProps {}
+defineProps<Props>();
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <ArkDialogBackdrop
+    v-bind="{ ...$attrs, class: styles.backdrop({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogBackdrop>
+</template>
+```
+
+`src/components/dialog/dialog-close-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { DialogCloseTrigger as ArkDialogCloseTrigger } from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkDialogCloseTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogCloseTrigger>
+</template>
+```
+
+`src/components/dialog/dialog-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DialogContent as ArkDialogContent, type DialogContentProps } from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DialogContentProps {}
+defineProps<Props>();
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <ArkDialogContent
+    v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogContent>
+</template>
+```
+
+`src/components/dialog/dialog-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import { DialogBase } from "./dialog.base";
+
+defineOptions({ inheritAttrs: false });
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <DialogBase.Backdrop />
+    <DialogBase.Positioner>
+      <DialogBase.Content v-bind="$attrs">
+        <slot />
+        <DialogBase.IconCloseTrigger aria-label="Close">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="size-4"
+          >
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </DialogBase.IconCloseTrigger>
+      </DialogBase.Content>
+    </DialogBase.Positioner>
+  </Teleport>
+</template>
+```
+
+`src/components/dialog/dialog-description.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DialogDescription as ArkDialogDescription,
+  type DialogDescriptionProps,
+} from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DialogDescriptionProps {}
+defineProps<Props>();
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <ArkDialogDescription
+    v-bind="{ ...$attrs, class: styles.description({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogDescription>
+</template>
+```
+
+`src/components/dialog/dialog-footer.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <div v-bind="{ ...$attrs, class: styles.footer({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </div>
+</template>
+```
+
+`src/components/dialog/dialog-header.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <div v-bind="{ ...$attrs, class: styles.header({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </div>
+</template>
+```
+
+`src/components/dialog/dialog-icon-close-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DialogCloseTrigger as ArkDialogCloseTrigger,
+  type DialogCloseTriggerProps,
+} from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DialogCloseTriggerProps {}
+defineProps<Props>();
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <ArkDialogCloseTrigger
+    v-bind="{ ...$attrs, class: styles.closeTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogCloseTrigger>
+</template>
+```
+
+`src/components/dialog/dialog-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DialogPositioner as ArkDialogPositioner,
+  type DialogPositionerProps,
+} from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DialogPositionerProps {}
+defineProps<Props>();
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <ArkDialogPositioner
+    v-bind="{ ...$attrs, class: styles.positioner({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogPositioner>
+</template>
+```
+
+`src/components/dialog/dialog-title.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DialogTitle as ArkDialogTitle, type DialogTitleProps } from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { dialogVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DialogTitleProps {}
+defineProps<Props>();
+
+const styles = dialogVariants();
+</script>
+
+<template>
+  <ArkDialogTitle
+    v-bind="{ ...$attrs, class: styles.title({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogTitle>
+</template>
+```
+
+`src/components/dialog/dialog-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { DialogTrigger as ArkDialogTrigger } from "@ark-ui/vue/dialog";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/dialog";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkDialogTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDialogTrigger>
+</template>
+```
+
+`src/components/dialog/dialog.base.ts`:
+
+```ts
+import { DialogRoot, DialogRootProvider, DialogCloseTrigger } from "@ark-ui/vue/dialog";
+import DialogTrigger from "./dialog-trigger.base.vue";
+import DialogBackdrop from "./dialog-backdrop.base.vue";
+import DialogPositioner from "./dialog-positioner.base.vue";
+import DialogContent from "./dialog-content.base.vue";
+import DialogCloseTriggerStyled from "./dialog-close-trigger.base.vue";
+import DialogIconCloseTrigger from "./dialog-icon-close-trigger.base.vue";
+import DialogTitle from "./dialog-title.base.vue";
+import DialogDescription from "./dialog-description.base.vue";
+import DialogHeader from "./dialog-header.base.vue";
+import DialogFooter from "./dialog-footer.base.vue";
+
+export const DialogBase = {
+  Root: DialogRoot,
+  RootProvider: DialogRootProvider,
+  Trigger: DialogTrigger,
+  Backdrop: DialogBackdrop,
+  Positioner: DialogPositioner,
+  Content: DialogContent,
+  CloseTrigger: DialogCloseTriggerStyled,
+  UnstyledCloseTrigger: DialogCloseTrigger,
+  IconCloseTrigger: DialogIconCloseTrigger,
+  Title: DialogTitle,
+  Description: DialogDescription,
+  Header: DialogHeader,
+  Footer: DialogFooter,
+};
+```
+
+`src/components/dialog/index.ts`:
+
+```ts
+import { DialogCloseTrigger } from "@ark-ui/vue/dialog";
+import { DialogBase } from "./dialog.base";
+
+const Dialog = DialogBase.Root;
+const DialogTrigger = DialogBase.Trigger;
+const DialogHeader = DialogBase.Header;
+const DialogTitle = DialogBase.Title;
+const DialogDescription = DialogBase.Description;
+const DialogFooter = DialogBase.Footer;
+const DialogCloseTriggerStyled = DialogBase.CloseTrigger;
+const DialogUnstyledCloseTrigger = DialogCloseTrigger;
+const DialogIconCloseTrigger = DialogBase.IconCloseTrigger;
+
+export { default as DialogContent } from "./dialog-content.vue";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogCloseTriggerStyled as DialogCloseTrigger,
+  DialogUnstyledCloseTrigger,
+  DialogIconCloseTrigger,
+  DialogBase,
+};
+export { dialogVariants, type DialogVariants } from "../recipes/dialog";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/vue/components/button).

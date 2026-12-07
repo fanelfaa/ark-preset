@@ -1,0 +1,290 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add checkbox -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/checkbox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const checkboxVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-2 data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+    control:
+      "peer size-4 shrink-0 rounded-sm border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:border-primary",
+    indicator: "flex items-center justify-center text-current",
+  },
+});
+
+export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/checkbox/checkbox-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CheckboxControl as ArkCheckboxControl,
+  type CheckboxControlProps,
+} from "@ark-ui/vue/checkbox";
+import type { ClassValue } from "tailwind-variants";
+import { checkboxVariants } from "../recipes/checkbox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CheckboxControlProps {}
+defineProps<Props>();
+
+const styles = checkboxVariants();
+</script>
+
+<template>
+  <ArkCheckboxControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCheckboxControl>
+</template>
+```
+
+`src/components/checkbox/checkbox-control.vue`:
+
+```vue
+<script setup lang="ts">
+import { CheckboxBase } from "./checkbox.base";
+</script>
+
+<template>
+  <CheckboxBase.Control>
+    <CheckboxBase.Indicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-3.5"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </CheckboxBase.Indicator>
+    <CheckboxBase.Indicator indeterminate>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-3.5"
+      >
+        <path d="M5 12h14" />
+      </svg>
+    </CheckboxBase.Indicator>
+  </CheckboxBase.Control>
+  <CheckboxBase.HiddenInput />
+</template>
+```
+
+`src/components/checkbox/checkbox-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CheckboxIndicator as ArkCheckboxIndicator,
+  type CheckboxIndicatorProps,
+} from "@ark-ui/vue/checkbox";
+import type { ClassValue } from "tailwind-variants";
+import { checkboxVariants } from "../recipes/checkbox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CheckboxIndicatorProps {}
+defineProps<Props>();
+
+const styles = checkboxVariants();
+</script>
+
+<template>
+  <ArkCheckboxIndicator
+    v-bind="{ ...$attrs, class: styles.indicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCheckboxIndicator>
+</template>
+```
+
+`src/components/checkbox/checkbox-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { CheckboxLabel as ArkCheckboxLabel, type CheckboxLabelProps } from "@ark-ui/vue/checkbox";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/checkbox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CheckboxLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkCheckboxLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCheckboxLabel>
+</template>
+```
+
+`src/components/checkbox/checkbox-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  CheckboxRootProvider as ArkCheckboxRootProvider,
+  type CheckboxRootProviderProps,
+} from "@ark-ui/vue/checkbox";
+import type { ClassValue } from "tailwind-variants";
+import { checkboxVariants } from "../recipes/checkbox";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<CheckboxRootProviderProps["value"]>, required: true },
+});
+
+const styles = checkboxVariants();
+</script>
+
+<template>
+  <ArkCheckboxRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCheckboxRootProvider>
+</template>
+```
+
+`src/components/checkbox/checkbox-root-provider.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { CheckboxRootProviderProps } from "@ark-ui/vue/checkbox";
+import { CheckboxBase } from "./checkbox.base";
+import CheckboxControl from "./checkbox-control.vue";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<CheckboxRootProviderProps["value"]>, required: true },
+});
+</script>
+
+<template>
+  <CheckboxBase.RootProvider v-bind="$attrs" :value="value">
+    <CheckboxControl />
+    <slot />
+  </CheckboxBase.RootProvider>
+</template>
+```
+
+`src/components/checkbox/checkbox-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { CheckboxRoot as ArkCheckboxRoot, type CheckboxRootProps } from "@ark-ui/vue/checkbox";
+import type { ClassValue } from "tailwind-variants";
+import { checkboxVariants } from "../recipes/checkbox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CheckboxRootProps {}
+defineProps<Props>();
+
+const styles = checkboxVariants();
+</script>
+
+<template>
+  <ArkCheckboxRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCheckboxRoot>
+</template>
+```
+
+`src/components/checkbox/checkbox.base.ts`:
+
+```ts
+import { CheckboxHiddenInput, CheckboxGroup, CheckboxGroupProvider } from "@ark-ui/vue/checkbox";
+import CheckboxRoot from "./checkbox-root.base.vue";
+import CheckboxRootProvider from "./checkbox-root-provider.base.vue";
+import CheckboxControl from "./checkbox-control.base.vue";
+import CheckboxLabel from "./checkbox-label.base.vue";
+import CheckboxIndicator from "./checkbox-indicator.base.vue";
+
+export const CheckboxBase = {
+  Root: CheckboxRoot,
+  RootProvider: CheckboxRootProvider,
+  Control: CheckboxControl,
+  Label: CheckboxLabel,
+  Indicator: CheckboxIndicator,
+  HiddenInput: CheckboxHiddenInput,
+  Group: CheckboxGroup,
+  GroupProvider: CheckboxGroupProvider,
+};
+```
+
+`src/components/checkbox/checkbox.vue`:
+
+```vue
+<script setup lang="ts">
+import { CheckboxBase } from "./checkbox.base";
+import CheckboxControl from "./checkbox-control.vue";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <CheckboxBase.Root v-bind="$attrs">
+    <CheckboxControl />
+    <slot />
+  </CheckboxBase.Root>
+</template>
+```
+
+`src/components/checkbox/index.ts`:
+
+```ts
+import { CheckboxBase } from "./checkbox.base";
+
+const CheckboxLabel = CheckboxBase.Label;
+
+export { default as Checkbox } from "./checkbox.vue";
+export { default as CheckboxRootProvider } from "./checkbox-root-provider.vue";
+export { CheckboxLabel, CheckboxBase };
+export { checkboxVariants, type CheckboxVariants } from "../recipes/checkbox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

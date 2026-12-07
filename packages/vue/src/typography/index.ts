@@ -1,0 +1,10 @@
+export { default as Heading } from "./heading.vue";
+export { default as Paragraph } from "./paragraph.vue";
+export { default as TextLead } from "./text-lead.vue";
+export { default as TextLarge } from "./text-large.vue";
+export { default as TextSmall } from "./text-small.vue";
+export { default as TextMuted } from "./text-muted.vue";
+export { default as TextInlineCode } from "./text-inline-code.vue";
+export { default as TextBlockquote } from "./text-blockquote.vue";
+export { default as TextList } from "./text-list.vue";
+export { typographyVariants, type TypographyVariants } from "@ark-preset/core";

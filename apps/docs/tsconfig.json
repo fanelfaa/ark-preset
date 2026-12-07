@@ -8,6 +8,7 @@
     "paths": {
       "@demos/*": ["./src/content/solid/demos/*"],
       "@react-demos/*": ["./src/content/react/demos/*"],
+      "@vue-demos/*": ["./src/content/vue/demos/*"],
       "~/*": ["./src/*"]
     }
   }

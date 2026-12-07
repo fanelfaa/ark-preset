@@ -1,0 +1,71 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add separator -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/separator.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const separatorVariants = tv({
+  base: "shrink-0 bg-border",
+  variants: {
+    orientation: {
+      horizontal: "h-px w-full",
+      vertical: "h-full w-px",
+    },
+  },
+  defaultVariants: {
+    orientation: "horizontal",
+  },
+});
+
+export type SeparatorVariants = VariantProps<typeof separatorVariants>;
+```
+
+Create the component file at `src/components/separator/separator.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { separatorVariants, type SeparatorVariants } from "../recipes/separator";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  orientation: { type: String as PropType<SeparatorVariants["orientation"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ark.div
+    role="separator"
+    :aria-orientation="orientation ?? 'horizontal'"
+    v-bind="{
+      ...$attrs,
+      class: separatorVariants({ orientation, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/separator/index.ts`:
+
+```ts
+export { default as Separator } from "./separator.vue";
+export { separatorVariants, type SeparatorVariants } from "../recipes/separator";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

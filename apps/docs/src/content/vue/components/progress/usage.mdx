@@ -1,0 +1,22 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ProgressBasicDemo from '@vue-demos/progress-demo/ProgressBasicDemo.vue';
+import ProgressBasicDemoCode from '@vue-demos/progress-demo/ProgressBasicDemo.vue?code';
+import ProgressIndeterminateDemo from '@vue-demos/progress-demo/ProgressIndeterminateDemo.vue';
+import ProgressIndeterminateDemoCode from '@vue-demos/progress-demo/ProgressIndeterminateDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={ProgressBasicDemoCode}>
+  <ProgressBasicDemo client:load />
+</ComponentPreview>
+
+### Indeterminate
+
+Pass `:model-value="null"` to render an indeterminate progress bar:
+
+<ComponentPreview lang="vue" code={ProgressIndeterminateDemoCode}>
+  <ProgressIndeterminateDemo client:load />
+</ComponentPreview>

@@ -1,0 +1,280 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add progress -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/progress.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const progressVariants = tv({
+  slots: {
+    root: "relative w-full",
+    track: "h-2 w-full overflow-hidden rounded-full bg-muted",
+    range:
+      "h-full w-full flex-1 bg-primary transition-all data-[state=indeterminate]:animate-progress-indeterminate",
+    valueText: "text-base md:text-sm font-medium tabular-nums text-muted-foreground",
+    view: "",
+  },
+});
+
+export type ProgressVariants = VariantProps<typeof progressVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/progress/progress-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ProgressLabel as ArkProgressLabel, type ProgressLabelProps } from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ProgressLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkProgressLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressLabel>
+</template>
+```
+
+`src/components/progress/progress-range.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ProgressRange as ArkProgressRange, type ProgressRangeProps } from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { progressVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ProgressRangeProps {}
+defineProps<Props>();
+
+const styles = progressVariants();
+</script>
+
+<template>
+  <ArkProgressRange
+    v-bind="{ ...$attrs, class: styles.range({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressRange>
+</template>
+```
+
+`src/components/progress/progress-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ProgressRootProvider as ArkProgressRootProvider,
+  type ProgressRootProviderProps,
+} from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { progressVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<ProgressRootProviderProps["value"]>,
+    required: true,
+  },
+});
+
+const styles = progressVariants();
+</script>
+
+<template>
+  <ArkProgressRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressRootProvider>
+</template>
+```
+
+`src/components/progress/progress-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ProgressRoot as ArkProgressRoot, type ProgressRootProps } from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { progressVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ProgressRootProps {}
+defineProps<Props>();
+
+const styles = progressVariants();
+</script>
+
+<template>
+  <ArkProgressRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressRoot>
+</template>
+```
+
+`src/components/progress/progress-track.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ProgressTrack as ArkProgressTrack, type ProgressTrackProps } from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { progressVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ProgressTrackProps {}
+defineProps<Props>();
+
+const styles = progressVariants();
+</script>
+
+<template>
+  <ArkProgressTrack
+    v-bind="{ ...$attrs, class: styles.track({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressTrack>
+</template>
+```
+
+`src/components/progress/progress-track.vue`:
+
+```vue
+<script setup lang="ts">
+import { ProgressBase } from "./progress.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <ProgressBase.Track v-bind="$attrs">
+    <ProgressBase.Range />
+    <slot />
+  </ProgressBase.Track>
+</template>
+```
+
+`src/components/progress/progress-value-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ProgressValueText as ArkProgressValueText,
+  type ProgressValueTextProps,
+} from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { progressVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ProgressValueTextProps {}
+defineProps<Props>();
+
+const styles = progressVariants();
+</script>
+
+<template>
+  <ArkProgressValueText
+    v-bind="{ ...$attrs, class: styles.valueText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressValueText>
+</template>
+```
+
+`src/components/progress/progress-view.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { ProgressView as ArkProgressView, type ProgressViewProps } from "@ark-ui/vue/progress";
+import type { ClassValue } from "tailwind-variants";
+import { progressVariants } from "../recipes/progress";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  state: { type: String as PropType<ProgressViewProps["state"]>, required: true },
+});
+
+const styles = progressVariants();
+</script>
+
+<template>
+  <ArkProgressView
+    :state="state"
+    v-bind="{ ...$attrs, class: styles.view({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkProgressView>
+</template>
+```
+
+`src/components/progress/progress.base.ts`:
+
+```ts
+import { ProgressCircle, ProgressCircleRange, ProgressCircleTrack } from "@ark-ui/vue/progress";
+import ProgressRoot from "./progress-root.base.vue";
+import ProgressRootProvider from "./progress-root-provider.base.vue";
+import ProgressLabel from "./progress-label.base.vue";
+import ProgressTrack from "./progress-track.base.vue";
+import ProgressRange from "./progress-range.base.vue";
+import ProgressValueText from "./progress-value-text.base.vue";
+import ProgressView from "./progress-view.base.vue";
+
+export const ProgressBase = {
+  Root: ProgressRoot,
+  RootProvider: ProgressRootProvider,
+  Label: ProgressLabel,
+  Track: ProgressTrack,
+  Range: ProgressRange,
+  ValueText: ProgressValueText,
+  View: ProgressView,
+  Circle: ProgressCircle,
+  CircleRange: ProgressCircleRange,
+  CircleTrack: ProgressCircleTrack,
+};
+```
+
+`src/components/progress/index.ts`:
+
+```ts
+import { ProgressBase } from "./progress.base";
+
+const Progress = ProgressBase.Root;
+const ProgressRootProvider = ProgressBase.RootProvider;
+const ProgressLabel = ProgressBase.Label;
+const ProgressValueText = ProgressBase.ValueText;
+
+export { default as ProgressTrack } from "./progress-track.vue";
+export { Progress, ProgressRootProvider, ProgressLabel, ProgressValueText, ProgressBase };
+export { progressVariants, type ProgressVariants } from "../recipes/progress";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

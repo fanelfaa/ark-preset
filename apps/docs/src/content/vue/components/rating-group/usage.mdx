@@ -1,0 +1,60 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import RatingGroupBasicDemo from '@vue-demos/rating-group-demo/RatingGroupBasicDemo.vue';
+import RatingGroupBasicDemoCode from '@vue-demos/rating-group-demo/RatingGroupBasicDemo.vue?code';
+import RatingGroupControlledDemo from '@vue-demos/rating-group-demo/RatingGroupControlledDemo.vue';
+import RatingGroupControlledDemoCode from '@vue-demos/rating-group-demo/RatingGroupControlledDemo.vue?code';
+import RatingGroupHalfStarDemo from '@vue-demos/rating-group-demo/RatingGroupHalfStarDemo.vue';
+import RatingGroupHalfStarDemoCode from '@vue-demos/rating-group-demo/RatingGroupHalfStarDemo.vue?code';
+import RatingGroupDisabledDemo from '@vue-demos/rating-group-demo/RatingGroupDisabledDemo.vue';
+import RatingGroupDisabledDemoCode from '@vue-demos/rating-group-demo/RatingGroupDisabledDemo.vue?code';
+import RatingGroupRootProviderDemo from '@vue-demos/rating-group-demo/RatingGroupRootProviderDemo.vue';
+import RatingGroupRootProviderDemoCode from '@vue-demos/rating-group-demo/RatingGroupRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={RatingGroupBasicDemoCode}>
+  <RatingGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Use `v-model` to control the rating value externally:
+
+<ComponentPreview lang="vue" code={RatingGroupControlledDemoCode}>
+  <RatingGroupControlledDemo client:load />
+</ComponentPreview>
+
+### Half Star
+
+Allow `0.5` value steps by setting the `allow-half` prop to `true`:
+
+<ComponentPreview lang="vue" code={RatingGroupHalfStarDemoCode}>
+  <RatingGroupHalfStarDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+To make the rating group disabled, set the `disabled` prop to `true`:
+
+<ComponentPreview lang="vue" code={RatingGroupDisabledDemoCode}>
+  <RatingGroupDisabledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `RatingGroupBase`:
+
+```ts
+import { RatingGroupBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the rating group machine, use `useRatingGroup` with `RatingGroupBase.RootProvider`:
+
+<ComponentPreview lang="vue" code={RatingGroupRootProviderDemoCode}>
+  <RatingGroupRootProviderDemo client:load />
+</ComponentPreview>

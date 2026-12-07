@@ -5,6 +5,7 @@ dependsOn:
   - core
   - react
   - solid
+  - vue
 
 tasks:
   generate-manifest:
@@ -13,6 +14,7 @@ tasks:
       - core:build
       - react:build
       - solid:build
+      - vue:build
 
   build:
     script: tsup && cp -r templates component-manifest.json dist/

@@ -19,7 +19,26 @@ const __dirname = path.dirname(__filename);
 const cliRoot = path.resolve(__dirname, "../..");
 const repoRoot = path.resolve(cliRoot, "../..");
 
-const FRAMEWORKS = ["solid", "react"] as const;
+const FRAMEWORKS = ["solid", "react", "vue"] as const;
+
+/** Source file extensions copied per framework into the templates. */
+const SOURCE_EXTENSIONS: Record<Framework, string[]> = {
+  solid: [".tsx"],
+  react: [".tsx"],
+  vue: [".vue", ".ts"],
+};
+
+const DEMO_EXTENSION: Record<Framework, RegExp> = {
+  solid: /\.tsx$/,
+  react: /\.tsx$/,
+  vue: /\.vue$/,
+};
+
+const DEMO_FENCE: Record<Framework, string> = {
+  solid: "tsx",
+  react: "tsx",
+  vue: "vue",
+};
 type Framework = (typeof FRAMEWORKS)[number];
 
 const RECIPE_SOURCE_BASE = "packages/core/src/recipes";
@@ -38,6 +57,7 @@ interface Manifest {
   version: string;
   solid: Record<string, ComponentEntry>;
   react: Record<string, ComponentEntry>;
+  vue: Record<string, ComponentEntry>;
 }
 
 function findDemoFiles(framework: Framework, component: string): Map<string, string> {
@@ -56,8 +76,8 @@ function findDemoFiles(framework: Framework, component: string): Map<string, str
   if (!fs.existsSync(demoDir)) return files;
 
   for (const entry of fs.readdirSync(demoDir)) {
-    if (entry.endsWith(".tsx")) {
-      const name = entry.replace(/\.tsx$/, "");
+    if (DEMO_EXTENSION[framework].test(entry)) {
+      const name = entry.replace(DEMO_EXTENSION[framework], "");
       const content = fs.readFileSync(path.join(demoDir, entry), "utf-8");
       files.set(name, content);
     }
@@ -69,13 +89,17 @@ function findDemoFiles(framework: Framework, component: string): Map<string, str
 function rewriteDemoSource(source: string): string {
   let out = source;
   out = out.replace(/^\/\*\*\s*@jsxImportSource\s+[^*]+\*\/\s*\n?/gm, "");
-  out = out.replace(/from\s+["']@ark-preset\/(solid|react)["']/g, `from "~/components/ui"`);
+  out = out.replace(/from\s+["']@ark-preset\/(solid|react|vue)["']/g, `from "~/components/ui"`);
   out = out.replace(/from\s+["']@ark-preset\/core["']/g, `from "~/components/ui/recipes"`);
   out = out.replace(/^import [^\n]*DemoWrapper[^\n]*$/gm, "");
   return out.trim();
 }
 
-function replaceComponentPreviewWithCode(content: string, demoFiles: Map<string, string>): string {
+function replaceComponentPreviewWithCode(
+  content: string,
+  demoFiles: Map<string, string>,
+  framework: Framework,
+): string {
   const componentPreviewRegex =
     /<ComponentPreview\s+code=\{(\w+)}\s*>\s*<(\w+)[^/]*\/>\s*<\/ComponentPreview>\s*/gs;
 
@@ -85,21 +109,25 @@ function replaceComponentPreviewWithCode(content: string, demoFiles: Map<string,
       console.warn(`    ⚠ Demo file not found: ${demoName}`);
       return match;
     }
-    return `\`\`\`tsx\n${rewriteDemoSource(demoSource)}\n\`\`\`\n`;
+    return `\`\`\`${DEMO_FENCE[framework]}\n${rewriteDemoSource(demoSource)}\n\`\`\`\n`;
   });
 }
 
-function processUsageExample(content: string, demoFiles: Map<string, string>): string {
+function processUsageExample(
+  content: string,
+  demoFiles: Map<string, string>,
+  framework: Framework,
+): string {
   let out = content.replace(/^---[\s\S]*?---\n*/, "");
   const dropPatterns = [
     /import [^\n]*ComponentPreview[^\n]* from "[^"]+";\n*/g,
-    /import [^\n]* from "@(?:demos|react-demos)\/[^"]+";\n*/g,
-    /import [^\n]* from "@ark-preset\/(?:solid|react)";\n*/g,
+    /import [^\n]* from "@(?:demos|react-demos|vue-demos)\/[^"]+";\n*/g,
+    /import [^\n]* from "@ark-preset\/(?:solid|react|vue)";\n*/g,
   ];
   for (const pattern of dropPatterns) {
     out = out.replace(pattern, "");
   }
-  out = replaceComponentPreviewWithCode(out, demoFiles);
+  out = replaceComponentPreviewWithCode(out, demoFiles, framework);
   return out.trimStart();
 }
 
@@ -194,7 +222,7 @@ function copyComponentSource(framework: Framework, component: string): string[] 
   fs.ensureDirSync(targetDir);
 
   for (const entry of fs.readdirSync(sourceDir)) {
-    if (entry.endsWith(".tsx")) {
+    if (SOURCE_EXTENSIONS[framework].some((ext) => entry.endsWith(ext))) {
       const srcPath = path.join(sourceDir, entry);
       const dstPath = path.join(targetDir, entry);
       fs.copyFileSync(srcPath, dstPath);
@@ -237,6 +265,7 @@ async function main() {
     version: "1",
     solid: {},
     react: {},
+    vue: {},
   };
 
   for (const framework of FRAMEWORKS) {
@@ -303,7 +332,7 @@ async function main() {
       if (fs.existsSync(usageFile)) {
         const demoFiles = findDemoFiles(framework, comp);
         const content = fs.readFileSync(usageFile, "utf-8");
-        const processed = processUsageExample(content, demoFiles);
+        const processed = processUsageExample(content, demoFiles, framework);
         fs.writeFileSync(path.join(usageDir, `${comp}.md`), processed, "utf-8");
         copiedCount++;
       }
@@ -327,7 +356,7 @@ async function main() {
     ).length;
 
   console.log(
-    `\n✅ Done! solid: ${Object.keys(manifest.solid).length}, react: ${Object.keys(manifest.react).length}, ${totalFiles} template files.\n`,
+    `\n✅ Done! solid: ${Object.keys(manifest.solid).length}, react: ${Object.keys(manifest.react).length}, vue: ${Object.keys(manifest.vue).length}, ${totalFiles} template files.\n`,
   );
 }
 

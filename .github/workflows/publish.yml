@@ -89,6 +89,19 @@ jobs:
             echo "status=published" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Publish @ark-preset/vue
+        id: vue
+        continue-on-error: true
+        run: |
+          VERSION=$(jq -r .version packages/vue/package.json)
+          if npm view "@ark-preset/vue@$VERSION" version &>/dev/null; then
+            echo "status=skipped" >> "$GITHUB_OUTPUT"
+            echo "⏭️ @ark-preset/vue@$VERSION already published, skipping"
+          else
+            pnpm publish --filter @ark-preset/vue --access public --no-git-checks
+            echo "status=published" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish @ark-preset/cli
         id: cli
         continue-on-error: true
@@ -112,14 +125,16 @@ jobs:
           STATUS_CORE="${{ steps.core.outputs.status }}"
           STATUS_SOLID="${{ steps.solid.outputs.status }}"
           STATUS_REACT="${{ steps.react.outputs.status }}"
+          STATUS_VUE="${{ steps.vue.outputs.status }}"
           STATUS_CLI="${{ steps.cli.outputs.status }}"
           OUTCORE_CORE="${{ steps.core.outcome }}"
           OUTCORE_SOLID="${{ steps.solid.outcome }}"
           OUTCORE_REACT="${{ steps.react.outcome }}"
+          OUTCORE_VUE="${{ steps.vue.outcome }}"
           OUTCORE_CLI="${{ steps.cli.outcome }}"
 
           declare -A ICONS=([published]="✅" [skipped]="⏭️")
-          for pair in "core:$STATUS_CORE:$OUTCORE_CORE" "solid:$STATUS_SOLID:$OUTCORE_SOLID" "react:$STATUS_REACT:$OUTCORE_REACT" "cli:$STATUS_CLI:$OUTCORE_CLI"; do
+          for pair in "core:$STATUS_CORE:$OUTCORE_CORE" "solid:$STATUS_SOLID:$OUTCORE_SOLID" "react:$STATUS_REACT:$OUTCORE_REACT" "vue:$STATUS_VUE:$OUTCORE_VUE" "cli:$STATUS_CLI:$OUTCORE_CLI"; do
             pkg="${pair%%:*}"
             rest="${pair#*:}"
             status="${rest%%:*}"

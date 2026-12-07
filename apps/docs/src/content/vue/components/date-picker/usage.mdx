@@ -1,0 +1,76 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import DatePickerBasicDemo from '@vue-demos/date-picker-demo/DatePickerBasicDemo.vue';
+import DatePickerBasicDemoCode from '@vue-demos/date-picker-demo/DatePickerBasicDemo.vue?code';
+import DatePickerRangeDemo from '@vue-demos/date-picker-demo/DatePickerRangeDemo.vue';
+import DatePickerRangeDemoCode from '@vue-demos/date-picker-demo/DatePickerRangeDemo.vue?code';
+import DatePickerMultipleDemo from '@vue-demos/date-picker-demo/DatePickerMultipleDemo.vue';
+import DatePickerMultipleDemoCode from '@vue-demos/date-picker-demo/DatePickerMultipleDemo.vue?code';
+import DatePickerControlledDemo from '@vue-demos/date-picker-demo/DatePickerControlledDemo.vue';
+import DatePickerControlledDemoCode from '@vue-demos/date-picker-demo/DatePickerControlledDemo.vue?code';
+import DatePickerClearableDemo from '@vue-demos/date-picker-demo/DatePickerClearableDemo.vue';
+import DatePickerClearableDemoCode from '@vue-demos/date-picker-demo/DatePickerClearableDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={DatePickerBasicDemoCode}>
+  <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `DatePicker` to enable it. It works in single, range and multiple modes.
+
+<ComponentPreview lang="vue" code={DatePickerClearableDemoCode}>
+  <DatePickerClearableDemo client:load />
+</ComponentPreview>
+
+### Selection Modes
+
+The date picker supports three selection modes via the `selection-mode` prop:
+
+#### Single (default)
+
+Select one date at a time. This is the default mode.
+
+<ComponentPreview lang="vue" code={DatePickerBasicDemoCode}>
+  <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+#### Range
+
+Select a start and end date. The control renders two inputs — one for each end of the range.
+
+<ComponentPreview lang="vue" code={DatePickerRangeDemoCode}>
+  <DatePickerRangeDemo client:load />
+</ComponentPreview>
+
+#### Multiple
+
+Select multiple individual dates. The control renders selected dates as removable chips.
+
+<ComponentPreview lang="vue" code={DatePickerMultipleDemoCode}>
+  <DatePickerMultipleDemo client:load />
+</ComponentPreview>
+
+Use `max-selected-dates` to limit the number of selections in multiple mode:
+
+```vue
+<DatePicker
+  selection-mode="multiple"
+  :max-selected-dates="3"
+  label="Up to 3 dates"
+/>
+```
+
+> **Note:** `close-on-select` is automatically ignored when `selection-mode` is `"multiple"` (Ark UI behavior).
+
+### Controlled
+
+Control the selected date programmatically using `v-model`.
+
+<ComponentPreview lang="vue" code={DatePickerControlledDemoCode}>
+  <DatePickerControlledDemo client:load />
+</ComponentPreview>

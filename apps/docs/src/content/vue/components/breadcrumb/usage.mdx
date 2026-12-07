@@ -1,0 +1,42 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import BreadcrumbBasicDemo from "@vue-demos/breadcrumb-demo/BreadcrumbBasicDemo.vue";
+import BreadcrumbBasicDemoCode from "@vue-demos/breadcrumb-demo/BreadcrumbBasicDemo.vue?code";
+import BreadcrumbLinkDemo from "@vue-demos/breadcrumb-demo/BreadcrumbLinkDemo.vue";
+import BreadcrumbLinkDemoCode from "@vue-demos/breadcrumb-demo/BreadcrumbLinkDemo.vue?code";
+import BreadcrumbEllipsisDemo from "@vue-demos/breadcrumb-demo/BreadcrumbEllipsisDemo.vue";
+import BreadcrumbEllipsisDemoCode from "@vue-demos/breadcrumb-demo/BreadcrumbEllipsisDemo.vue?code";
+import BreadcrumbCustomSeparatorDemo from "@vue-demos/breadcrumb-demo/BreadcrumbCustomSeparatorDemo.vue";
+import BreadcrumbCustomSeparatorDemoCode from "@vue-demos/breadcrumb-demo/BreadcrumbCustomSeparatorDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={BreadcrumbBasicDemoCode}>
+  <BreadcrumbBasicDemo client:load />
+</ComponentPreview>
+
+### Link and Current Page
+
+Combine navigation links with the current page indicator.
+
+<ComponentPreview lang="vue" code={BreadcrumbLinkDemoCode}>
+  <BreadcrumbLinkDemo client:load />
+</ComponentPreview>
+
+### Ellipsis
+
+Collapse intermediate items into an ellipsis for long paths.
+
+<ComponentPreview lang="vue" code={BreadcrumbEllipsisDemoCode}>
+  <BreadcrumbEllipsisDemo client:load />
+</ComponentPreview>
+
+### Custom Separator
+
+Use a custom icon or element as the separator.
+
+<ComponentPreview lang="vue" code={BreadcrumbCustomSeparatorDemoCode}>
+  <BreadcrumbCustomSeparatorDemo client:load />
+</ComponentPreview>

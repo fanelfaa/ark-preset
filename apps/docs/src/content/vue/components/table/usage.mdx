@@ -1,0 +1,19 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TableBasicDemo from "@vue-demos/table-demo/TableBasicDemo.vue";
+import TableBasicDemoCode from "@vue-demos/table-demo/TableBasicDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={TableBasicDemoCode}>
+  <TableBasicDemo client:load />
+</ComponentPreview>
+
+Column alignment can be customized using the `class` prop:
+
+```vue
+<TableHead class="text-right">Amount</TableHead>
+<TableCell class="text-right">$250.00</TableCell>
+```

@@ -1,0 +1,42 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SkeletonBasicDemo from '@vue-demos/skeleton-demo/SkeletonBasicDemo.vue';
+import SkeletonBasicDemoCode from '@vue-demos/skeleton-demo/SkeletonBasicDemo.vue?code';
+import SkeletonAvatarDemo from '@vue-demos/skeleton-demo/SkeletonAvatarDemo.vue';
+import SkeletonAvatarDemoCode from '@vue-demos/skeleton-demo/SkeletonAvatarDemo.vue?code';
+import SkeletonCardDemo from '@vue-demos/skeleton-demo/SkeletonCardDemo.vue';
+import SkeletonCardDemoCode from '@vue-demos/skeleton-demo/SkeletonCardDemo.vue?code';
+import SkeletonCustomizingDemo from '@vue-demos/skeleton-demo/SkeletonCustomizingDemo.vue';
+import SkeletonCustomizingDemoCode from '@vue-demos/skeleton-demo/SkeletonCustomizingDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={SkeletonBasicDemoCode}>
+  <SkeletonBasicDemo client:load />
+</ComponentPreview>
+
+### Avatar Placeholder
+
+Use a circular skeleton as a placeholder for an avatar while loading.
+
+<ComponentPreview lang="vue" code={SkeletonAvatarDemoCode}>
+  <SkeletonAvatarDemo client:load />
+</ComponentPreview>
+
+### Card Skeleton
+
+Combine multiple skeleton elements to create a card loading placeholder.
+
+<ComponentPreview lang="vue" code={SkeletonCardDemoCode}>
+  <SkeletonCardDemo client:load />
+</ComponentPreview>
+
+### Customizing
+
+The skeleton is a simple `<div>` with `animate-pulse` and `bg-muted` applied. Use `class` to control dimensions and shape:
+
+<ComponentPreview lang="vue" code={SkeletonCustomizingDemoCode}>
+  <SkeletonCustomizingDemo client:load />
+</ComponentPreview>

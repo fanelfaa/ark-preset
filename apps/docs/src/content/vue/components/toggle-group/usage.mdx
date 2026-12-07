@@ -1,0 +1,62 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ToggleGroupBasicDemo from '@vue-demos/toggle-group-demo/ToggleGroupBasicDemo.vue';
+import ToggleGroupBasicDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupBasicDemo.vue?code';
+import ToggleGroupMultipleDemo from '@vue-demos/toggle-group-demo/ToggleGroupMultipleDemo.vue';
+import ToggleGroupMultipleDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupMultipleDemo.vue?code';
+import ToggleGroupSizesDemo from '@vue-demos/toggle-group-demo/ToggleGroupSizesDemo.vue';
+import ToggleGroupSizesDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupSizesDemo.vue?code';
+import ToggleGroupRootProviderDemo from '@vue-demos/toggle-group-demo/ToggleGroupRootProviderDemo.vue';
+import ToggleGroupRootProviderDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={ToggleGroupBasicDemoCode}>
+  <ToggleGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use the <code>multiple</code> prop to allow selecting multiple items.
+
+<ComponentPreview lang="vue" code={ToggleGroupMultipleDemoCode}>
+  <ToggleGroupMultipleDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the `size` prop to change the toggle group item size.
+
+<ComponentPreview lang="vue" code={ToggleGroupSizesDemoCode}>
+  <ToggleGroupSizesDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `ToggleGroupBase.RootProvider` when you need to control the toggle group state externally.
+
+<ComponentPreview lang="vue" code={ToggleGroupRootProviderDemoCode}>
+  <ToggleGroupRootProviderDemo client:load />
+</ComponentPreview>
+
+```vue
+<script setup lang="ts">
+import { useToggleGroup } from "@ark-ui/vue/toggle-group";
+import { ToggleGroupBase, ToggleGroupItem } from "@ark-preset/vue";
+
+const tg = useToggleGroup({ defaultValue: ["left"] });
+</script>
+
+<template>
+<ToggleGroupBase.RootProvider :value="tg">
+  <ToggleGroupItem value="left"><AlignLeftIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="center"><AlignCenterIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="right"><AlignRightIcon /></ToggleGroupItem>
+</ToggleGroupBase.RootProvider>
+</template>
+```

@@ -9,15 +9,15 @@ A framework-agnostic `tailwind-variants` (`tv()`) style definition and exported 
 _Avoid_: Theme, stylesheet, variant config
 
 **Base Part**:
-An unopinionated, single-slot primitive wrapper in `<component>.base.tsx` that binds a `Recipe` slot to an `@ark-ui/<framework>` primitive and forwards `class`/`className` and props.
+An unopinionated, single-slot primitive wrapper in a `<component>.base` source file (`.tsx` for Solid/React, one `.vue` per part for Vue) that binds a `Recipe` slot to an `@ark-ui/<framework>` primitive and forwards `class`/`className` and props. Each component also exposes its Base Parts together as an `<Component>Base` namespace.
 _Avoid_: Primitive, atom, raw part
 
 **Composite**:
-The opinionated primary component in `<component>/index.tsx` that wires `Base Part`s, inline SVG icons, portals, and default accessibility structure for common usage.
+The opinionated primary component in the component directory's entry (`index.tsx`, or `index.ts` plus `.vue` files for Vue) that wires `Base Part`s, inline SVG icons, portals, and default accessibility structure for common usage.
 _Avoid_: Wrapper, high-level component, preset component
 
 **Framework Package**:
-A framework-specific workspace library (`@ark-preset/solid`, `@ark-preset/react`) implementing `Base Part`s and `Composite`s against `@ark-preset/core`.
+A framework-specific workspace library (`@ark-preset/solid`, `@ark-preset/react`, `@ark-preset/vue`) implementing `Base Part`s and `Composite`s against `@ark-preset/core`.
 _Avoid_: Adapter, binding, plugin
 
 **Component Manifest**:

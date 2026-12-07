@@ -1,0 +1,77 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SelectBasicDemo from '@vue-demos/select-demo/SelectBasicDemo.vue';
+import SelectBasicDemoCode from '@vue-demos/select-demo/SelectBasicDemo.vue?code';
+import SelectClearableDemo from '@vue-demos/select-demo/SelectClearableDemo.vue';
+import SelectClearableDemoCode from '@vue-demos/select-demo/SelectClearableDemo.vue?code';
+import SelectMultipleDemo from '@vue-demos/select-demo/SelectMultipleDemo.vue';
+import SelectMultipleDemoCode from '@vue-demos/select-demo/SelectMultipleDemo.vue?code';
+import SelectSearchableDemo from '@vue-demos/select-demo/SelectSearchableDemo.vue';
+import SelectSearchableDemoCode from '@vue-demos/select-demo/SelectSearchableDemo.vue?code';
+
+import SelectRootProviderDemo from '@vue-demos/select-demo/SelectRootProviderDemo.vue';
+import SelectRootProviderDemoCode from '@vue-demos/select-demo/SelectRootProviderDemo.vue?code';
+import SelectErrorDemo from '@vue-demos/select-demo/SelectErrorDemo.vue';
+import SelectErrorDemoCode from '@vue-demos/select-demo/SelectErrorDemo.vue?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={SelectBasicDemoCode}>
+  <SelectBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `SelectTrigger` to enable it.
+
+<ComponentPreview lang="vue" code={SelectClearableDemoCode}>
+  <SelectClearableDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use the `multiple` attribute to allow selecting multiple options. Pass `clearable` to `SelectTrigger` to show a clear button that deselects everything.
+
+<ComponentPreview lang="vue" code={SelectMultipleDemoCode}>
+  <SelectMultipleDemo client:load />
+</ComponentPreview>
+
+### Searchable Selection
+
+Use the `searchable` prop to enable a search input inside the dropdown. Listen to the `search` event to filter the collection as the user types.
+
+<ComponentPreview lang="vue" code={SelectSearchableDemoCode}>
+  <SelectSearchableDemo client:load />
+</ComponentPreview>
+
+The `searchable` prop works with both single and `multiple` selection modes.
+
+### Composite Exports
+
+`SelectTrigger`, `SelectContent`, and `SelectItem` are composite wrappers that include inline SVG icons and teleport the dropdown to `body`. `SelectItem` wraps plain text in `SelectBase.ItemText` and passes richer content through untouched.
+
+## Advanced Usage
+
+When the composite `Select` does not provide enough control, use the raw parts via `SelectBase` (for example `SelectBase.Root`, `SelectBase.Content`, `SelectBase.Item`).
+
+### Root Provider
+
+Use `SelectRootProvider` when you need to access the select state outside of the component tree. This pattern uses the `useSelect` composable from Ark UI to create a shared context that both the select and external elements can reference.
+
+<ComponentPreview lang="vue" code={SelectRootProviderDemoCode}>
+  <SelectRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Select`** — manages its own state internally. Use for simple, self-contained selects.
+- **`SelectRootProvider`** — accepts a pre-created select context via `useSelect`. Use when you need to read or control the select state from outside the component tree.
+
+### Error State
+
+Use the `error` prop to show an error state:
+
+<ComponentPreview lang="vue" code={SelectErrorDemoCode}>
+  <SelectErrorDemo client:load />
+</ComponentPreview>

@@ -30,12 +30,13 @@ You can use just the recipes to style your own Ark UI components, or take the fu
 
 ## Packages
 
-| Package             | What                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------- |
-| `@ark-preset/core`  | Tailwind-variants recipes — one per component. Pure styling, no framework deps.       |
-| `@ark-preset/solid` | Solid.js wrappers around `@ark-ui/solid`. Delegates to Ark UI, applies recipe styles. |
-| `@ark-preset/react` | React 19+ wrappers around `@ark-ui/react`. Same recipes, same two-level structure.    |
-| `@ark-preset/cli`   | CLI to generate components into your project.                                         |
+| Package             | What                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| `@ark-preset/core`  | Tailwind-variants recipes — one per component. Pure styling, no framework deps.                    |
+| `@ark-preset/solid` | Solid.js wrappers around `@ark-ui/solid`. Delegates to Ark UI, applies recipe styles.              |
+| `@ark-preset/react` | React 19+ wrappers around `@ark-ui/react`. Same recipes, same two-level structure.                 |
+| `@ark-preset/vue`   | Vue 3.5+ single-file components around `@ark-ui/vue` (46 components, same set as Solid and React). |
+| `@ark-preset/cli`   | CLI to generate components into your project.                                                      |
 
 ### `@ark-preset/core` — recipes
 
@@ -139,6 +140,20 @@ import { Input as InputBase } from "@ark-preset/solid";
 
 Both are exported from `@ark-preset/solid` (and `@ark-preset/react`). Use the composite for 80% of cases, drop to `*Base` when you need custom structure.
 
+### `@ark-preset/vue` — Vue wrappers
+
+46 components, the same set as the Solid and React packages, written as single-file components on `@ark-ui/vue`. Requires Vue 3.5+ and Vite. Nuxt is not tested yet.
+
+```vue
+<script setup lang="ts">
+import { Button } from "@ark-preset/vue";
+</script>
+
+<template>
+  <Button variant="outline" size="md">Click me</Button>
+</template>
+```
+
 ### `@ark-preset/cli` — CLI
 
 Generates UI components (Solid or React) into your project. Reads a pre-built manifest and copies component source files to the specified output directory.
@@ -149,6 +164,7 @@ npx @ark-preset/cli add card -o ./src/components/ui
 
 # Pick the framework (auto-detected from package.json, defaults to solid)
 npx @ark-preset/cli add button -f react
+npx @ark-preset/cli add button -f vue
 ```
 
 #### MCP Server
@@ -193,6 +209,7 @@ pnpm build
 moon run core:build
 moon run solid:build
 moon run react:build
+moon run vue:build
 moon run cli:build
 
 # Development (watch mode)
@@ -228,6 +245,7 @@ Uses [Moonrepo](https://moonrepo.dev) for task orchestration — `moon run` hand
 │   │   │   └── index.ts      # Re-exports all components
 │   │   └── vite.config.ts
 │   ├── react/         # 46 React components (same layout as solid)
+│   ├── vue/           # 46 Vue 3.5+ SFC components (one .vue per part)
 │   └── cli/           # Component generation CLI
 │       └── src/
 │           ├── commands/     # add command

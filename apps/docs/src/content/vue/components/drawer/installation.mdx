@@ -1,0 +1,431 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add drawer -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/drawer.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const drawerVariants = tv({
+  slots: {
+    root: "",
+    trigger:
+      "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2",
+    backdrop:
+      "fixed inset-0 z-50 bg-black/50 dark:bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:pointer-events-none",
+    positioner:
+      "fixed inset-0 z-50 flex data-[state=closed]:pointer-events-none data-[swipe-direction=left]:justify-start data-[swipe-direction=right]:justify-end data-[swipe-direction=up]:items-start data-[swipe-direction=up]:justify-center data-[swipe-direction=down]:items-end data-[swipe-direction=down]:justify-center",
+    content:
+      "relative z-50 flex flex-col w-full max-w-md bg-background shadow-lg p-2 data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe-direction=left]:h-full data-[swipe-direction=right]:h-full data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=left]:data-[state=open]:slide-in-from-left data-[swipe-direction=left]:data-[state=closed]:slide-out-to-left data-[swipe-direction=right]:data-[state=open]:slide-in-from-right data-[swipe-direction=right]:data-[state=closed]:slide-out-to-right data-[swipe-direction=down]:data-[state=open]:slide-in-from-bottom data-[swipe-direction=down]:data-[state=closed]:slide-out-to-bottom data-[swipe-direction=up]:data-[state=open]:slide-in-from-top data-[swipe-direction=up]:data-[state=closed]:slide-out-to-top data-[state=closed]:pointer-events-none",
+    title: "text-lg font-semibold tracking-tight text-left",
+    description: "text-sm text-muted-foreground text-left",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+    grabber:
+      "absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center cursor-grab w-6 h-12 z-10",
+    grabberIndicator: "w-1 h-8 bg-muted-foreground/30 rounded-full",
+  },
+});
+
+export type DrawerVariants = VariantProps<typeof drawerVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/drawer/drawer-backdrop.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DrawerBackdrop as ArkDrawerBackdrop, type DrawerBackdropProps } from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerBackdropProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerBackdrop
+    v-bind="{
+      ...$attrs,
+      class: styles.backdrop({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerBackdrop>
+</template>
+```
+
+`src/components/drawer/drawer-close-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DrawerCloseTrigger as ArkDrawerCloseTrigger,
+  type DrawerCloseTriggerProps,
+} from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerCloseTriggerProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerCloseTrigger
+    v-bind="{
+      ...$attrs,
+      class: styles.closeTrigger({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerCloseTrigger>
+</template>
+```
+
+`src/components/drawer/drawer-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DrawerContent as ArkDrawerContent, type DrawerContentProps } from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerContentProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerContent
+    v-bind="{
+      ...$attrs,
+      class: styles.content({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerContent>
+</template>
+```
+
+`src/components/drawer/drawer-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import { DrawerBase } from "./drawer.base";
+
+defineOptions({ inheritAttrs: false });
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <DrawerBase.Backdrop />
+    <DrawerBase.Positioner>
+      <DrawerBase.Content v-bind="$attrs">
+        <slot />
+        <DrawerBase.CloseTrigger aria-label="Close">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="size-4"
+          >
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </DrawerBase.CloseTrigger>
+      </DrawerBase.Content>
+    </DrawerBase.Positioner>
+  </Teleport>
+</template>
+```
+
+`src/components/drawer/drawer-description.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DrawerDescription as ArkDrawerDescription,
+  type DrawerDescriptionProps,
+} from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerDescriptionProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerDescription
+    v-bind="{
+      ...$attrs,
+      class: styles.description({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerDescription>
+</template>
+```
+
+`src/components/drawer/drawer-grabber-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DrawerGrabberIndicator as ArkDrawerGrabberIndicator,
+  type DrawerGrabberIndicatorProps,
+} from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerGrabberIndicatorProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerGrabberIndicator
+    v-bind="{
+      ...$attrs,
+      class: styles.grabberIndicator({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerGrabberIndicator>
+</template>
+```
+
+`src/components/drawer/drawer-grabber.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DrawerGrabber as ArkDrawerGrabber, type DrawerGrabberProps } from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerGrabberProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerGrabber
+    v-bind="{
+      ...$attrs,
+      class: styles.grabber({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerGrabber>
+</template>
+```
+
+`src/components/drawer/drawer-grabber.vue`:
+
+```vue
+<script setup lang="ts">
+import { DrawerBase } from "./drawer.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <DrawerBase.Grabber v-bind="$attrs">
+    <slot><DrawerBase.GrabberIndicator /></slot>
+  </DrawerBase.Grabber>
+</template>
+```
+
+`src/components/drawer/drawer-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  DrawerPositioner as ArkDrawerPositioner,
+  type DrawerPositionerProps,
+} from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerPositionerProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerPositioner
+    v-bind="{
+      ...$attrs,
+      class: styles.positioner({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerPositioner>
+</template>
+```
+
+`src/components/drawer/drawer-title.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { DrawerTitle as ArkDrawerTitle, type DrawerTitleProps } from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { drawerVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ DrawerTitleProps {}
+defineProps<Props>();
+
+const styles = drawerVariants();
+</script>
+
+<template>
+  <ArkDrawerTitle
+    v-bind="{
+      ...$attrs,
+      class: styles.title({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerTitle>
+</template>
+```
+
+`src/components/drawer/drawer-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { DrawerTrigger as ArkDrawerTrigger } from "@ark-ui/vue/drawer";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/drawer";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkDrawerTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkDrawerTrigger>
+</template>
+```
+
+`src/components/drawer/drawer.base.ts`:
+
+```ts
+// Makes @zag-js/drawer nameable so declaration emit does not hit TS2742.
+import type {} from "@zag-js/drawer";
+import {
+  DrawerRoot,
+  DrawerRootProvider,
+  DrawerContext,
+  DrawerIndent,
+  DrawerIndentBackground,
+  DrawerSwipeArea,
+} from "@ark-ui/vue/drawer";
+import DrawerTrigger from "./drawer-trigger.base.vue";
+import DrawerBackdrop from "./drawer-backdrop.base.vue";
+import DrawerPositioner from "./drawer-positioner.base.vue";
+import DrawerContent from "./drawer-content.base.vue";
+import DrawerCloseTrigger from "./drawer-close-trigger.base.vue";
+import DrawerTitle from "./drawer-title.base.vue";
+import DrawerDescription from "./drawer-description.base.vue";
+import DrawerGrabber from "./drawer-grabber.base.vue";
+import DrawerGrabberIndicator from "./drawer-grabber-indicator.base.vue";
+
+export const DrawerBase = {
+  Root: DrawerRoot,
+  RootProvider: DrawerRootProvider,
+  Trigger: DrawerTrigger,
+  Backdrop: DrawerBackdrop,
+  Positioner: DrawerPositioner,
+  Content: DrawerContent,
+  CloseTrigger: DrawerCloseTrigger,
+  Title: DrawerTitle,
+  Description: DrawerDescription,
+  Grabber: DrawerGrabber,
+  GrabberIndicator: DrawerGrabberIndicator,
+  Context: DrawerContext,
+  Indent: DrawerIndent,
+  IndentBackground: DrawerIndentBackground,
+  SwipeArea: DrawerSwipeArea,
+};
+```
+
+`src/components/drawer/index.ts`:
+
+```ts
+// Makes @zag-js/drawer nameable so declaration emit does not hit TS2742.
+import type {} from "@zag-js/drawer";
+import { DrawerBase } from "./drawer.base";
+
+const Drawer = DrawerBase.Root;
+const DrawerRootProvider = DrawerBase.RootProvider;
+const DrawerTrigger = DrawerBase.Trigger;
+const DrawerTitle = DrawerBase.Title;
+const DrawerDescription = DrawerBase.Description;
+
+export { default as DrawerContent } from "./drawer-content.vue";
+export { default as DrawerGrabber } from "./drawer-grabber.vue";
+export { Drawer, DrawerRootProvider, DrawerTrigger, DrawerTitle, DrawerDescription, DrawerBase };
+export { drawerVariants, type DrawerVariants } from "../recipes/drawer";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/vue/components/button).

@@ -9,7 +9,17 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-export const SUPPORTED_FRAMEWORKS = ["solid", "react"] as const;
+export const SUPPORTED_FRAMEWORKS = ["solid", "react", "vue"] as const;
+
+/** Source file extensions copied from each framework package into the CLI templates. */
+const SOURCE_EXTENSIONS: Record<DocsFramework, string[]> = {
+  solid: [".tsx"],
+  react: [".tsx"],
+  vue: [".vue", ".ts"],
+};
+
+/** Barrel entry file name inside a component directory. */
+const INDEX_FILES = new Set(["index.tsx", "index.ts"]);
 export type DocsFramework = (typeof SUPPORTED_FRAMEWORKS)[number];
 
 export const PROJECT_ROOT = resolve(__dirname, "../../../..");
@@ -87,11 +97,12 @@ export function getComponentSourceFiles(
   }
 
   const entries = readdirSync(dirPath, { withFileTypes: true });
+  const extensions = SOURCE_EXTENSIONS[framework];
   const tsxFiles = entries
-    .filter((e) => e.isFile() && e.name.endsWith(".tsx"))
+    .filter((e) => e.isFile() && extensions.some((ext) => e.name.endsWith(ext)))
     .sort((a, b) => {
-      if (a.name === "index.tsx") return 1;
-      if (b.name === "index.tsx") return -1;
+      if (INDEX_FILES.has(a.name)) return 1;
+      if (INDEX_FILES.has(b.name)) return -1;
       return a.name.localeCompare(b.name);
     });
 
@@ -130,9 +141,9 @@ export function generateInstallationContent(
   sections.push("Run the following command to add the component to your project:\n");
   sections.push("```bash");
   sections.push(
-    framework === "react"
-      ? `npx @ark-preset/cli@latest add ${component} -f react`
-      : `npx @ark-preset/cli@latest add ${component}`,
+    framework === "solid"
+      ? `npx @ark-preset/cli@latest add ${component}`
+      : `npx @ark-preset/cli@latest add ${component} -f ${framework}`,
   );
   sections.push("```\n");
 
@@ -151,8 +162,8 @@ export function generateInstallationContent(
     sections.push("```\n");
   } else if (componentFiles.length > 1) {
     const hasBaseAndIndex =
-      componentFiles.some((f) => f.label.endsWith(".base.tsx")) &&
-      componentFiles.some((f) => f.label.endsWith("index.tsx"));
+      componentFiles.some((f) => /\.base\.(tsx|vue|ts)$/.test(f.label)) &&
+      componentFiles.some((f) => /\/index\.(tsx|ts)$/.test(f.label));
 
     if (hasBaseAndIndex) {
       sections.push("Create the component directory and files.\n");

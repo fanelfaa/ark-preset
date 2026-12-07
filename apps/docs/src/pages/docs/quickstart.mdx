@@ -8,9 +8,9 @@ import Layout from '../../layouts/Layout.astro';
 
 # Quickstart
 
-Get started using `@ark-preset/solid` or `@ark-preset/react` components in your own project. This is a copy-paste component library — use the CLI (`@ark-preset/cli`) or copy component code directly from the sidebar.
+Get started using `@ark-preset/solid`, `@ark-preset/react` or `@ark-preset/vue` components in your own project. This is a copy-paste component library — use the CLI (`@ark-preset/cli`) or copy component code directly from the sidebar.
 
-> **Framework support:** Solid.js and React 19+ (46 components each) are supported. Use the framework selector in the header or pass `-f react` / `-f solid` to `npx @ark-preset/cli add`.
+> **Framework support:** Solid.js, React 19+ and Vue 3.5+ are supported. Use the framework selector in the header or pass `-f solid` / `-f react` / `-f vue` to `npx @ark-preset/cli add`. Vue uses single-file components and is tested with plain Vue + Vite (Nuxt is not tested yet).
 
 ## Prerequisites
 
@@ -28,6 +28,9 @@ npm install @ark-ui/solid solid-js
 
 # React 19+
 npm install @ark-ui/react react react-dom
+
+# Vue 3.5+
+npm install @ark-ui/vue vue
 ```
 
 Optionally install the animation plugin (used by toast, dialog, and other components):
@@ -168,14 +171,17 @@ npx @ark-preset/cli@latest add button
 
 # React
 npx @ark-preset/cli@latest add button -f react
+
+# Vue
+npx @ark-preset/cli@latest add button -f vue
 ```
 
-The CLI copies the recipe to `src/components/recipes/button.ts` and the component to `src/components/button/`. To copy by hand instead, open the Button page ([Solid](/solid/components/button) or [React](/react/components/button)) and follow its Manual installation steps.
+The CLI copies the recipe to `src/components/recipes/button.ts` and the component to `src/components/button/`. To copy by hand instead, open the Button page ([Solid](/solid/components/button), [React](/react/components/button) or [Vue](/vue/components/button)) and follow its Manual installation steps.
 
 ## Next steps
 
-- Browse the component library for [Solid](/solid/components/button) or [React](/react/components/button)
-- Integrate with forms using [TanStack Form](/solid/integrations/form) ([React](/react/integrations/form))
+- Browse the component library for [Solid](/solid/components/button), [React](/react/components/button) or [Vue](/vue/components/button)
+- Integrate with forms using [TanStack Form](/solid/integrations/form) ([React](/react/integrations/form); not available for Vue yet)
 - Check the [Ark UI documentation](https://ark-ui.com/docs/guides/composition) for composability patterns
 
 </Layout>

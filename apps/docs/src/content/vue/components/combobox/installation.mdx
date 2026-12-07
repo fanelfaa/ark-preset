@@ -1,0 +1,606 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add combobox -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/combobox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const comboboxVariants = tv({
+  slots: {
+    root: "grid gap-1.5 w-full group/combobox",
+    control:
+      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-2.5 py-1 text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 group-data-[error]/combobox:border-destructive group-data-[error]/combobox:focus-within:ring-destructive",
+    input:
+      "flex flex-1 items-center justify-start bg-transparent text-base md:text-sm placeholder:text-muted-foreground outline-none disabled:cursor-not-allowed disabled:opacity-50",
+    trigger:
+      "flex size-4 items-center justify-center text-muted-foreground [&[data-state=open]>svg]:rotate-180",
+    clearTrigger:
+      "flex size-4 items-center justify-center text-muted-foreground hover:text-foreground",
+    positioner: "z-50",
+    content:
+      "z-50 min-w-[8rem] rounded-md border border-border bg-background p-1 shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+    list: "space-y-1",
+    item: "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+    itemText: "flex-1",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+    empty: "py-2 text-center text-sm text-muted-foreground",
+  },
+});
+
+export type ComboboxVariants = VariantProps<typeof comboboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/combobox/combobox-clear-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxClearTrigger as ArkComboboxClearTrigger,
+  type ComboboxClearTriggerProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxClearTriggerProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxClearTrigger
+    v-bind="{ ...$attrs, class: styles.clearTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxClearTrigger>
+</template>
+```
+
+`src/components/combobox/combobox-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxContent as ArkComboboxContent,
+  type ComboboxContentProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxContentProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxContent
+    v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxContent>
+</template>
+```
+
+`src/components/combobox/combobox-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import { ScrollArea } from "../scroll-area";
+import { ComboboxBase } from "./combobox.base";
+
+defineOptions({ inheritAttrs: false });
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <ComboboxBase.Positioner>
+      <ComboboxBase.Content v-bind="$attrs">
+        <ComboboxBase.List>
+          <ScrollArea class="max-h-60" orientation="vertical">
+            <slot />
+          </ScrollArea>
+        </ComboboxBase.List>
+      </ComboboxBase.Content>
+    </ComboboxBase.Positioner>
+  </Teleport>
+</template>
+```
+
+`src/components/combobox/combobox-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxControl as ArkComboboxControl,
+  type ComboboxControlProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxControlProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxControl>
+</template>
+```
+
+`src/components/combobox/combobox-empty.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxEmpty as ArkComboboxEmpty, type ComboboxEmptyProps } from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxEmptyProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxEmpty
+    v-bind="{ ...$attrs, class: styles.empty({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxEmpty>
+</template>
+```
+
+`src/components/combobox/combobox-input-trigger.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxBase } from "./combobox.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  clearable: { type: Boolean, default: false },
+});
+</script>
+
+<template>
+  <ComboboxBase.Control :class="$attrs.class">
+    <ComboboxBase.Input v-bind="{ ...$attrs, class: undefined }" />
+    <ComboboxBase.ClearTrigger v-if="clearable">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </ComboboxBase.ClearTrigger>
+    <ComboboxBase.Trigger>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </ComboboxBase.Trigger>
+  </ComboboxBase.Control>
+</template>
+```
+
+`src/components/combobox/combobox-input.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxInput as ArkComboboxInput, type ComboboxInputProps } from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxInputProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxInput
+    v-bind="{ ...$attrs, class: styles.input({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxInput>
+</template>
+```
+
+`src/components/combobox/combobox-item-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxItemIndicator as ArkComboboxItemIndicator,
+  type ComboboxItemIndicatorProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxItemIndicatorProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxItemIndicator
+    v-bind="{ ...$attrs, class: styles.itemIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxItemIndicator>
+</template>
+```
+
+`src/components/combobox/combobox-item-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxItemText as ArkComboboxItemText,
+  type ComboboxItemTextProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxItemTextProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxItemText
+    v-bind="{ ...$attrs, class: styles.itemText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxItemText>
+</template>
+```
+
+`src/components/combobox/combobox-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxItem as ArkComboboxItem } from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ item: unknown }>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxItem
+    :item="item"
+    v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxItem>
+</template>
+```
+
+`src/components/combobox/combobox-item.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxBase } from "./combobox.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ item: unknown }>();
+</script>
+
+<template>
+  <ComboboxBase.Item :item="item" v-bind="$attrs">
+    <ComboboxBase.ItemText><slot /></ComboboxBase.ItemText>
+    <ComboboxBase.ItemIndicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </ComboboxBase.ItemIndicator>
+  </ComboboxBase.Item>
+</template>
+```
+
+`src/components/combobox/combobox-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxLabel as ArkComboboxLabel } from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ error?: boolean }>();
+</script>
+
+<template>
+  <ArkComboboxLabel
+    v-bind="{ ...$attrs, class: labelVariants({ error, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxLabel>
+</template>
+```
+
+`src/components/combobox/combobox-list.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ComboboxList as ArkComboboxList, type ComboboxListProps } from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxListProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxList
+    v-bind="{ ...$attrs, class: styles.list({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxList>
+</template>
+```
+
+`src/components/combobox/combobox-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxPositioner as ArkComboboxPositioner,
+  type ComboboxPositionerProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxPositionerProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxPositioner
+    v-bind="{ ...$attrs, class: styles.positioner({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxPositioner>
+</template>
+```
+
+`src/components/combobox/combobox-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ComboboxRootProvider as ArkComboboxRootProvider,
+  type ComboboxRootProviderProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<ComboboxRootProviderProps<any>["value"]>,
+    required: true,
+  },
+});
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxRootProvider>
+</template>
+```
+
+`src/components/combobox/combobox-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { ComboboxRoot as ArkComboboxRoot, type ComboboxRootProps } from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  error: { type: Boolean, default: false },
+  collection: {
+    type: Object as PropType<ComboboxRootProps<any>["collection"]>,
+    required: true,
+  },
+});
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxRoot
+    :collection="collection"
+    :data-error="error ? '' : undefined"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxRoot>
+</template>
+```
+
+`src/components/combobox/combobox-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ComboboxTrigger as ArkComboboxTrigger,
+  type ComboboxTriggerProps,
+} from "@ark-ui/vue/combobox";
+import type { ClassValue } from "tailwind-variants";
+import { comboboxVariants } from "../recipes/combobox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ComboboxTriggerProps {}
+defineProps<Props>();
+
+const styles = comboboxVariants();
+</script>
+
+<template>
+  <ArkComboboxTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkComboboxTrigger>
+</template>
+```
+
+`src/components/combobox/combobox.base.ts`:
+
+```ts
+import { ComboboxItemGroup, ComboboxItemGroupLabel } from "@ark-ui/vue/combobox";
+import ComboboxRoot from "./combobox-root.base.vue";
+import ComboboxRootProvider from "./combobox-root-provider.base.vue";
+import ComboboxLabel from "./combobox-label.base.vue";
+import ComboboxInput from "./combobox-input.base.vue";
+import ComboboxTrigger from "./combobox-trigger.base.vue";
+import ComboboxPositioner from "./combobox-positioner.base.vue";
+import ComboboxList from "./combobox-list.base.vue";
+import ComboboxItem from "./combobox-item.base.vue";
+import ComboboxItemText from "./combobox-item-text.base.vue";
+import ComboboxItemIndicator from "./combobox-item-indicator.base.vue";
+import ComboboxEmpty from "./combobox-empty.base.vue";
+import ComboboxControl from "./combobox-control.base.vue";
+import ComboboxClearTrigger from "./combobox-clear-trigger.base.vue";
+import ComboboxContent from "./combobox-content.base.vue";
+
+export const ComboboxBase = {
+  Root: ComboboxRoot,
+  RootProvider: ComboboxRootProvider,
+  Label: ComboboxLabel,
+  Input: ComboboxInput,
+  Trigger: ComboboxTrigger,
+  Positioner: ComboboxPositioner,
+  List: ComboboxList,
+  Item: ComboboxItem,
+  ItemText: ComboboxItemText,
+  ItemIndicator: ComboboxItemIndicator,
+  Empty: ComboboxEmpty,
+  Control: ComboboxControl,
+  ClearTrigger: ComboboxClearTrigger,
+  Content: ComboboxContent,
+  ItemGroup: ComboboxItemGroup,
+  ItemGroupLabel: ComboboxItemGroupLabel,
+};
+```
+
+`src/components/combobox/index.ts`:
+
+```ts
+import { ComboboxBase } from "./combobox.base";
+
+const Combobox = ComboboxBase.Root;
+const ComboboxLabel = ComboboxBase.Label;
+const ComboboxRootProvider = ComboboxBase.RootProvider;
+
+export { default as ComboboxInputTrigger } from "./combobox-input-trigger.vue";
+export { default as ComboboxContent } from "./combobox-content.vue";
+export { default as ComboboxItem } from "./combobox-item.vue";
+export { Combobox, ComboboxLabel, ComboboxRootProvider, ComboboxBase };
+export { comboboxVariants, type ComboboxVariants } from "../recipes/combobox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [scroll-area](/vue/components/scroll-area).

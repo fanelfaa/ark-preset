@@ -1,0 +1,34 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import InputBasicDemo from '@vue-demos/input-demo/InputBasicDemo.vue';
+import InputBasicDemoCode from '@vue-demos/input-demo/InputBasicDemo.vue?code';
+import InputDescriptionDemo from '@vue-demos/input-demo/InputDescriptionDemo.vue';
+import InputDescriptionDemoCode from '@vue-demos/input-demo/InputDescriptionDemo.vue?code';
+import InputErrorDemo from '@vue-demos/input-demo/InputErrorDemo.vue';
+import InputErrorDemoCode from '@vue-demos/input-demo/InputErrorDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic text input field.
+
+<ComponentPreview lang="vue" code={InputBasicDemoCode}>
+  <InputBasicDemo client:load />
+</ComponentPreview>
+
+### With Description
+
+Add a helper description below the input using the `description` prop.
+
+<ComponentPreview lang="vue" code={InputDescriptionDemoCode}>
+  <InputDescriptionDemo client:load />
+</ComponentPreview>
+
+### With Error State
+
+Display an error message below the input using the `error` prop.
+
+<ComponentPreview lang="vue" code={InputErrorDemoCode}>
+  <InputErrorDemo client:load />
+</ComponentPreview>

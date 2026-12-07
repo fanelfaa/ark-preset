@@ -1,0 +1,42 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import BadgeBasicDemo from '@vue-demos/badge-demo/BadgeBasicDemo.vue';
+import BadgeBasicDemoCode from '@vue-demos/badge-demo/BadgeBasicDemo.vue?code';
+import BadgeVariantsDemo from '@vue-demos/badge-demo/BadgeVariantsDemo.vue';
+import BadgeVariantsDemoCode from '@vue-demos/badge-demo/BadgeVariantsDemo.vue?code';
+import BadgeCustomSizeDemo from '@vue-demos/badge-demo/BadgeCustomSizeDemo.vue';
+import BadgeCustomSizeDemoCode from '@vue-demos/badge-demo/BadgeCustomSizeDemo.vue?code';
+import BadgeLinkDemo from '@vue-demos/badge-demo/BadgeLinkDemo.vue';
+import BadgeLinkDemoCode from '@vue-demos/badge-demo/BadgeLinkDemo.vue?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={BadgeBasicDemoCode}>
+  <BadgeBasicDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview lang="vue" code={BadgeVariantsDemoCode}>
+  <BadgeVariantsDemo client:load />
+</ComponentPreview>
+
+### Custom Size
+
+You can override styles using the `class` attribute.
+
+<ComponentPreview lang="vue" code={BadgeCustomSizeDemoCode}>
+  <BadgeCustomSizeDemo client:load />
+</ComponentPreview>
+
+### Link
+
+Use `as-child` to wrap a different element, like a link, with the badge styling.
+
+<ComponentPreview lang="vue" code={BadgeLinkDemoCode}>
+  <BadgeLinkDemo client:load />
+</ComponentPreview>
+

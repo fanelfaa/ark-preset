@@ -32,7 +32,7 @@ const quickLinks = [
       <h1 class="mb-4 text-5xl font-bold tracking-tight">UI Component Library</h1>
       <Paragraph>
         A comprehensive collection of accessible, composable UI primitives built with{" "}
-        <TextInlineCode>Ark UI</TextInlineCode> for <TextInlineCode>Solid.js</TextInlineCode> and <TextInlineCode>React</TextInlineCode>. Ready to use, fully
+        <TextInlineCode>Ark UI</TextInlineCode> for <TextInlineCode>Solid.js</TextInlineCode>, <TextInlineCode>React</TextInlineCode> and <TextInlineCode>Vue</TextInlineCode>. Ready to use, fully
         typed, and styled with Tailwind CSS.
       </Paragraph>
       <div class="mt-8 flex items-center justify-center gap-4">
@@ -52,7 +52,7 @@ const quickLinks = [
     <section class="mb-16 text-center">
       <Heading level={2}>Quick Start</Heading>
       <Paragraph class="mb-6">
-        Follow the step-by-step guide to add <TextInlineCode>@ark-preset/solid</TextInlineCode> or <TextInlineCode>@ark-preset/react</TextInlineCode> to your
+        Follow the step-by-step guide to add <TextInlineCode>@ark-preset/solid</TextInlineCode>, <TextInlineCode>@ark-preset/react</TextInlineCode> or <TextInlineCode>@ark-preset/vue</TextInlineCode> to your
         project.
       </Paragraph>
       <a href="/docs/quickstart" class={buttonVariants({ size: "lg" })}>
@@ -105,9 +105,9 @@ const quickLinks = [
   // Home links default to Solid; follow the framework the visitor last picked.
   try {
     var fw = localStorage.getItem("ui-framework");
-    if (fw === "react") {
+    if (fw === "react" || fw === "vue") {
       document.querySelectorAll('a[href^="/solid/"]').forEach(function (a) {
-        a.setAttribute("href", a.getAttribute("href").replace("/solid/", "/react/"));
+        a.setAttribute("href", a.getAttribute("href").replace("/solid/", "/" + fw + "/"));
       });
     }
   } catch {}

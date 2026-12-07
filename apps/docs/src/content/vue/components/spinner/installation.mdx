@@ -1,0 +1,77 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add spinner -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/spinner.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const spinnerVariants = tv({
+  base: "inline-block animate-spin text-muted-foreground shrink-0",
+  variants: {
+    size: {
+      sm: "size-4",
+      md: "size-5",
+      lg: "size-6",
+      xl: "size-8",
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export type SpinnerVariants = VariantProps<typeof spinnerVariants>;
+```
+
+Create the component file at `src/components/spinner/spinner.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { spinnerVariants, type SpinnerVariants } from "../recipes/spinner";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  size: { type: String as PropType<SpinnerVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ark.span
+    role="status"
+    aria-label="Loading"
+    v-bind="{ ...$attrs, class: spinnerVariants({ size, class: $attrs.class as ClassValue }) }"
+  >
+    <svg class="block size-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+      <path
+        class="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+      />
+    </svg>
+  </ark.span>
+</template>
+```
+
+Create the component file at `src/components/spinner/index.ts`:
+
+```ts
+export { default as Spinner } from "./spinner.vue";
+export { spinnerVariants, type SpinnerVariants } from "../recipes/spinner";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

@@ -1,0 +1,211 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add breadcrumb -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/breadcrumb.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const breadcrumbVariants = tv({
+  slots: {
+    list: "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
+    item: "inline-flex items-center gap-1.5",
+    link: "transition-colors hover:text-foreground",
+    page: "font-normal text-foreground",
+    separator: "[&>svg]:size-3.5",
+    ellipsis: "flex size-9 items-center justify-center",
+  },
+});
+
+export type BreadcrumbVariants = VariantProps<typeof breadcrumbVariants>;
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-ellipsis.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = breadcrumbVariants();
+</script>
+
+<template>
+  <ark.span v-bind="{ ...$attrs, class: styles.ellipsis({ class: $attrs.class as ClassValue }) }">
+    <slot>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </svg>
+    </slot>
+  </ark.span>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-item.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = breadcrumbVariants();
+</script>
+
+<template>
+  <ark.li v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.li>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-link.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = breadcrumbVariants();
+</script>
+
+<template>
+  <ark.a v-bind="{ ...$attrs, class: styles.link({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.a>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-list.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = breadcrumbVariants();
+</script>
+
+<template>
+  <ark.ol v-bind="{ ...$attrs, class: styles.list({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.ol>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-page.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = breadcrumbVariants();
+</script>
+
+<template>
+  <ark.span v-bind="{ ...$attrs, class: styles.page({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.span>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-separator.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = breadcrumbVariants();
+</script>
+
+<template>
+  <ark.li v-bind="{ ...$attrs, class: styles.separator({ class: $attrs.class as ClassValue }) }">
+    <slot>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </slot>
+  </ark.li>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb.vue`:
+
+```vue
+<script setup lang="ts">
+import { ark } from "@ark-ui/vue/factory";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <ark.nav aria-label="breadcrumb" v-bind="$attrs">
+    <slot />
+  </ark.nav>
+</template>
+```
+
+Create the component file at `src/components/breadcrumb/index.ts`:
+
+```ts
+export { default as Breadcrumb } from "./breadcrumb.vue";
+export { default as BreadcrumbList } from "./breadcrumb-list.vue";
+export { default as BreadcrumbItem } from "./breadcrumb-item.vue";
+export { default as BreadcrumbLink } from "./breadcrumb-link.vue";
+export { default as BreadcrumbPage } from "./breadcrumb-page.vue";
+export { default as BreadcrumbSeparator } from "./breadcrumb-separator.vue";
+export { default as BreadcrumbEllipsis } from "./breadcrumb-ellipsis.vue";
+export { breadcrumbVariants, type BreadcrumbVariants } from "../recipes/breadcrumb";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

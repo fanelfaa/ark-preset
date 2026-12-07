@@ -1,0 +1,72 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AccordionBasicDemo from "@vue-demos/accordion-demo/AccordionBasicDemo.vue";
+import AccordionBasicDemoCode from "@vue-demos/accordion-demo/AccordionBasicDemo.vue?code";
+import AccordionMultipleItemsDemo from "@vue-demos/accordion-demo/AccordionMultipleItemsDemo.vue";
+import AccordionMultipleItemsDemoCode from "@vue-demos/accordion-demo/AccordionMultipleItemsDemo.vue?code";
+import AccordionMultipleDemo from "@vue-demos/accordion-demo/AccordionMultipleDemo.vue";
+import AccordionMultipleDemoCode from "@vue-demos/accordion-demo/AccordionMultipleDemo.vue?code";
+import AccordionControlledDemo from "@vue-demos/accordion-demo/AccordionControlledDemo.vue";
+import AccordionControlledDemoCode from "@vue-demos/accordion-demo/AccordionControlledDemo.vue?code";
+import AccordionRootProviderDemo from "@vue-demos/accordion-demo/AccordionRootProviderDemo.vue";
+import AccordionRootProviderDemoCode from "@vue-demos/accordion-demo/AccordionRootProviderDemo.vue?code";
+import AccordionDisabledDemo from "@vue-demos/accordion-demo/AccordionDisabledDemo.vue";
+import AccordionDisabledDemoCode from "@vue-demos/accordion-demo/AccordionDisabledDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={AccordionBasicDemoCode}>
+  <AccordionBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Items
+
+An accordion with multiple collapsible items.
+
+<ComponentPreview lang="vue" code={AccordionMultipleItemsDemoCode}>
+  <AccordionMultipleItemsDemo client:load />
+</ComponentPreview>
+
+### Multiple
+
+Use the `multiple` prop to allow more than one item to be expanded at the same time.
+
+<ComponentPreview lang="vue" code={AccordionMultipleDemoCode}>
+  <AccordionMultipleDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Control the expanded state programmatically using `v-model`.
+
+<ComponentPreview lang="vue" code={AccordionControlledDemoCode}>
+  <AccordionControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Disable individual items or the entire accordion.
+
+<ComponentPreview lang="vue" code={AccordionDisabledDemoCode}>
+  <AccordionDisabledDemo client:load />
+</ComponentPreview>
+
+To disable all items at once, pass `disabled` to the `{"<Accordion>"}` root.
+
+## Advanced Usage
+
+### Root Provider
+
+Use `AccordionRootProvider` when you need to access the accordion state outside of the accordion tree. This pattern uses the `useAccordion` hook from Ark UI to create a shared context that both the accordion and external elements can reference.
+
+<ComponentPreview lang="vue" code={AccordionRootProviderDemoCode}>
+  <AccordionRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Accordion` (Root)** — manages its own state internally. Use for simple, self-contained accordions.
+- **`AccordionRootProvider`** — accepts a pre-created accordion context via `useAccordion`. Use when you need to read or control the accordion state from outside the component tree.
+

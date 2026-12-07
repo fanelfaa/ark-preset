@@ -1,0 +1,72 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import HoverCardBasicDemo from "@vue-demos/hover-card-demo/HoverCardBasicDemo.vue";
+import HoverCardBasicDemoCode from "@vue-demos/hover-card-demo/HoverCardBasicDemo.vue?code";
+import HoverCardControlledDemo from "@vue-demos/hover-card-demo/HoverCardControlledDemo.vue";
+import HoverCardControlledDemoCode from "@vue-demos/hover-card-demo/HoverCardControlledDemo.vue?code";
+import HoverCardDelayDemo from "@vue-demos/hover-card-demo/HoverCardDelayDemo.vue";
+import HoverCardDelayDemoCode from "@vue-demos/hover-card-demo/HoverCardDelayDemo.vue?code";
+import HoverCardPositioningDemo from "@vue-demos/hover-card-demo/HoverCardPositioningDemo.vue";
+import HoverCardPositioningDemoCode from "@vue-demos/hover-card-demo/HoverCardPositioningDemo.vue?code";
+import HoverCardRootProviderDemo from "@vue-demos/hover-card-demo/HoverCardRootProviderDemo.vue";
+import HoverCardRootProviderDemoCode from "@vue-demos/hover-card-demo/HoverCardRootProviderDemo.vue?code";
+import HoverCardArrowDemo from "@vue-demos/hover-card-demo/HoverCardArrowDemo.vue";
+import HoverCardArrowDemoCode from "@vue-demos/hover-card-demo/HoverCardArrowDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+A basic hover card that displays preview content on hover.
+
+<ComponentPreview lang="vue" code={HoverCardBasicDemoCode}>
+  <HoverCardBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Open State
+
+Use `v-model:open` to control the hover card visibility externally.
+
+<ComponentPreview lang="vue" code={HoverCardControlledDemoCode}>
+  <HoverCardControlledDemo client:load />
+</ComponentPreview>
+
+### Custom Delay
+
+Adjust the hover open and close delays using `openDelay` and `closeDelay`.
+
+<ComponentPreview lang="vue" code={HoverCardDelayDemoCode}>
+  <HoverCardDelayDemo client:load />
+</ComponentPreview>
+
+### Custom Positioning
+
+Position the hover card at different sides using the `positioning` prop.
+
+<ComponentPreview lang="vue" code={HoverCardPositioningDemoCode}>
+  <HoverCardPositioningDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite `HoverCard` does not provide enough control, import the raw primitive parts via `HoverCardBase`:
+
+```ts
+import { HoverCardBase } from "@ark-preset/vue";
+```
+
+### Root Provider
+
+For machine-controlled usage with `useHoverCard` and `HoverCardBase.RootProvider`.
+
+<ComponentPreview lang="vue" code={HoverCardRootProviderDemoCode}>
+  <HoverCardRootProviderDemo client:load />
+</ComponentPreview>
+
+### Custom Arrow
+
+For custom arrow styling or positioning, compose the parts manually using `HoverCardBase`.
+
+<ComponentPreview lang="vue" code={HoverCardArrowDemoCode}>
+  <HoverCardArrowDemo client:load />
+</ComponentPreview>

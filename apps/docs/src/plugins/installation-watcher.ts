@@ -53,7 +53,7 @@ export function installationWatcherPlugin(): Plugin {
           if (file.includes(prefix)) {
             const match = file.match(new RegExp(`packages/${fw}/src/([^/]+)`));
             if (match) {
-              componentName = match[1].replace(/\.tsx$/, "");
+              componentName = match[1].replace(/\.(tsx|vue|ts)$/, "");
               frameworksToUpdate.push(fw);
             }
           }

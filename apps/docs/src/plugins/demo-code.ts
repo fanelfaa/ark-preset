@@ -22,6 +22,7 @@ import type { Plugin } from "vite";
 import { readFileSync } from "node:fs";
 
 const CODE_QUERY = "?code";
+const VIRTUAL_PREFIX = "\0demo-code:";
 
 /** Rewrite the raw demo source for display inside a code block. */
 export function rewriteDemoSource(source: string): string {
@@ -30,8 +31,8 @@ export function rewriteDemoSource(source: string): string {
   // Strip per-file React JSX pragma needed for dual-framework docs tsconfig
   out = out.replace(/^\/\*\*\s*@jsxImportSource\s+[^*]+\*\/\s*\n?/gm, "");
 
-  // `@ark-preset/solid` or `@ark-preset/react` → `~/components/ui`
-  out = out.replace(/from\s+["']@ark-preset\/(solid|react)["']/g, `from "~/components/ui"`);
+  // `@ark-preset/solid`, `@ark-preset/react` or `@ark-preset/vue` → `~/components/ui`
+  out = out.replace(/from\s+["']@ark-preset\/(solid|react|vue)["']/g, `from "~/components/ui"`);
 
   // `@ark-preset/core` → `~/components/ui/recipes`
   out = out.replace(/from\s+["']@ark-preset\/core["']/g, `from "~/components/ui/recipes"`);
@@ -43,9 +44,19 @@ export function demoCodePlugin(): Plugin {
   return {
     name: "demo-code",
     enforce: "pre",
+    // Resolve `X?code` to a virtual module so framework plugins (e.g. plugin-vue for
+    // `.vue` files) never try to compile the exported source string.
+    async resolveId(source, importer, options) {
+      if (!source.endsWith(CODE_QUERY)) return null;
+      const resolved = await this.resolve(source.slice(0, -CODE_QUERY.length), importer, {
+        ...options,
+        skipSelf: true,
+      });
+      return resolved ? `${VIRTUAL_PREFIX}${resolved.id}` : null;
+    },
     load(id) {
-      if (!id.includes(CODE_QUERY)) return null;
-      const filePath = id.split(CODE_QUERY)[0];
+      if (!id.startsWith(VIRTUAL_PREFIX)) return null;
+      const filePath = id.slice(VIRTUAL_PREFIX.length);
       try {
         const source = readFileSync(filePath, "utf-8");
         // Re-extract on demo file changes in dev

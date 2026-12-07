@@ -1,0 +1,91 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import TagsInputBasicDemo from '@vue-demos/tags-input-demo/TagsInputBasicDemo.vue';
+import TagsInputBasicDemoCode from '@vue-demos/tags-input-demo/TagsInputBasicDemo.vue?code';
+import TagsInputControlledDemo from '@vue-demos/tags-input-demo/TagsInputControlledDemo.vue';
+import TagsInputControlledDemoCode from '@vue-demos/tags-input-demo/TagsInputControlledDemo.vue?code';
+import TagsInputDisabledDemo from '@vue-demos/tags-input-demo/TagsInputDisabledDemo.vue';
+import TagsInputDisabledDemoCode from '@vue-demos/tags-input-demo/TagsInputDisabledDemo.vue?code';
+import TagsInputInvalidDemo from '@vue-demos/tags-input-demo/TagsInputInvalidDemo.vue';
+import TagsInputInvalidDemoCode from '@vue-demos/tags-input-demo/TagsInputInvalidDemo.vue?code';
+import TagsInputRootProviderDemo from '@vue-demos/tags-input-demo/TagsInputRootProviderDemo.vue';
+import TagsInputRootProviderDemoCode from '@vue-demos/tags-input-demo/TagsInputRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={TagsInputBasicDemoCode}>
+  <TagsInputBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Value
+
+Use `v-model` to control the tag values externally:
+
+<ComponentPreview lang="vue" code={TagsInputControlledDemoCode}>
+  <TagsInputControlledDemo  client:load />
+</ComponentPreview>
+
+### Disabled
+
+Use the `disabled` prop to disable the tags input:
+
+<ComponentPreview lang="vue" code={TagsInputDisabledDemoCode}>
+  <TagsInputDisabledDemo  client:load />
+</ComponentPreview>
+
+### Invalid State
+
+Use the `invalid` prop (from Ark UI) to mark the input as invalid:
+
+<ComponentPreview lang="vue" code={TagsInputInvalidDemoCode}>
+  <TagsInputInvalidDemo  client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `TagsInputBase`:
+
+```ts
+import { TagsInputBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the tags input machine, use `useTagsInput` (from `@ark-ui/vue/tags-input`) with `TagsInputBase.RootProvider`:
+
+<ComponentPreview lang="vue" code={TagsInputRootProviderDemoCode}>
+  <TagsInputRootProviderDemo  client:load />
+</ComponentPreview>
+
+### Custom Tag Rendering with TagsInputItem
+
+For custom tag rendering (e.g., custom delete icon), use `TagsInputItem`:
+
+```vue
+<script setup lang="ts">
+import { TagsInputBase, TagsInputItem } from "~/components/ui";
+</script>
+
+<template>
+  <TagsInputBase.Root :default-value="['Vue', 'Solid']">
+    <TagsInputBase.Label>Frameworks</TagsInputBase.Label>
+    <TagsInputBase.Context v-slot="api">
+      <TagsInputBase.Control>
+        <TagsInputItem
+          v-for="(value, index) in api.value"
+          :key="`${index}-${value}`"
+          :index="index"
+          :value="value"
+        >
+          {{ value }}
+        </TagsInputItem>
+        <TagsInputBase.Input />
+      </TagsInputBase.Control>
+    </TagsInputBase.Context>
+    <TagsInputBase.HiddenInput />
+  </TagsInputBase.Root>
+</template>
+```
