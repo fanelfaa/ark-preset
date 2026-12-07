@@ -1,0 +1,673 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add select -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/select.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const selectVariants = tv({
+  slots: {
+    root: "grid gap-1.5 w-full",
+    control:
+      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+    trigger:
+      "flex flex-1 items-center justify-between self-stretch px-2.5 [&[data-state=open]>svg]:rotate-180",
+    valueText: "text-base md:text-sm data-[placeholder-shown]:text-muted-foreground",
+    indicator: "size-4 transition-transform text-muted-foreground",
+    clearTrigger:
+      "size-4 text-muted-foreground hover:text-foreground transition-colors pointer-events-auto",
+    searchInput:
+      "mx-1 mb-1.5 flex h-8 items-center rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring",
+    positioner: "z-50",
+    content:
+      "z-50 min-w-[8rem] w-[var(--reference-width)] rounded-md border border-border bg-background p-1 shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+    item: "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+    itemText: "flex-1",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  },
+  variants: {
+    error: {
+      true: {
+        control: "border-destructive focus-within:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type SelectVariants = VariantProps<typeof selectVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/select/select-clear-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SelectClearTrigger as ArkSelectClearTrigger,
+  type SelectClearTriggerProps,
+} from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectClearTriggerProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectClearTrigger
+    v-bind="{ ...$attrs, class: styles.clearTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectClearTrigger>
+</template>
+```
+
+`src/components/select/select-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SelectContent as ArkSelectContent, type SelectContentProps } from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectContentProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectContent
+    v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectContent>
+</template>
+```
+
+`src/components/select/select-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, onMounted, ref } from "vue";
+import { selectVariants } from "../recipes/select";
+import { ScrollArea } from "../scroll-area";
+import { SelectBase } from "./select.base";
+import { selectSearchableKey } from "./select-context";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = selectVariants();
+const ctx = inject(selectSearchableKey, undefined);
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <SelectBase.Positioner>
+      <SelectBase.Content v-bind="$attrs">
+        <input
+          v-if="ctx?.searchable.value"
+          type="text"
+          :value="ctx.searchValue.value"
+          placeholder="Search..."
+          :class="styles.searchInput()"
+          @input="ctx.onSearch(($event.target as HTMLInputElement).value)"
+          @pointerdown.stop
+        />
+        <ScrollArea class="max-h-60" orientation="vertical">
+          <slot />
+        </ScrollArea>
+      </SelectBase.Content>
+    </SelectBase.Positioner>
+  </Teleport>
+</template>
+```
+
+`src/components/select/select-context.ts`:
+
+```ts
+import type { InjectionKey, Ref } from "vue";
+
+export type SelectSearchable = {
+  searchable: Ref<boolean>;
+  searchValue: Ref<string>;
+  onSearch: (value: string) => void;
+};
+
+export const selectSearchableKey: InjectionKey<SelectSearchable> = Symbol("select-searchable");
+```
+
+`src/components/select/select-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SelectControl as ArkSelectControl, type SelectControlProps } from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectControlProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectControl>
+</template>
+```
+
+`src/components/select/select-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SelectIndicator as ArkSelectIndicator,
+  type SelectIndicatorProps,
+} from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectIndicatorProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectIndicator
+    v-bind="{ ...$attrs, class: styles.indicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectIndicator>
+</template>
+```
+
+`src/components/select/select-item-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SelectItemIndicator as ArkSelectItemIndicator,
+  type SelectItemIndicatorProps,
+} from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectItemIndicatorProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectItemIndicator
+    v-bind="{ ...$attrs, class: styles.itemIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectItemIndicator>
+</template>
+```
+
+`src/components/select/select-item-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SelectItemText as ArkSelectItemText, type SelectItemTextProps } from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectItemTextProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectItemText
+    v-bind="{ ...$attrs, class: styles.itemText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectItemText>
+</template>
+```
+
+`src/components/select/select-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SelectItem as ArkSelectItem } from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ item: unknown }>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectItem
+    :item="item"
+    v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectItem>
+</template>
+```
+
+`src/components/select/select-item.vue`:
+
+```vue
+<script setup lang="ts">
+import { Text, type Slots } from "vue";
+import { SelectBase } from "./select.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ item: unknown }>();
+
+const isText = (slots: Slots) => (slots.default?.() ?? []).every((vnode) => vnode.type === Text);
+</script>
+
+<template>
+  <SelectBase.Item :item="item" v-bind="$attrs">
+    <SelectBase.ItemText v-if="isText($slots)"><slot /></SelectBase.ItemText>
+    <slot v-else />
+    <SelectBase.ItemIndicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </SelectBase.ItemIndicator>
+  </SelectBase.Item>
+</template>
+```
+
+`src/components/select/select-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { SelectLabel as ArkSelectLabel } from "@ark-ui/vue/select";
+import { labelVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ error?: boolean }>();
+</script>
+
+<template>
+  <ArkSelectLabel
+    v-bind="{ ...$attrs, class: labelVariants({ error, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectLabel>
+</template>
+```
+
+`src/components/select/select-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SelectPositioner as ArkSelectPositioner,
+  type SelectPositionerProps,
+} from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectPositionerProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectPositioner
+    v-bind="{ ...$attrs, class: styles.positioner({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectPositioner>
+</template>
+```
+
+`src/components/select/select-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  SelectRootProvider as ArkSelectRootProvider,
+  type SelectRootProviderProps,
+} from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<SelectRootProviderProps<any>["value"]>,
+    required: true,
+  },
+});
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectRootProvider>
+</template>
+```
+
+`src/components/select/select-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import type { PropType } from "vue";
+import { SelectRoot as ArkSelectRoot, type SelectRootProps } from "@ark-ui/vue/select";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  error: { type: Boolean, default: false },
+  collection: {
+    type: Object as PropType<SelectRootProps<any>["collection"]>,
+    required: true,
+  },
+});
+</script>
+
+<template>
+  <ArkSelectRoot
+    :collection="collection"
+    v-bind="{
+      ...$attrs,
+      class: selectVariants({ error: !!error }).root({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <slot />
+  </ArkSelectRoot>
+</template>
+```
+
+`src/components/select/select-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SelectTrigger as ArkSelectTrigger, type SelectTriggerProps } from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectTriggerProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectTrigger>
+</template>
+```
+
+`src/components/select/select-trigger.vue`:
+
+```vue
+<script setup lang="ts">
+import { SelectBase } from "./select.base";
+
+defineOptions({ inheritAttrs: false });
+
+withDefaults(defineProps<{ placeholder?: string; clearable?: boolean }>(), {
+  placeholder: "Select...",
+  clearable: false,
+});
+</script>
+
+<template>
+  <SelectBase.Control :class="$attrs.class">
+    <SelectBase.Trigger v-bind="{ ...$attrs, class: undefined }">
+      <SelectBase.ValueText :placeholder="placeholder" />
+      <SelectBase.Indicator>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-4"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </SelectBase.Indicator>
+    </SelectBase.Trigger>
+    <SelectBase.ClearTrigger v-if="clearable" class="absolute right-13">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </SelectBase.ClearTrigger>
+  </SelectBase.Control>
+</template>
+```
+
+`src/components/select/select-value-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  SelectValueText as ArkSelectValueText,
+  type SelectValueTextProps,
+} from "@ark-ui/vue/select";
+import type { ClassValue } from "tailwind-variants";
+import { selectVariants } from "../recipes/select";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SelectValueTextProps {}
+defineProps<Props>();
+
+const styles = selectVariants();
+</script>
+
+<template>
+  <ArkSelectValueText
+    v-bind="{ ...$attrs, class: styles.valueText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSelectValueText>
+</template>
+```
+
+`src/components/select/select.base.ts`:
+
+```ts
+import {
+  SelectHiddenSelect,
+  SelectItemGroup,
+  SelectItemGroupLabel,
+  SelectList,
+} from "@ark-ui/vue/select";
+import SelectRoot from "./select-root.base.vue";
+import SelectRootProvider from "./select-root-provider.base.vue";
+import SelectLabel from "./select-label.base.vue";
+import SelectTrigger from "./select-trigger.base.vue";
+import SelectValueText from "./select-value-text.base.vue";
+import SelectPositioner from "./select-positioner.base.vue";
+import SelectItem from "./select-item.base.vue";
+import SelectItemText from "./select-item-text.base.vue";
+import SelectItemIndicator from "./select-item-indicator.base.vue";
+import SelectControl from "./select-control.base.vue";
+import SelectIndicator from "./select-indicator.base.vue";
+import SelectContent from "./select-content.base.vue";
+import SelectClearTrigger from "./select-clear-trigger.base.vue";
+
+export const SelectBase = {
+  Root: SelectRoot,
+  RootProvider: SelectRootProvider,
+  Label: SelectLabel,
+  Trigger: SelectTrigger,
+  ValueText: SelectValueText,
+  Positioner: SelectPositioner,
+  Item: SelectItem,
+  ItemText: SelectItemText,
+  ItemIndicator: SelectItemIndicator,
+  Control: SelectControl,
+  Indicator: SelectIndicator,
+  Content: SelectContent,
+  ClearTrigger: SelectClearTrigger,
+  HiddenSelect: SelectHiddenSelect,
+  ItemGroup: SelectItemGroup,
+  ItemGroupLabel: SelectItemGroupLabel,
+  List: SelectList,
+};
+```
+
+`src/components/select/select.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, ref, toRef, type PropType } from "vue";
+import type { SelectRootProps } from "@ark-ui/vue/select";
+import { SelectBase } from "./select.base";
+import { selectSearchableKey } from "./select-context";
+
+const props = defineProps({
+  collection: {
+    type: Object as PropType<SelectRootProps<{ label: string; value: string }>["collection"]>,
+    required: true,
+  },
+  error: { type: Boolean, default: false },
+  searchable: { type: Boolean, default: false },
+  positioning: {
+    type: Object as PropType<SelectRootProps<{ label: string; value: string }>["positioning"]>,
+    default: undefined,
+  },
+});
+
+const emit = defineEmits<{ search: [value: string] }>();
+
+const searchValue = ref("");
+
+function onSearch(value: string) {
+  searchValue.value = value;
+  emit("search", value);
+}
+
+function onOpenChange(details: { open: boolean }) {
+  if (details.open && props.searchable) onSearch("");
+}
+
+provide(selectSearchableKey, { searchable: toRef(props, "searchable"), searchValue, onSearch });
+</script>
+
+<template>
+  <SelectBase.Root
+    :collection="collection"
+    :error="error"
+    :positioning="{ placement: 'bottom', sameWidth: true, ...positioning }"
+    @open-change="onOpenChange"
+  >
+    <slot />
+  </SelectBase.Root>
+</template>
+```
+
+`src/components/select/index.ts`:
+
+```ts
+import { SelectBase } from "./select.base";
+
+const SelectLabel = SelectBase.Label;
+const SelectRootProvider = SelectBase.RootProvider;
+
+export { default as Select } from "./select.vue";
+export { default as SelectTrigger } from "./select-trigger.vue";
+export { default as SelectContent } from "./select-content.vue";
+export { default as SelectItem } from "./select-item.vue";
+export { SelectLabel, SelectRootProvider, SelectBase };
+export { selectVariants, type SelectVariants } from "../recipes/select";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [scroll-area](/vue/components/scroll-area).

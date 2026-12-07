@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AvatarBasicDemo from "@vue-demos/avatar-demo/AvatarBasicDemo.vue";
+import AvatarBasicDemoCode from "@vue-demos/avatar-demo/AvatarBasicDemo.vue?code";
+import AvatarFallbackDemo from "@vue-demos/avatar-demo/AvatarFallbackDemo.vue";
+import AvatarFallbackDemoCode from "@vue-demos/avatar-demo/AvatarFallbackDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={AvatarBasicDemoCode}>
+  <AvatarBasicDemo client:load />
+</ComponentPreview>
+
+### With Fallback Only
+
+When no image is provided or the image fails to load, the fallback is shown:
+
+<ComponentPreview lang="vue" code={AvatarFallbackDemoCode}>
+  <AvatarFallbackDemo client:load />
+</ComponentPreview>

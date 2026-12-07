@@ -1,0 +1,22 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SeparatorBasicDemo from '@vue-demos/separator-demo/SeparatorBasicDemo.vue';
+import SeparatorBasicDemoCode from '@vue-demos/separator-demo/SeparatorBasicDemo.vue?code';
+import SeparatorVerticalDemo from '@vue-demos/separator-demo/SeparatorVerticalDemo.vue';
+import SeparatorVerticalDemoCode from '@vue-demos/separator-demo/SeparatorVerticalDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={SeparatorBasicDemoCode}>
+  <SeparatorBasicDemo client:load />
+</ComponentPreview>
+
+### Vertical
+
+Set the <code>orientation</code> prop to <code>"vertical"</code> for a vertical separator.
+
+<ComponentPreview lang="vue" code={SeparatorVerticalDemoCode}>
+  <SeparatorVerticalDemo client:load />
+</ComponentPreview>

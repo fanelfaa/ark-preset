@@ -1,0 +1,71 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add badge -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/badge.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const badgeVariants = tv({
+  base: "inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 [a&]:cursor-pointer",
+  variants: {
+    variant: {
+      default: "bg-primary text-primary-foreground hover:bg-primary/90",
+      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90",
+      destructive:
+        "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 hover:border-destructive/30 dark:bg-destructive/20 dark:text-destructive-foreground dark:border-destructive/50 dark:focus-visible:ring-destructive/50",
+      outline: "border-border text-foreground hover:bg-accent hover:text-accent-foreground",
+      ghost: "hover:bg-accent hover:text-accent-foreground",
+      link: "text-primary underline-offset-4 hover:underline",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+export type BadgeVariants = VariantProps<typeof badgeVariants>;
+```
+
+Create the component file at `src/components/badge/badge.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { badgeVariants, type BadgeVariants } from "../recipes/badge";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<BadgeVariants["variant"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ark.span
+    v-bind="{ ...$attrs, class: badgeVariants({ variant, class: $attrs.class as ClassValue }) }"
+  >
+    <slot />
+  </ark.span>
+</template>
+```
+
+Create the component file at `src/components/badge/index.ts`:
+
+```ts
+export { default as Badge } from "./badge.vue";
+export { badgeVariants, type BadgeVariants } from "../recipes/badge";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

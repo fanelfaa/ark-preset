@@ -1,0 +1,70 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SegmentGroupBasicDemo from '@vue-demos/segment-group-demo/SegmentGroupBasicDemo.vue';
+import SegmentGroupBasicDemoCode from '@vue-demos/segment-group-demo/SegmentGroupBasicDemo.vue?code';
+import SegmentGroupVerticalDemo from '@vue-demos/segment-group-demo/SegmentGroupVerticalDemo.vue';
+import SegmentGroupVerticalDemoCode from '@vue-demos/segment-group-demo/SegmentGroupVerticalDemo.vue?code';
+import SegmentGroupControlledDemo from '@vue-demos/segment-group-demo/SegmentGroupControlledDemo.vue';
+import SegmentGroupControlledDemoCode from '@vue-demos/segment-group-demo/SegmentGroupControlledDemo.vue?code';
+import SegmentGroupDisabledDemo from '@vue-demos/segment-group-demo/SegmentGroupDisabledDemo.vue';
+import SegmentGroupDisabledDemoCode from '@vue-demos/segment-group-demo/SegmentGroupDisabledDemo.vue?code';
+import SegmentGroupOutlineDemo from '@vue-demos/segment-group-demo/SegmentGroupOutlineDemo.vue';
+import SegmentGroupOutlineDemoCode from '@vue-demos/segment-group-demo/SegmentGroupOutlineDemo.vue?code';
+import SegmentGroupRootProviderDemo from '@vue-demos/segment-group-demo/SegmentGroupRootProviderDemo.vue';
+import SegmentGroupRootProviderDemoCode from '@vue-demos/segment-group-demo/SegmentGroupRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={SegmentGroupBasicDemoCode}>
+  <SegmentGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Vertical
+
+Set the <code>orientation</code> prop to <code>"vertical"</code> for a vertical layout.
+
+<ComponentPreview lang="vue" code={SegmentGroupVerticalDemoCode}>
+  <SegmentGroupVerticalDemo client:load />
+</ComponentPreview>
+
+### Controlled Value
+
+Use `v-model` to control the selection state externally:
+
+<ComponentPreview lang="vue" code={SegmentGroupControlledDemoCode}>
+  <SegmentGroupControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled Item
+
+Individual items can be disabled using the `disabled` prop:
+
+<ComponentPreview lang="vue" code={SegmentGroupDisabledDemoCode}>
+  <SegmentGroupDisabledDemo client:load />
+</ComponentPreview>
+
+### Outline Variant
+
+Use `{`variant="outline"`}` for a bordered style:
+
+<ComponentPreview lang="vue" code={SegmentGroupOutlineDemoCode}>
+  <SegmentGroupOutlineDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `SegmentGroupBase`:
+
+```ts
+import { SegmentGroupBase } from "@ark-preset/vue";
+```
+
+### RootProvider Pattern
+
+For full control over the segment group machine, use `useSegmentGroup` with `SegmentGroupBase.RootProvider`. This allows reading the internal state (e.g., selected value) outside the root:
+
+<ComponentPreview lang="vue" code={SegmentGroupRootProviderDemoCode}>
+  <SegmentGroupRootProviderDemo client:load />
+</ComponentPreview>

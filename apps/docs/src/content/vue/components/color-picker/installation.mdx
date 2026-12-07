@@ -1,0 +1,850 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add color-picker -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/color-picker.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const colorPickerVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5",
+    control: [
+      "flex items-center gap-2 h-9 rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm ring-offset-background transition-colors",
+      "has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-1",
+      "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+    ],
+    trigger: [
+      "inline-flex items-center justify-center rounded-md border border-input transition-colors shrink-0",
+      "focus-visible:outline-none",
+      "disabled:cursor-not-allowed disabled:opacity-50",
+    ],
+    content: [
+      "z-50 w-64 flex flex-col gap-3 rounded-lg border bg-popover p-4 shadow-md outline-none",
+      "data-[state=open]:animate-in data-[state=closed]:animate-out",
+    ],
+    area: "relative h-40 w-full overflow-hidden rounded-md",
+    areaThumb:
+      "absolute -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 border-white shadow-md",
+    channelSlider: "relative h-3 w-full rounded-full",
+    channelSliderTrack: "h-full w-full rounded-full",
+    channelSliderThumb:
+      "absolute -translate-x-1/2 -translate-y-1/2 h-3 w-3 rounded-full border-2 border-white shadow-md top-1/2",
+    channelSliderLabel: "text-xs text-muted-foreground",
+    channelInput: [
+      "flex-1 bg-transparent p-0 text-base md:text-sm ring-offset-background transition-colors w-full focus-visible:outline-none",
+      "disabled:cursor-not-allowed disabled:opacity-50",
+    ],
+    valueSwatch: "h-full w-full overflow-hidden rounded-[inherit]",
+    eyeDropperTrigger: [
+      "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors",
+      "hover:bg-accent hover:text-accent-foreground h-7 w-7",
+    ],
+    swatchGroup: "flex flex-wrap gap-1",
+    swatch: "h-6 w-6 overflow-hidden rounded-md border cursor-pointer",
+    areaBackground: "h-full w-full rounded-[inherit]",
+    transparencyGrid: "h-full w-full rounded-[inherit]",
+    view: "flex flex-col gap-3",
+    valueText: "text-xs text-muted-foreground",
+    swatchIndicator: "absolute inset-0 flex items-center justify-center",
+  },
+  variants: {
+    size: {
+      sm: { trigger: "h-5 w-5" },
+      md: { trigger: "h-6 w-6" },
+      lg: { trigger: "h-7 w-7" },
+    },
+    inline: {
+      true: { root: "relative" },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export type ColorPickerVariants = VariantProps<typeof colorPickerVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/color-picker/color-picker-area-background.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerAreaBackground as ArkColorPickerAreaBackground,
+  type ColorPickerAreaBackgroundProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerAreaBackgroundProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerAreaBackground
+    v-bind="{ ...$attrs, class: styles.areaBackground({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerAreaBackground>
+</template>
+```
+
+`src/components/color-picker/color-picker-area-thumb.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerAreaThumb as ArkColorPickerAreaThumb,
+  type ColorPickerAreaThumbProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerAreaThumbProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerAreaThumb
+    v-bind="{ ...$attrs, class: styles.areaThumb({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerAreaThumb>
+</template>
+```
+
+`src/components/color-picker/color-picker-area.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerArea as ArkColorPickerArea,
+  type ColorPickerAreaProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerAreaProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerArea
+    v-bind="{ ...$attrs, class: styles.area({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerArea>
+</template>
+```
+
+`src/components/color-picker/color-picker-channel-input.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ColorPickerChannelInput as ArkColorPickerChannelInput,
+  type ColorPickerChannelInputProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  channel: { type: String as PropType<ColorPickerChannelInputProps["channel"]>, required: true },
+});
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerChannelInput
+    :channel="channel"
+    v-bind="{ ...$attrs, class: styles.channelInput({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerChannelInput>
+</template>
+```
+
+`src/components/color-picker/color-picker-channel-slider-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerChannelSliderLabel as ArkColorPickerChannelSliderLabel,
+  type ColorPickerChannelSliderLabelProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerChannelSliderLabelProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerChannelSliderLabel
+    v-bind="{ ...$attrs, class: styles.channelSliderLabel({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerChannelSliderLabel>
+</template>
+```
+
+`src/components/color-picker/color-picker-channel-slider-thumb.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerChannelSliderThumb as ArkColorPickerChannelSliderThumb,
+  type ColorPickerChannelSliderThumbProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerChannelSliderThumbProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerChannelSliderThumb
+    v-bind="{ ...$attrs, class: styles.channelSliderThumb({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerChannelSliderThumb>
+</template>
+```
+
+`src/components/color-picker/color-picker-channel-slider-track.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerChannelSliderTrack as ArkColorPickerChannelSliderTrack,
+  type ColorPickerChannelSliderTrackProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerChannelSliderTrackProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerChannelSliderTrack
+    v-bind="{ ...$attrs, class: styles.channelSliderTrack({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerChannelSliderTrack>
+</template>
+```
+
+`src/components/color-picker/color-picker-channel-slider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ColorPickerChannelSlider as ArkColorPickerChannelSlider,
+  type ColorPickerChannelSliderProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  channel: { type: String as PropType<ColorPickerChannelSliderProps["channel"]>, required: true },
+});
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerChannelSlider
+    :channel="channel"
+    v-bind="{ ...$attrs, class: styles.channelSlider({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerChannelSlider>
+</template>
+```
+
+`src/components/color-picker/color-picker-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerContent as ArkColorPickerContent,
+  type ColorPickerContentProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerContentProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerContent
+    v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerContent>
+</template>
+```
+
+`src/components/color-picker/color-picker-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerControl as ArkColorPickerControl,
+  type ColorPickerControlProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerControlProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerControl>
+</template>
+```
+
+`src/components/color-picker/color-picker-eye-dropper-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerEyeDropperTrigger as ArkColorPickerEyeDropperTrigger,
+  type ColorPickerEyeDropperTriggerProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerEyeDropperTriggerProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerEyeDropperTrigger
+    v-bind="{ ...$attrs, class: styles.eyeDropperTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerEyeDropperTrigger>
+</template>
+```
+
+`src/components/color-picker/color-picker-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerLabel as ArkColorPickerLabel,
+  type ColorPickerLabelProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkColorPickerLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerLabel>
+</template>
+```
+
+`src/components/color-picker/color-picker-picker-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { computed } from "vue";
+import { parseColor } from "@ark-ui/vue/color-picker";
+import { ColorPickerBase } from "./color-picker.base";
+
+const props = defineProps<{ presets?: string[] }>();
+
+const presetColors = computed(() => props.presets?.map((c) => parseColor(c)));
+</script>
+
+<template>
+  <ColorPickerBase.Content>
+    <ColorPickerBase.Area>
+      <ColorPickerBase.AreaBackground />
+      <ColorPickerBase.AreaThumb />
+    </ColorPickerBase.Area>
+    <ColorPickerBase.ChannelSlider channel="hue">
+      <ColorPickerBase.ChannelSliderTrack />
+      <ColorPickerBase.ChannelSliderThumb />
+    </ColorPickerBase.ChannelSlider>
+    <ColorPickerBase.ChannelInput channel="hex" />
+    <ColorPickerBase.SwatchGroup v-if="presetColors && presetColors.length > 0">
+      <ColorPickerBase.SwatchTrigger v-for="(color, i) in presetColors" :key="i" :value="color">
+        <ColorPickerBase.Swatch :value="color">
+          <ColorPickerBase.SwatchIndicator>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-4"
+            >
+              <path d="M20 6L9 17l-5-5" />
+              <title>Check</title>
+            </svg>
+          </ColorPickerBase.SwatchIndicator>
+        </ColorPickerBase.Swatch>
+      </ColorPickerBase.SwatchTrigger>
+    </ColorPickerBase.SwatchGroup>
+    <slot />
+  </ColorPickerBase.Content>
+</template>
+```
+
+`src/components/color-picker/color-picker-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerRoot as ArkColorPickerRoot,
+  type ColorPickerRootProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerRootProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerRoot>
+</template>
+```
+
+`src/components/color-picker/color-picker-swatch-group.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerSwatchGroup as ArkColorPickerSwatchGroup,
+  type ColorPickerSwatchGroupProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerSwatchGroupProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerSwatchGroup
+    v-bind="{ ...$attrs, class: styles.swatchGroup({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerSwatchGroup>
+</template>
+```
+
+`src/components/color-picker/color-picker-swatch-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerSwatchIndicator as ArkColorPickerSwatchIndicator,
+  type ColorPickerSwatchIndicatorProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerSwatchIndicatorProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerSwatchIndicator
+    v-bind="{ ...$attrs, class: styles.swatchIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerSwatchIndicator>
+</template>
+```
+
+`src/components/color-picker/color-picker-swatch-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ColorPickerSwatchTrigger as ArkColorPickerSwatchTrigger,
+  type ColorPickerSwatchTriggerProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: [String, Object] as PropType<ColorPickerSwatchTriggerProps["value"]>,
+    required: true,
+  },
+});
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerSwatchTrigger
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.swatch({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerSwatchTrigger>
+</template>
+```
+
+`src/components/color-picker/color-picker-swatch.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ColorPickerSwatch as ArkColorPickerSwatch,
+  type ColorPickerSwatchProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: [String, Object] as PropType<ColorPickerSwatchProps["value"]>, required: true },
+});
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerSwatch
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.swatch({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerSwatch>
+</template>
+```
+
+`src/components/color-picker/color-picker-transparency-grid.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerTransparencyGrid as ArkColorPickerTransparencyGrid,
+  type ColorPickerTransparencyGridProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerTransparencyGridProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerTransparencyGrid
+    v-bind="{ ...$attrs, class: styles.transparencyGrid({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerTransparencyGrid>
+</template>
+```
+
+`src/components/color-picker/color-picker-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerTrigger as ArkColorPickerTrigger,
+  type ColorPickerTriggerProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerTriggerProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerTrigger
+    v-bind="{ ...$attrs, class: styles.trigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerTrigger>
+</template>
+```
+
+`src/components/color-picker/color-picker-value-swatch.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ColorPickerValueSwatch as ArkColorPickerValueSwatch,
+  type ColorPickerValueSwatchProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ColorPickerValueSwatchProps {}
+defineProps<Props>();
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerValueSwatch
+    v-bind="{ ...$attrs, class: styles.valueSwatch({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerValueSwatch>
+</template>
+```
+
+`src/components/color-picker/color-picker-view.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  ColorPickerView as ArkColorPickerView,
+  type ColorPickerViewProps,
+} from "@ark-ui/vue/color-picker";
+import type { ClassValue } from "tailwind-variants";
+import { colorPickerVariants } from "../recipes/color-picker";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  format: { type: String as PropType<ColorPickerViewProps["format"]>, required: true },
+});
+
+const styles = colorPickerVariants();
+</script>
+
+<template>
+  <ArkColorPickerView
+    :format="format"
+    v-bind="{ ...$attrs, class: styles.view({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkColorPickerView>
+</template>
+```
+
+`src/components/color-picker/color-picker.base.ts`:
+
+```ts
+import {
+  ColorPickerRootProvider,
+  ColorPickerHiddenInput,
+  ColorPickerPositioner,
+  ColorPickerChannelSliderValueText,
+  ColorPickerValueText,
+  ColorPickerContext,
+} from "@ark-ui/vue/color-picker";
+import ColorPickerRoot from "./color-picker-root.base.vue";
+import ColorPickerLabel from "./color-picker-label.base.vue";
+import ColorPickerControl from "./color-picker-control.base.vue";
+import ColorPickerTrigger from "./color-picker-trigger.base.vue";
+import ColorPickerContent from "./color-picker-content.base.vue";
+import ColorPickerArea from "./color-picker-area.base.vue";
+import ColorPickerAreaBackground from "./color-picker-area-background.base.vue";
+import ColorPickerAreaThumb from "./color-picker-area-thumb.base.vue";
+import ColorPickerChannelSlider from "./color-picker-channel-slider.base.vue";
+import ColorPickerChannelSliderTrack from "./color-picker-channel-slider-track.base.vue";
+import ColorPickerChannelSliderThumb from "./color-picker-channel-slider-thumb.base.vue";
+import ColorPickerChannelSliderLabel from "./color-picker-channel-slider-label.base.vue";
+import ColorPickerChannelInput from "./color-picker-channel-input.base.vue";
+import ColorPickerValueSwatch from "./color-picker-value-swatch.base.vue";
+import ColorPickerEyeDropperTrigger from "./color-picker-eye-dropper-trigger.base.vue";
+import ColorPickerSwatchGroup from "./color-picker-swatch-group.base.vue";
+import ColorPickerSwatch from "./color-picker-swatch.base.vue";
+import ColorPickerSwatchIndicator from "./color-picker-swatch-indicator.base.vue";
+import ColorPickerSwatchTrigger from "./color-picker-swatch-trigger.base.vue";
+import ColorPickerTransparencyGrid from "./color-picker-transparency-grid.base.vue";
+import ColorPickerView from "./color-picker-view.base.vue";
+
+export const ColorPickerBase = {
+  Root: ColorPickerRoot,
+  Label: ColorPickerLabel,
+  Control: ColorPickerControl,
+  Trigger: ColorPickerTrigger,
+  Content: ColorPickerContent,
+  Area: ColorPickerArea,
+  AreaBackground: ColorPickerAreaBackground,
+  AreaThumb: ColorPickerAreaThumb,
+  ChannelSlider: ColorPickerChannelSlider,
+  ChannelSliderTrack: ColorPickerChannelSliderTrack,
+  ChannelSliderThumb: ColorPickerChannelSliderThumb,
+  ChannelSliderLabel: ColorPickerChannelSliderLabel,
+  ChannelInput: ColorPickerChannelInput,
+  ValueSwatch: ColorPickerValueSwatch,
+  EyeDropperTrigger: ColorPickerEyeDropperTrigger,
+  SwatchGroup: ColorPickerSwatchGroup,
+  Swatch: ColorPickerSwatch,
+  SwatchIndicator: ColorPickerSwatchIndicator,
+  SwatchTrigger: ColorPickerSwatchTrigger,
+  TransparencyGrid: ColorPickerTransparencyGrid,
+  View: ColorPickerView,
+  RootProvider: ColorPickerRootProvider,
+  HiddenInput: ColorPickerHiddenInput,
+  Positioner: ColorPickerPositioner,
+  ChannelSliderValueText: ColorPickerChannelSliderValueText,
+  ValueText: ColorPickerValueText,
+  Context: ColorPickerContext,
+};
+```
+
+`src/components/color-picker/color-picker.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import type { ColorPickerRootProps } from "@ark-ui/vue/color-picker";
+import { ColorPickerBase } from "./color-picker.base";
+import ColorPickerPickerContent from "./color-picker-picker-content.vue";
+
+export interface Props extends /* @vue-ignore */ ColorPickerRootProps {
+  label?: string;
+  presets?: string[];
+  inline?: boolean;
+}
+defineProps<Props>();
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <ColorPickerBase.Root>
+    <ColorPickerBase.Label v-if="label">{{ label }}</ColorPickerBase.Label>
+    <ColorPickerBase.Control>
+      <ColorPickerBase.ChannelInput channel="hex" />
+      <ColorPickerBase.Trigger>
+        <ColorPickerBase.TransparencyGrid />
+        <ColorPickerBase.ValueSwatch />
+      </ColorPickerBase.Trigger>
+    </ColorPickerBase.Control>
+    <ColorPickerPickerContent v-if="inline" :presets="presets"><slot /></ColorPickerPickerContent>
+    <Teleport v-else-if="mounted" to="body">
+      <ColorPickerBase.Positioner>
+        <ColorPickerPickerContent :presets="presets"><slot /></ColorPickerPickerContent>
+      </ColorPickerBase.Positioner>
+    </Teleport>
+    <ColorPickerBase.HiddenInput />
+  </ColorPickerBase.Root>
+</template>
+```
+
+`src/components/color-picker/index.ts`:
+
+```ts
+export { default as ColorPicker } from "./color-picker.vue";
+export { ColorPickerBase } from "./color-picker.base";
+export { colorPickerVariants, type ColorPickerVariants } from "../recipes/color-picker";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

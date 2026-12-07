@@ -1,0 +1,33 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SpinnerBasicDemo from '@vue-demos/spinner-demo/SpinnerBasicDemo.vue';
+import SpinnerBasicDemoCode from '@vue-demos/spinner-demo/SpinnerBasicDemo.vue?code';
+import SpinnerSizesDemo from '@vue-demos/spinner-demo/SpinnerSizesDemo.vue';
+import SpinnerSizesDemoCode from '@vue-demos/spinner-demo/SpinnerSizesDemo.vue?code';
+import SpinnerWithTextDemo from '@vue-demos/spinner-demo/SpinnerWithTextDemo.vue';
+import SpinnerWithTextDemoCode from '@vue-demos/spinner-demo/SpinnerWithTextDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={SpinnerBasicDemoCode}>
+  <SpinnerBasicDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the <code>size</code> prop to change the spinner size.
+
+<ComponentPreview lang="vue" code={SpinnerSizesDemoCode}>
+  <SpinnerSizesDemo client:load />
+</ComponentPreview>
+
+### With Text
+
+Display a text label alongside the spinner.
+
+<ComponentPreview lang="vue" code={SpinnerWithTextDemoCode}>
+  <SpinnerWithTextDemo client:load />
+</ComponentPreview>
+

@@ -1,0 +1,506 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add tags-input -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/tags-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tagsInputVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5 w-full",
+    label: "text-sm font-medium text-foreground select-none data-[disabled]:opacity-50",
+    control: [
+      "relative flex flex-wrap items-center gap-1 min-h-8 w-full rounded-md border border-input bg-background px-2.5 py-0.5 text-sm ring-offset-background",
+      "has-[button]:pr-8",
+      "focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1",
+      "data-[disabled]:opacity-50",
+      "data-[invalid]:border-destructive data-[invalid]:focus-within:ring-destructive",
+    ],
+    input: [
+      "flex-1 min-w-16 h-auto text-base md:text-sm bg-transparent border-none outline-none",
+      "placeholder:text-muted-foreground text-foreground",
+    ],
+    clearTrigger: [
+      "absolute top-1/2 right-2 -translate-y-1/2",
+      "flex items-center justify-center p-1 rounded",
+      "bg-transparent border-none cursor-pointer",
+      "text-muted-foreground hover:text-foreground hover:bg-muted",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    ],
+    item: "inline-flex items-center outline-none cursor-default",
+    itemPreview: [
+      "inline-flex items-center gap-1 py-0.5 pl-2 pr-1 rounded-sm h-6",
+      "bg-muted text-sm text-foreground outline-none",
+      "data-[highlighted]:bg-primary/10 data-[highlighted]:text-primary",
+    ],
+    itemText: "font-medium text-sm",
+    itemInput: [
+      "min-w-16 px-2 py-0.5 text-base md:text-sm bg-muted border border-border rounded",
+      "outline-none text-foreground",
+    ],
+    itemDeleteTrigger: [
+      "flex items-center justify-center p-0.5 rounded",
+      "bg-transparent border-none cursor-pointer text-muted-foreground",
+      "hover:text-foreground",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    ],
+  },
+});
+
+export type TagsInputVariants = VariantProps<typeof tagsInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/tags-input/tags-input-clear-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputClearTrigger as ArkTagsInputClearTrigger,
+  type TagsInputClearTriggerProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputClearTriggerProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputClearTrigger
+    v-bind="{ ...$attrs, class: styles.clearTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputClearTrigger>
+</template>
+```
+
+`src/components/tags-input/tags-input-context.ts`:
+
+```ts
+import type { InjectionKey, Ref } from "vue";
+
+export const tagsInputDisabledKey: InjectionKey<Ref<boolean | undefined>> =
+  Symbol("tags-input-disabled");
+```
+
+`src/components/tags-input/tags-input-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputControl as ArkTagsInputControl,
+  type TagsInputControlProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputControlProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputControl>
+</template>
+```
+
+`src/components/tags-input/tags-input-input.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputInput as ArkTagsInputInput,
+  type TagsInputInputProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputInputProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputInput
+    v-bind="{ ...$attrs, class: styles.input({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputInput>
+</template>
+```
+
+`src/components/tags-input/tags-input-item-delete-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputItemDeleteTrigger as ArkTagsInputItemDeleteTrigger,
+  type TagsInputItemDeleteTriggerProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputItemDeleteTriggerProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputItemDeleteTrigger
+    v-bind="{ ...$attrs, class: styles.itemDeleteTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputItemDeleteTrigger>
+</template>
+```
+
+`src/components/tags-input/tags-input-item-input.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputItemInput as ArkTagsInputItemInput,
+  type TagsInputItemInputProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputItemInputProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputItemInput
+    v-bind="{ ...$attrs, class: styles.itemInput({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputItemInput>
+</template>
+```
+
+`src/components/tags-input/tags-input-item-preview.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputItemPreview as ArkTagsInputItemPreview,
+  type TagsInputItemPreviewProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputItemPreviewProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputItemPreview
+    v-bind="{ ...$attrs, class: styles.itemPreview({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputItemPreview>
+</template>
+```
+
+`src/components/tags-input/tags-input-item-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputItemText as ArkTagsInputItemText,
+  type TagsInputItemTextProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputItemTextProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputItemText
+    v-bind="{ ...$attrs, class: styles.itemText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputItemText>
+</template>
+```
+
+`src/components/tags-input/tags-input-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject } from "vue";
+import { TagsInputItem as ArkTagsInputItem } from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+import { tagsInputDisabledKey } from "./tags-input-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  index: { type: Number, required: true },
+  value: { type: String, required: true },
+  disabled: { type: Boolean, default: undefined },
+});
+
+const rootDisabled = inject(tagsInputDisabledKey, undefined);
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputItem
+    :index="index"
+    :value="value"
+    :disabled="props.disabled ?? rootDisabled"
+    v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputItem>
+</template>
+```
+
+`src/components/tags-input/tags-input-item.vue`:
+
+```vue
+<script setup lang="ts">
+import { TagsInputBase } from "./tags-input.base";
+
+defineProps<{ index: number; value: string }>();
+</script>
+
+<template>
+  <TagsInputBase.Item :index="index" :value="value">
+    <TagsInputBase.ItemPreview>
+      <TagsInputBase.ItemText><slot /></TagsInputBase.ItemText>
+      <TagsInputBase.ItemDeleteTrigger>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </TagsInputBase.ItemDeleteTrigger>
+    </TagsInputBase.ItemPreview>
+    <TagsInputBase.ItemInput />
+  </TagsInputBase.Item>
+</template>
+```
+
+`src/components/tags-input/tags-input-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  TagsInputLabel as ArkTagsInputLabel,
+  type TagsInputLabelProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ TagsInputLabelProps {}
+defineProps<Props>();
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputLabel
+    v-bind="{ ...$attrs, class: styles.label({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputLabel>
+</template>
+```
+
+`src/components/tags-input/tags-input-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  TagsInputRootProvider as ArkTagsInputRootProvider,
+  type TagsInputRootProviderProps,
+} from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<TagsInputRootProviderProps["value"]>,
+    required: true,
+  },
+});
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputRootProvider>
+</template>
+```
+
+`src/components/tags-input/tags-input-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef } from "vue";
+import { TagsInputRoot as ArkTagsInputRoot } from "@ark-ui/vue/tags-input";
+import type { ClassValue } from "tailwind-variants";
+import { tagsInputVariants } from "../recipes/tags-input";
+import { tagsInputDisabledKey } from "./tags-input-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  disabled: { type: Boolean, default: undefined },
+});
+
+provide(tagsInputDisabledKey, toRef(props, "disabled"));
+
+const styles = tagsInputVariants();
+</script>
+
+<template>
+  <ArkTagsInputRoot
+    :disabled="disabled"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkTagsInputRoot>
+</template>
+```
+
+`src/components/tags-input/tags-input.base.ts`:
+
+```ts
+import { TagsInputContext, TagsInputHiddenInput } from "@ark-ui/vue/tags-input";
+import TagsInputRoot from "./tags-input-root.base.vue";
+import TagsInputRootProvider from "./tags-input-root-provider.base.vue";
+import TagsInputLabel from "./tags-input-label.base.vue";
+import TagsInputControl from "./tags-input-control.base.vue";
+import TagsInputInput from "./tags-input-input.base.vue";
+import TagsInputClearTrigger from "./tags-input-clear-trigger.base.vue";
+import TagsInputItem from "./tags-input-item.base.vue";
+import TagsInputItemPreview from "./tags-input-item-preview.base.vue";
+import TagsInputItemText from "./tags-input-item-text.base.vue";
+import TagsInputItemInput from "./tags-input-item-input.base.vue";
+import TagsInputItemDeleteTrigger from "./tags-input-item-delete-trigger.base.vue";
+
+export const TagsInputBase = {
+  Root: TagsInputRoot,
+  RootProvider: TagsInputRootProvider,
+  Label: TagsInputLabel,
+  Control: TagsInputControl,
+  Input: TagsInputInput,
+  ClearTrigger: TagsInputClearTrigger,
+  Item: TagsInputItem,
+  ItemPreview: TagsInputItemPreview,
+  ItemText: TagsInputItemText,
+  ItemInput: TagsInputItemInput,
+  ItemDeleteTrigger: TagsInputItemDeleteTrigger,
+  Context: TagsInputContext,
+  HiddenInput: TagsInputHiddenInput,
+};
+```
+
+`src/components/tags-input/tags-input.vue`:
+
+```vue
+<script setup lang="ts">
+import { TagsInputBase } from "./tags-input.base";
+import TagsInputItem from "./tags-input-item.vue";
+
+defineProps<{ label?: string }>();
+</script>
+
+<template>
+  <TagsInputBase.Root>
+    <TagsInputBase.Context v-slot="api">
+      <TagsInputBase.Label v-if="label">{{ label }}</TagsInputBase.Label>
+      <slot />
+      <TagsInputBase.Control>
+        <TagsInputItem
+          v-for="(value, index) in api.value"
+          :key="`${index}-${value}`"
+          :index="index"
+          :value="value"
+        >
+          {{ value }}
+        </TagsInputItem>
+        <TagsInputBase.Input />
+      </TagsInputBase.Control>
+    </TagsInputBase.Context>
+    <TagsInputBase.HiddenInput />
+  </TagsInputBase.Root>
+</template>
+```
+
+`src/components/tags-input/index.ts`:
+
+```ts
+export { default as TagsInput } from "./tags-input.vue";
+export { default as TagsInputItem } from "./tags-input-item.vue";
+export { TagsInputBase } from "./tags-input.base";
+export { tagsInputVariants, type TagsInputVariants } from "../recipes/tags-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

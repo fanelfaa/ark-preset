@@ -1,0 +1,142 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add alert -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/alert.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const alertVariants = tv({
+  slots: {
+    root: "relative w-full rounded-lg border border-border p-2.5 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-2.5 [&>svg]:top-2.5 [&>svg]:text-foreground [&>svg~*]:pl-7",
+    title: "mb-1 font-medium leading-none tracking-tight",
+    description: "text-sm text-muted-foreground [&_p]:leading-relaxed",
+    action: "",
+  },
+  variants: {
+    variant: {
+      default: {
+        root: "bg-background text-foreground",
+      },
+      destructive: {
+        root: "border-destructive text-destructive dark:border-destructive [&>svg]:text-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+export type AlertVariants = VariantProps<typeof alertVariants>;
+```
+
+Create the component file at `src/components/alert/alert-action.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { alertVariants } from "../recipes/alert";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = alertVariants();
+</script>
+
+<template>
+  <ark.div v-bind="{ ...$attrs, class: styles.action({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/alert/alert-description.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { alertVariants } from "../recipes/alert";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = alertVariants();
+</script>
+
+<template>
+  <ark.div v-bind="{ ...$attrs, class: styles.description({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/alert/alert-title.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { alertVariants } from "../recipes/alert";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = alertVariants();
+</script>
+
+<template>
+  <ark.h5 v-bind="{ ...$attrs, class: styles.title({ class: $attrs.class as ClassValue }) }">
+    <slot />
+  </ark.h5>
+</template>
+```
+
+Create the component file at `src/components/alert/alert.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { ClassValue } from "tailwind-variants";
+import { ark } from "@ark-ui/vue/factory";
+import { alertVariants, type AlertVariants } from "../recipes/alert";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<AlertVariants["variant"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ark.div
+    role="alert"
+    v-bind="{
+      ...$attrs,
+      class: alertVariants({ variant }).root({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <slot />
+  </ark.div>
+</template>
+```
+
+Create the component file at `src/components/alert/index.ts`:
+
+```ts
+export { default as Alert } from "./alert.vue";
+export { default as AlertTitle } from "./alert-title.vue";
+export { default as AlertDescription } from "./alert-description.vue";
+export { default as AlertAction } from "./alert-action.vue";
+export { alertVariants, type AlertVariants } from "../recipes/alert";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

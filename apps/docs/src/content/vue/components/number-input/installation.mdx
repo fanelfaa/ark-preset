@@ -1,0 +1,416 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add number-input -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/number-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const numberInputVariants = tv({
+  slots: {
+    root: "inline-flex flex-col gap-2",
+    control:
+      "inline-flex items-center rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    input:
+      "flex h-8 w-20 flex-1 appearance-none text-start text-base md:text-sm font-medium px-2 focus-visible:outline-none",
+    incrementTrigger:
+      "flex items-center justify-center h-4 w-6 rounded-r-md text-sm hover:bg-accent not-disabled:cursor-pointer disabled:opacity-50",
+    decrementTrigger:
+      "flex items-center justify-center h-4 w-6 rounded-r-md text-sm hover:bg-accent not-disabled:cursor-pointer disabled:opacity-50",
+    triggerGroup: "flex flex-col items-center",
+    scrubber: "flex h-1 w-0 grow bg-transparent",
+    valueText: "text-base md:text-sm font-mono text-foreground",
+  },
+  variants: {
+    disabled: {
+      true: {
+        control: "opacity-50 pointer-events-none",
+        input: "opacity-50",
+        incrementTrigger: "opacity-50",
+        decrementTrigger: "opacity-50",
+      },
+    },
+    invalid: {
+      true: {
+        control: "border-destructive focus-within:ring-destructive",
+        input: "text-destructive",
+        incrementTrigger: "text-destructive",
+        decrementTrigger: "text-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+    invalid: false,
+  },
+});
+
+export type NumberInputVariants = VariantProps<typeof numberInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/number-input/number-input-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputControl as ArkNumberInputControl,
+  type NumberInputControlProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputControlProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputControl>
+</template>
+```
+
+`src/components/number-input/number-input-decrement-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputDecrementTrigger as ArkNumberInputDecrementTrigger,
+  type NumberInputDecrementTriggerProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputDecrementTriggerProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputDecrementTrigger
+    v-bind="{ ...$attrs, class: styles.decrementTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputDecrementTrigger>
+</template>
+```
+
+`src/components/number-input/number-input-increment-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputIncrementTrigger as ArkNumberInputIncrementTrigger,
+  type NumberInputIncrementTriggerProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputIncrementTriggerProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputIncrementTrigger
+    v-bind="{ ...$attrs, class: styles.incrementTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputIncrementTrigger>
+</template>
+```
+
+`src/components/number-input/number-input-input.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputInput as ArkNumberInputInput,
+  type NumberInputInputProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputInputProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputInput
+    v-bind="{ ...$attrs, class: styles.input({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputInput>
+</template>
+```
+
+`src/components/number-input/number-input-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputLabel as ArkNumberInputLabel,
+  type NumberInputLabelProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkNumberInputLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputLabel>
+</template>
+```
+
+`src/components/number-input/number-input-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputRoot as ArkNumberInputRoot,
+  type NumberInputRootProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputRootProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputRoot>
+</template>
+```
+
+`src/components/number-input/number-input-scrubber.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputScrubber as ArkNumberInputScrubber,
+  type NumberInputScrubberProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputScrubberProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputScrubber
+    v-bind="{ ...$attrs, class: styles.scrubber({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputScrubber>
+</template>
+```
+
+`src/components/number-input/number-input-trigger-group.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ark } from "@ark-ui/vue/factory";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ark.div
+    v-bind="{ ...$attrs, class: styles.triggerGroup({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ark.div>
+</template>
+```
+
+`src/components/number-input/number-input-value-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  NumberInputValueText as ArkNumberInputValueText,
+  type NumberInputValueTextProps,
+} from "@ark-ui/vue/number-input";
+import type { ClassValue } from "tailwind-variants";
+import { numberInputVariants } from "../recipes/number-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ NumberInputValueTextProps {}
+defineProps<Props>();
+
+const styles = numberInputVariants();
+</script>
+
+<template>
+  <ArkNumberInputValueText
+    v-bind="{ ...$attrs, class: styles.valueText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkNumberInputValueText>
+</template>
+```
+
+`src/components/number-input/number-input.base.ts`:
+
+```ts
+import { NumberInputRootProvider } from "@ark-ui/vue/number-input";
+import NumberInputRoot from "./number-input-root.base.vue";
+import NumberInputLabel from "./number-input-label.base.vue";
+import NumberInputControl from "./number-input-control.base.vue";
+import NumberInputInput from "./number-input-input.base.vue";
+import NumberInputIncrementTrigger from "./number-input-increment-trigger.base.vue";
+import NumberInputDecrementTrigger from "./number-input-decrement-trigger.base.vue";
+import NumberInputScrubber from "./number-input-scrubber.base.vue";
+import NumberInputValueText from "./number-input-value-text.base.vue";
+import NumberInputTriggerGroup from "./number-input-trigger-group.base.vue";
+
+export const NumberInputBase = {
+  Root: NumberInputRoot,
+  Label: NumberInputLabel,
+  Control: NumberInputControl,
+  Input: NumberInputInput,
+  IncrementTrigger: NumberInputIncrementTrigger,
+  DecrementTrigger: NumberInputDecrementTrigger,
+  Scrubber: NumberInputScrubber,
+  ValueText: NumberInputValueText,
+  RootProvider: NumberInputRootProvider,
+  TriggerGroup: NumberInputTriggerGroup,
+};
+```
+
+`src/components/number-input/number-input.vue`:
+
+```vue
+<script setup lang="ts">
+import { NumberInputBase } from "./number-input.base";
+
+defineProps<{
+  label?: string;
+  error?: boolean;
+}>();
+</script>
+
+<template>
+  <NumberInputBase.Root :invalid="error">
+    <NumberInputBase.Label v-if="label">{{ label }}</NumberInputBase.Label>
+    <NumberInputBase.Control>
+      <NumberInputBase.Input />
+      <NumberInputBase.TriggerGroup>
+        <NumberInputBase.IncrementTrigger>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </NumberInputBase.IncrementTrigger>
+        <NumberInputBase.DecrementTrigger>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </NumberInputBase.DecrementTrigger>
+      </NumberInputBase.TriggerGroup>
+    </NumberInputBase.Control>
+    <NumberInputBase.Scrubber>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="9" cy="12" r="1" />
+        <circle cx="15" cy="12" r="1" />
+        <circle cx="9" cy="5" r="1" />
+        <circle cx="15" cy="5" r="1" />
+        <circle cx="9" cy="19" r="1" />
+        <circle cx="15" cy="19" r="1" />
+      </svg>
+    </NumberInputBase.Scrubber>
+  </NumberInputBase.Root>
+</template>
+```
+
+`src/components/number-input/index.ts`:
+
+```ts
+export { default as NumberInput } from "./number-input.vue";
+export { NumberInputBase } from "./number-input.base";
+export { numberInputVariants, type NumberInputVariants } from "../recipes/number-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

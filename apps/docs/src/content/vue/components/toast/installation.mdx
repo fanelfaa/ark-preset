@@ -1,0 +1,275 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add toast -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/toast.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const toastVariants = tv({
+  slots: {
+    root: "group pointer-events-auto relative flex w-full min-w-sm max-w-sm items-center justify-between gap-x-4 overflow-hidden rounded-md outline-2 outline-border p-4 shadow-lg bg-background/80 backdrop-blur-3xl [translate:var(--x)_var(--y)] [scale:var(--scale)] [height:var(--height)] [opacity:var(--opacity)] [z-index:var(--z-index)] will-change-[translate,opacity,scale] transition-[translate,scale,opacity,height] [transition-timing-function:cubic-bezier(0.21,1.02,0.73,1)] duration-400 data-[state=closed]:[transition-timing-function:cubic-bezier(0.06,0.71,0.55,1)]",
+    title: "text-sm font-semibold",
+    description: "text-sm opacity-90",
+    closeTrigger:
+      "absolute right-1 top-1 p-1 text-foreground/50 transition-opacity group-hover:text-foreground focus:outline-none focus:ring-2 size-5 cursor-pointer grid place-content-center rounded",
+    actionTrigger:
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-xs font-medium transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 group-hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring",
+  },
+  variants: {
+    variant: {
+      default: { root: "outline-border" },
+      loading: { root: "outline-border" },
+      error: {
+        root: "outline-red-500 text-red-950 dark:outline-red-900 dark:text-red-50",
+      },
+      success: {
+        root: "outline-green-500 text-green-950 dark:outline-green-900 dark:text-green-50",
+      },
+      info: { root: "outline-border" },
+      warning: {
+        root: "outline-yellow-500 text-yellow-950 dark:outline-yellow-900 dark:text-yellow-50",
+      },
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
+export type ToastVariants = VariantProps<typeof toastVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/toast/toast-action-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ToastActionTrigger as ArkToastActionTrigger,
+  type ToastActionTriggerProps,
+} from "@ark-ui/vue/toast";
+import type { ClassValue } from "tailwind-variants";
+import { toastVariants } from "../recipes/toast";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ToastActionTriggerProps {}
+defineProps<Props>();
+
+const styles = toastVariants();
+</script>
+
+<template>
+  <ArkToastActionTrigger
+    v-bind="{
+      ...$attrs,
+      class: styles.actionTrigger({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkToastActionTrigger>
+</template>
+```
+
+`src/components/toast/toast-close-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ToastCloseTrigger as ArkToastCloseTrigger,
+  type ToastCloseTriggerProps,
+} from "@ark-ui/vue/toast";
+import type { ClassValue } from "tailwind-variants";
+import { toastVariants } from "../recipes/toast";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ToastCloseTriggerProps {}
+defineProps<Props>();
+
+const styles = toastVariants();
+</script>
+
+<template>
+  <ArkToastCloseTrigger
+    v-bind="{
+      ...$attrs,
+      class: styles.closeTrigger({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkToastCloseTrigger>
+</template>
+```
+
+`src/components/toast/toast-description.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ToastDescription as ArkToastDescription,
+  type ToastDescriptionProps,
+} from "@ark-ui/vue/toast";
+import type { ClassValue } from "tailwind-variants";
+import { toastVariants } from "../recipes/toast";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ToastDescriptionProps {}
+defineProps<Props>();
+
+const styles = toastVariants();
+</script>
+
+<template>
+  <ArkToastDescription
+    v-bind="{
+      ...$attrs,
+      class: styles.description({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkToastDescription>
+</template>
+```
+
+`src/components/toast/toast-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { ToastRoot as ArkToastRoot } from "@ark-ui/vue/toast";
+import type { ClassValue } from "tailwind-variants";
+import { toastVariants, type ToastVariants } from "../recipes/toast";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ToastVariants["variant"]>, default: undefined },
+});
+
+const styles = toastVariants;
+</script>
+
+<template>
+  <ArkToastRoot
+    v-bind="{ ...$attrs, class: styles({ variant }).root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkToastRoot>
+</template>
+```
+
+`src/components/toast/toast-title.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { ToastTitle as ArkToastTitle, type ToastTitleProps } from "@ark-ui/vue/toast";
+import type { ClassValue } from "tailwind-variants";
+import { toastVariants } from "../recipes/toast";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ToastTitleProps {}
+defineProps<Props>();
+
+const styles = toastVariants();
+</script>
+
+<template>
+  <ArkToastTitle
+    v-bind="{
+      ...$attrs,
+      class: styles.title({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkToastTitle>
+</template>
+```
+
+`src/components/toast/toast.base.ts`:
+
+```ts
+import ToastRoot from "./toast-root.base.vue";
+import ToastTitle from "./toast-title.base.vue";
+import ToastDescription from "./toast-description.base.vue";
+import ToastCloseTrigger from "./toast-close-trigger.base.vue";
+import ToastActionTrigger from "./toast-action-trigger.base.vue";
+
+export const ToastBase = {
+  Root: ToastRoot,
+  Title: ToastTitle,
+  Description: ToastDescription,
+  CloseTrigger: ToastCloseTrigger,
+  ActionTrigger: ToastActionTrigger,
+};
+```
+
+`src/components/toast/toaster.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref, type PropType } from "vue";
+import { Toaster as ArkToaster, type CreateToasterReturn } from "@ark-ui/vue/toast";
+import type { ToastVariants } from "../recipes/toast";
+import { ToastBase } from "./toast.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  toaster: { type: Object as PropType<CreateToasterReturn<any>>, required: true },
+});
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <ArkToaster :toaster="toaster" v-bind="$attrs">
+      <template #default="toast">
+        <ToastBase.Root :variant="(toast.type as ToastVariants['variant']) || 'default'">
+          <div class="grid gap-1">
+            <ToastBase.Title v-if="toast.title">
+              <component :is="() => toast.title" />
+            </ToastBase.Title>
+            <ToastBase.Description v-if="toast.description">
+              <component :is="() => toast.description" />
+            </ToastBase.Description>
+          </div>
+          <ToastBase.CloseTrigger>✕</ToastBase.CloseTrigger>
+          <ToastBase.ActionTrigger v-if="toast.action">{{
+            toast.action.label
+          }}</ToastBase.ActionTrigger>
+        </ToastBase.Root>
+      </template>
+    </ArkToaster>
+  </Teleport>
+</template>
+```
+
+`src/components/toast/index.ts`:
+
+```ts
+import { createToaster, type CreateToasterReturn } from "@ark-ui/vue/toast";
+
+export { default as Toaster } from "./toaster.vue";
+export { ToastBase } from "./toast.base";
+export { createToaster, type CreateToasterReturn };
+export { toastVariants, type ToastVariants } from "../recipes/toast";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

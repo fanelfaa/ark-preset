@@ -1,0 +1,39 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SliderBasicDemo from '@vue-demos/slider-demo/SliderBasicDemo.vue';
+import SliderBasicDemoCode from '@vue-demos/slider-demo/SliderBasicDemo.vue?code';
+import SliderDisabledDemo from '@vue-demos/slider-demo/SliderDisabledDemo.vue';
+import SliderDisabledDemoCode from '@vue-demos/slider-demo/SliderDisabledDemo.vue?code';
+import SliderRootProviderDemo from '@vue-demos/slider-demo/SliderRootProviderDemo.vue';
+import SliderRootProviderDemoCode from '@vue-demos/slider-demo/SliderRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={SliderBasicDemoCode}>
+  <SliderBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Use the `disabled` prop to disable the slider.
+
+<ComponentPreview lang="vue" code={SliderDisabledDemoCode}>
+  <SliderDisabledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `SliderRootProvider` when you need to access the slider state outside of the component tree. This pattern uses the `useSlider` composable from Ark UI to create a shared context that both the slider and external elements can reference.
+
+<ComponentPreview lang="vue" code={SliderRootProviderDemoCode}>
+  <SliderRootProviderDemo  client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Slider` (Root)** — manages its own state internally. Use for simple, self-contained sliders.
+- **`SliderRootProvider`** — accepts a pre-created slider context via `useSlider`. Use when you need to read or control the slider state from outside the component tree.

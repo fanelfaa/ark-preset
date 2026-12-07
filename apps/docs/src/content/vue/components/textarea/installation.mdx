@@ -1,0 +1,217 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add textarea -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/textarea.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const textareaVariants = tv({
+  slots: {
+    root: "grid gap-1.5",
+    textarea:
+      "flex min-h-[80px] w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+    description: "text-sm text-muted-foreground",
+    error: "text-sm text-destructive",
+  },
+  variants: {
+    error: {
+      true: {
+        textarea: "border-destructive focus-visible:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type TextareaVariants = VariantProps<typeof textareaVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/textarea/textarea-description.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  FieldHelperText as ArkFieldHelperText,
+  type FieldHelperTextProps,
+} from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { textareaVariants } from "../recipes/textarea";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldHelperTextProps {}
+defineProps<Props>();
+
+const styles = textareaVariants();
+</script>
+
+<template>
+  <ArkFieldHelperText
+    v-bind="{ ...$attrs, class: styles.description({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldHelperText>
+</template>
+```
+
+`src/components/textarea/textarea-error-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { FieldErrorText as ArkFieldErrorText, type FieldErrorTextProps } from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { textareaVariants } from "../recipes/textarea";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldErrorTextProps {}
+defineProps<Props>();
+
+const styles = textareaVariants();
+</script>
+
+<template>
+  <ArkFieldErrorText
+    v-bind="{ ...$attrs, class: styles.error({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldErrorText>
+</template>
+```
+
+`src/components/textarea/textarea-field.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { FieldTextarea as ArkFieldTextarea } from "@ark-ui/vue/field";
+import { textareaVariants } from "../recipes/textarea";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ error?: boolean }>();
+
+const styles = textareaVariants();
+</script>
+
+<template>
+  <ArkFieldTextarea
+    v-bind="{ ...$attrs, class: styles.textarea({ error, class: $attrs.class as ClassValue }) }"
+  />
+</template>
+```
+
+`src/components/textarea/textarea-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { FieldLabel as ArkFieldLabel, type FieldLabelProps } from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/textarea";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkFieldLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldLabel>
+</template>
+```
+
+`src/components/textarea/textarea-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { FieldRoot as ArkFieldRoot, type FieldRootProps } from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { textareaVariants } from "../recipes/textarea";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldRootProps {}
+defineProps<Props>();
+
+const styles = textareaVariants();
+</script>
+
+<template>
+  <ArkFieldRoot v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }">
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldRoot>
+</template>
+```
+
+`src/components/textarea/textarea.base.ts`:
+
+```ts
+import TextareaRoot from "./textarea-root.base.vue";
+import TextareaLabel from "./textarea-label.base.vue";
+import TextareaField from "./textarea-field.base.vue";
+import TextareaDescription from "./textarea-description.base.vue";
+import TextareaErrorText from "./textarea-error-text.base.vue";
+
+export const TextareaBase = {
+  Root: TextareaRoot,
+  Label: TextareaLabel,
+  Field: TextareaField,
+  Description: TextareaDescription,
+  ErrorText: TextareaErrorText,
+};
+```
+
+`src/components/textarea/textarea.vue`:
+
+```vue
+<script setup lang="ts">
+import { TextareaBase } from "./textarea.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{
+  label?: string;
+  description?: string;
+  error?: string;
+}>();
+</script>
+
+<template>
+  <TextareaBase.Root :class="$attrs.class" :invalid="!!error">
+    <TextareaBase.Label v-if="label">{{ label }}</TextareaBase.Label>
+    <TextareaBase.Field v-bind="{ ...$attrs, class: undefined }" :error="!!error" />
+    <TextareaBase.Description v-if="description && !error">{{
+      description
+    }}</TextareaBase.Description>
+    <TextareaBase.ErrorText v-if="error">{{ error }}</TextareaBase.ErrorText>
+  </TextareaBase.Root>
+</template>
+```
+
+`src/components/textarea/index.ts`:
+
+```ts
+export { default as Textarea } from "./textarea.vue";
+export { TextareaBase } from "./textarea.base";
+export { textareaVariants, type TextareaVariants } from "../recipes/textarea";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

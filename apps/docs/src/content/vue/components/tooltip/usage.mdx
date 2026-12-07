@@ -1,0 +1,51 @@
+
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TooltipBasicDemo from "@vue-demos/tooltip-demo/TooltipBasicDemo.vue";
+import TooltipBasicDemoCode from "@vue-demos/tooltip-demo/TooltipBasicDemo.vue?code";
+import TooltipArrowDemo from "@vue-demos/tooltip-demo/TooltipArrowDemo.vue";
+import TooltipArrowDemoCode from "@vue-demos/tooltip-demo/TooltipArrowDemo.vue?code";
+import TooltipManualArrowDemo from "@vue-demos/tooltip-demo/TooltipManualArrowDemo.vue";
+import TooltipManualArrowDemoCode from "@vue-demos/tooltip-demo/TooltipManualArrowDemo.vue?code";
+import TooltipControlledDemo from "@vue-demos/tooltip-demo/TooltipControlledDemo.vue";
+import TooltipControlledDemoCode from "@vue-demos/tooltip-demo/TooltipControlledDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={TooltipBasicDemoCode}>
+  <TooltipBasicDemo client:load />
+</ComponentPreview>
+
+### With Arrow
+
+Add an arrow pointing to the trigger element.
+
+<ComponentPreview lang="vue" code={TooltipArrowDemoCode}>
+  <TooltipArrowDemo client:load />
+</ComponentPreview>
+
+### Controlled Open State
+
+Use `v-model:open` to control the tooltip visibility externally:
+
+<ComponentPreview lang="vue" code={TooltipControlledDemoCode}>
+  <TooltipControlledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite `Tooltip` doesn't provide enough control, import the raw primitive parts via `TooltipBase`:
+
+```ts
+import { TooltipBase } from "@ark-preset/vue";
+```
+
+### Manual Arrow Composition
+
+For custom arrow styling or positioning, compose the parts manually using `TooltipBase`:
+
+<ComponentPreview lang="vue" code={TooltipManualArrowDemoCode}>
+  <TooltipManualArrowDemo client:load />
+</ComponentPreview>

@@ -1,0 +1,270 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add accordion -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/accordion.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const accordionVariants = tv({
+  slots: {
+    root: "w-full",
+    item: "border-b border-border",
+    itemTrigger:
+      "flex w-full items-center justify-between gap-2 py-4 text-sm font-medium text-start ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    itemIndicator:
+      "size-4 shrink-0 text-foreground transition-transform duration-200 data-[state=open]:rotate-180",
+    itemContent:
+      "overflow-hidden transition-all duration-200 data-[state=open]:animate-accordion-expand data-[state=closed]:animate-accordion-collapse",
+    itemBody: "pb-4 text-sm text-foreground",
+  },
+});
+
+export type AccordionVariants = VariantProps<typeof accordionVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/accordion/accordion-item-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  AccordionItemContent as ArkAccordionItemContent,
+  type AccordionItemContentProps,
+} from "@ark-ui/vue/accordion";
+import type { ClassValue } from "tailwind-variants";
+import { accordionVariants } from "../recipes/accordion";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ AccordionItemContentProps {}
+defineProps<Props>();
+
+const styles = accordionVariants();
+</script>
+
+<template>
+  <ArkAccordionItemContent
+    v-bind="{ ...$attrs, class: styles.itemContent({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkAccordionItemContent>
+</template>
+```
+
+`src/components/accordion/accordion-item-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  AccordionItemIndicator as ArkAccordionItemIndicator,
+  type AccordionItemIndicatorProps,
+} from "@ark-ui/vue/accordion";
+import type { ClassValue } from "tailwind-variants";
+import { accordionVariants } from "../recipes/accordion";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ AccordionItemIndicatorProps {}
+defineProps<Props>();
+
+const styles = accordionVariants();
+</script>
+
+<template>
+  <ArkAccordionItemIndicator
+    v-bind="{ ...$attrs, class: styles.itemIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkAccordionItemIndicator>
+</template>
+```
+
+`src/components/accordion/accordion-item-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  AccordionItemTrigger as ArkAccordionItemTrigger,
+  type AccordionItemTriggerProps,
+} from "@ark-ui/vue/accordion";
+import type { ClassValue } from "tailwind-variants";
+import { accordionVariants } from "../recipes/accordion";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ AccordionItemTriggerProps {}
+defineProps<Props>();
+
+const styles = accordionVariants();
+</script>
+
+<template>
+  <ArkAccordionItemTrigger
+    v-bind="{ ...$attrs, class: styles.itemTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkAccordionItemTrigger>
+</template>
+```
+
+`src/components/accordion/accordion-item-trigger.vue`:
+
+```vue
+<script setup lang="ts">
+import { AccordionBase } from "./accordion.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <AccordionBase.ItemTrigger v-bind="$attrs">
+    <slot />
+    <AccordionBase.ItemIndicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </AccordionBase.ItemIndicator>
+  </AccordionBase.ItemTrigger>
+</template>
+```
+
+`src/components/accordion/accordion-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { AccordionItem as ArkAccordionItem } from "@ark-ui/vue/accordion";
+import type { ClassValue } from "tailwind-variants";
+import { accordionVariants } from "../recipes/accordion";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: String, required: true },
+});
+
+const styles = accordionVariants();
+</script>
+
+<template>
+  <ArkAccordionItem
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkAccordionItem>
+</template>
+```
+
+`src/components/accordion/accordion-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  AccordionRootProvider as ArkAccordionRootProvider,
+  type AccordionRootProviderProps,
+} from "@ark-ui/vue/accordion";
+import type { ClassValue } from "tailwind-variants";
+import { accordionVariants } from "../recipes/accordion";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<AccordionRootProviderProps["value"]>, required: true },
+});
+
+const styles = accordionVariants();
+</script>
+
+<template>
+  <ArkAccordionRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkAccordionRootProvider>
+</template>
+```
+
+`src/components/accordion/accordion-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { AccordionRoot as ArkAccordionRoot, type AccordionRootProps } from "@ark-ui/vue/accordion";
+import type { ClassValue } from "tailwind-variants";
+import { accordionVariants } from "../recipes/accordion";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ AccordionRootProps {}
+defineProps<Props>();
+
+const styles = accordionVariants();
+</script>
+
+<template>
+  <ArkAccordionRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkAccordionRoot>
+</template>
+```
+
+`src/components/accordion/accordion.base.ts`:
+
+```ts
+import AccordionRoot from "./accordion-root.base.vue";
+import AccordionRootProvider from "./accordion-root-provider.base.vue";
+import AccordionItem from "./accordion-item.base.vue";
+import AccordionItemTrigger from "./accordion-item-trigger.base.vue";
+import AccordionItemContent from "./accordion-item-content.base.vue";
+import AccordionItemIndicator from "./accordion-item-indicator.base.vue";
+
+export const AccordionBase = {
+  Root: AccordionRoot,
+  RootProvider: AccordionRootProvider,
+  Item: AccordionItem,
+  ItemTrigger: AccordionItemTrigger,
+  ItemContent: AccordionItemContent,
+  ItemIndicator: AccordionItemIndicator,
+};
+```
+
+`src/components/accordion/index.ts`:
+
+```ts
+import { AccordionBase } from "./accordion.base";
+
+const Accordion = AccordionBase.Root;
+const AccordionItem = AccordionBase.Item;
+const AccordionItemContent = AccordionBase.ItemContent;
+
+export { default as AccordionItemTrigger } from "./accordion-item-trigger.vue";
+export { Accordion, AccordionItem, AccordionItemContent, AccordionBase };
+export { accordionVariants, type AccordionVariants } from "../recipes/accordion";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

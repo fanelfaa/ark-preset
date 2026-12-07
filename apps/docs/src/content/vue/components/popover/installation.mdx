@@ -1,0 +1,377 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add popover -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/popover.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const popoverVariants = tv({
+  slots: {
+    root: "relative inline-flex",
+    trigger: "inline-flex",
+    positioner: "fixed",
+    content:
+      "z-50 w-72 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+    title: "text-lg font-semibold leading-none tracking-tight mb-1",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none",
+    arrow: "",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+    indicator: "h-4 w-4",
+  },
+});
+
+export type PopoverVariants = VariantProps<typeof popoverVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/popover/popover-arrow.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PopoverArrow as ArkPopoverArrow,
+  PopoverArrowTip as ArkPopoverArrowTip,
+  type PopoverArrowProps,
+} from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverArrowProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverArrow
+    v-bind="{ ...$attrs, class: styles.arrow({ class: $attrs.class as ClassValue }) }"
+  >
+    <template #default>
+      <slot><ArkPopoverArrowTip :class="styles.arrowTip()" /></slot>
+    </template>
+  </ArkPopoverArrow>
+</template>
+```
+
+`src/components/popover/popover-close-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PopoverCloseTrigger as ArkPopoverCloseTrigger,
+  type PopoverCloseTriggerProps,
+} from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverCloseTriggerProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverCloseTrigger
+    v-bind="{
+      ...$attrs,
+      class: styles.closeTrigger({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverCloseTrigger>
+</template>
+```
+
+`src/components/popover/popover-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { PopoverContent as ArkPopoverContent, type PopoverContentProps } from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverContentProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverContent
+    v-bind="{
+      ...$attrs,
+      class: styles.content({ class: $attrs.class as ClassValue }),
+      style: [{ '--arrow-size': '10px' }, $attrs.style],
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverContent>
+</template>
+```
+
+`src/components/popover/popover-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import { PopoverBase } from "./popover.base";
+
+defineOptions({ inheritAttrs: false });
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <PopoverBase.Positioner>
+      <PopoverBase.Content v-bind="$attrs">
+        <PopoverBase.Arrow />
+        <slot />
+        <PopoverBase.CloseTrigger aria-label="Close">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="size-4"
+          >
+            <path d="M18 6L6 18" />
+            <path d="M6 6l12 12" />
+          </svg>
+        </PopoverBase.CloseTrigger>
+      </PopoverBase.Content>
+    </PopoverBase.Positioner>
+  </Teleport>
+</template>
+```
+
+`src/components/popover/popover-description.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PopoverDescription as ArkPopoverDescription,
+  type PopoverDescriptionProps,
+} from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverDescriptionProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverDescription
+    v-bind="{
+      ...$attrs,
+      class: styles.description({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverDescription>
+</template>
+```
+
+`src/components/popover/popover-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PopoverIndicator as ArkPopoverIndicator,
+  type PopoverIndicatorProps,
+} from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverIndicatorProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverIndicator
+    v-bind="{
+      ...$attrs,
+      class: styles.indicator({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverIndicator>
+</template>
+```
+
+`src/components/popover/popover-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PopoverPositioner as ArkPopoverPositioner,
+  type PopoverPositionerProps,
+} from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverPositionerProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverPositioner
+    v-bind="{
+      ...$attrs,
+      class: styles.positioner({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverPositioner>
+</template>
+```
+
+`src/components/popover/popover-title.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { PopoverTitle as ArkPopoverTitle, type PopoverTitleProps } from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { popoverVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PopoverTitleProps {}
+defineProps<Props>();
+
+const styles = popoverVariants();
+</script>
+
+<template>
+  <ArkPopoverTitle
+    v-bind="{
+      ...$attrs,
+      class: styles.title({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverTitle>
+</template>
+```
+
+`src/components/popover/popover-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { PopoverTrigger as ArkPopoverTrigger } from "@ark-ui/vue/popover";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/popover";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkPopoverTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPopoverTrigger>
+</template>
+```
+
+`src/components/popover/popover.base.ts`:
+
+```ts
+import {
+  PopoverRoot,
+  PopoverRootProvider,
+  PopoverAnchor,
+  PopoverArrowTip,
+  PopoverContext,
+} from "@ark-ui/vue/popover";
+import PopoverTrigger from "./popover-trigger.base.vue";
+import PopoverContent from "./popover-content.base.vue";
+import PopoverTitle from "./popover-title.base.vue";
+import PopoverDescription from "./popover-description.base.vue";
+import PopoverCloseTrigger from "./popover-close-trigger.base.vue";
+import PopoverArrow from "./popover-arrow.base.vue";
+import PopoverIndicator from "./popover-indicator.base.vue";
+import PopoverPositioner from "./popover-positioner.base.vue";
+
+export const PopoverBase = {
+  Root: PopoverRoot,
+  RootProvider: PopoverRootProvider,
+  Trigger: PopoverTrigger,
+  Content: PopoverContent,
+  Title: PopoverTitle,
+  Description: PopoverDescription,
+  CloseTrigger: PopoverCloseTrigger,
+  Arrow: PopoverArrow,
+  Indicator: PopoverIndicator,
+  Positioner: PopoverPositioner,
+  Anchor: PopoverAnchor,
+  ArrowTip: PopoverArrowTip,
+  Context: PopoverContext,
+};
+```
+
+`src/components/popover/index.ts`:
+
+```ts
+import { PopoverBase } from "./popover.base";
+
+const Popover = PopoverBase.Root;
+const PopoverTrigger = PopoverBase.Trigger;
+const PopoverTitle = PopoverBase.Title;
+const PopoverDescription = PopoverBase.Description;
+
+export { default as PopoverContent } from "./popover-content.vue";
+export { Popover, PopoverTrigger, PopoverTitle, PopoverDescription, PopoverBase };
+export { popoverVariants, type PopoverVariants } from "../recipes/popover";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/vue/components/button).

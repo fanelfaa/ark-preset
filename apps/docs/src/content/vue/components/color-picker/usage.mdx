@@ -1,0 +1,41 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ColorPickerBasicDemo from '@vue-demos/color-picker-demo/ColorPickerBasicDemo.vue';
+import ColorPickerBasicDemoCode from '@vue-demos/color-picker-demo/ColorPickerBasicDemo.vue?code';
+import ColorPickerInlineDemo from '@vue-demos/color-picker-demo/ColorPickerInlineDemo.vue';
+import ColorPickerInlineDemoCode from '@vue-demos/color-picker-demo/ColorPickerInlineDemo.vue?code';
+import ColorPickerControlledDemo from '@vue-demos/color-picker-demo/ColorPickerControlledDemo.vue';
+import ColorPickerControlledDemoCode from '@vue-demos/color-picker-demo/ColorPickerControlledDemo.vue?code';
+import ColorPickerAdvancedDemo from '@vue-demos/color-picker-demo/ColorPickerAdvancedDemo.vue';
+import ColorPickerAdvancedDemoCode from '@vue-demos/color-picker-demo/ColorPickerAdvancedDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={ColorPickerBasicDemoCode}>
+  <ColorPickerBasicDemo client:load />
+</ComponentPreview>
+
+### Inline
+
+For inline rendering (no popover), use the `inline` prop:
+
+<ComponentPreview lang="vue" code={ColorPickerInlineDemoCode}>
+  <ColorPickerInlineDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+<ComponentPreview lang="vue" code={ColorPickerControlledDemoCode}>
+  <ColorPickerControlledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+For advanced layouts with custom composition, import `ColorPickerBase` to access individual parts:
+
+<ComponentPreview lang="vue" code={ColorPickerAdvancedDemoCode}>
+  <ColorPickerAdvancedDemo client:load />
+</ComponentPreview>
+

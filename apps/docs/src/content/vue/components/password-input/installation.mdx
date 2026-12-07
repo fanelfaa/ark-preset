@@ -1,0 +1,394 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add password-input -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/password-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const passwordInputVariants = tv({
+  slots: {
+    root: "grid gap-1.5",
+    control: "relative",
+    input:
+      "flex h-8 w-full rounded-md border border-input bg-background px-2.5 py-1.5 pr-8 text-base md:text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[invalid]:border-destructive data-[invalid]:focus-visible:ring-destructive",
+    visibilityTrigger:
+      "absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center size-6 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    indicator: "inline-flex items-center justify-center",
+  },
+  variants: {
+    disabled: {
+      true: {
+        root: "opacity-50 cursor-not-allowed",
+        visibilityTrigger: "pointer-events-none",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+});
+
+export type PasswordInputVariants = VariantProps<typeof passwordInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/password-input/password-input-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PasswordInputControl as ArkPasswordInputControl,
+  type PasswordInputControlProps,
+} from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { passwordInputVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PasswordInputControlProps {}
+defineProps<Props>();
+
+const styles = passwordInputVariants();
+</script>
+
+<template>
+  <ArkPasswordInputControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPasswordInputControl>
+</template>
+```
+
+`src/components/password-input/password-input-control.vue`:
+
+```vue
+<script setup lang="ts">
+import { PasswordInputBase } from "./password-input.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <PasswordInputBase.Control>
+    <PasswordInputBase.Field v-bind="$attrs" />
+    <PasswordInputBase.VisibilityTrigger>
+      <PasswordInputBase.Indicator>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <template #fallback>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+            />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          </svg>
+        </template>
+      </PasswordInputBase.Indicator>
+    </PasswordInputBase.VisibilityTrigger>
+  </PasswordInputBase.Control>
+</template>
+```
+
+`src/components/password-input/password-input-field.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PasswordInputInput as ArkPasswordInputInput,
+  type PasswordInputInputProps,
+} from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { passwordInputVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PasswordInputInputProps {}
+defineProps<Props>();
+
+const styles = passwordInputVariants();
+</script>
+
+<template>
+  <ArkPasswordInputInput
+    v-bind="{ ...$attrs, class: styles.input({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPasswordInputInput>
+</template>
+```
+
+`src/components/password-input/password-input-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PasswordInputIndicator as ArkPasswordInputIndicator,
+  type PasswordInputIndicatorProps,
+} from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { passwordInputVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PasswordInputIndicatorProps {}
+defineProps<Props>();
+
+const styles = passwordInputVariants();
+</script>
+
+<template>
+  <ArkPasswordInputIndicator
+    v-bind="{ ...$attrs, class: styles.indicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+    <template v-if="$slots.fallback" #fallback="slotProps">
+      <slot name="fallback" v-bind="slotProps" />
+    </template>
+  </ArkPasswordInputIndicator>
+</template>
+```
+
+`src/components/password-input/password-input-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { PasswordInputLabel as ArkPasswordInputLabel } from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ error?: boolean }>();
+</script>
+
+<template>
+  <ArkPasswordInputLabel
+    v-bind="{ ...$attrs, class: labelVariants({ error, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPasswordInputLabel>
+</template>
+```
+
+`src/components/password-input/password-input-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  PasswordInputRootProvider as ArkPasswordInputRootProvider,
+  type PasswordInputRootProviderProps,
+} from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { passwordInputVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: {
+    type: Object as PropType<PasswordInputRootProviderProps["value"]>,
+    required: true,
+  },
+});
+
+const styles = passwordInputVariants();
+</script>
+
+<template>
+  <ArkPasswordInputRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPasswordInputRootProvider>
+</template>
+```
+
+`src/components/password-input/password-input-root-provider.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { PasswordInputRootProviderProps } from "@ark-ui/vue/password-input";
+import { PasswordInputBase } from "./password-input.base";
+import PasswordInputControl from "./password-input-control.vue";
+
+defineProps({
+  value: {
+    type: Object as PropType<PasswordInputRootProviderProps["value"]>,
+    required: true,
+  },
+  label: { type: String, default: undefined },
+  error: { type: Boolean, default: false },
+  placeholder: { type: String, default: undefined },
+});
+</script>
+
+<template>
+  <PasswordInputBase.RootProvider :value="value">
+    <PasswordInputBase.Label v-if="label" :error="error">{{ label }}</PasswordInputBase.Label>
+    <PasswordInputControl :placeholder="placeholder" />
+  </PasswordInputBase.RootProvider>
+</template>
+```
+
+`src/components/password-input/password-input-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PasswordInputRoot as ArkPasswordInputRoot,
+  type PasswordInputRootProps,
+} from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { passwordInputVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PasswordInputRootProps {}
+defineProps<Props>();
+
+const styles = passwordInputVariants();
+</script>
+
+<template>
+  <ArkPasswordInputRoot
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPasswordInputRoot>
+</template>
+```
+
+`src/components/password-input/password-input-visibility-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  PasswordInputVisibilityTrigger as ArkPasswordInputVisibilityTrigger,
+  type PasswordInputVisibilityTriggerProps,
+} from "@ark-ui/vue/password-input";
+import type { ClassValue } from "tailwind-variants";
+import { passwordInputVariants } from "../recipes/password-input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ PasswordInputVisibilityTriggerProps {}
+defineProps<Props>();
+
+const styles = passwordInputVariants();
+</script>
+
+<template>
+  <ArkPasswordInputVisibilityTrigger
+    v-bind="{ ...$attrs, class: styles.visibilityTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkPasswordInputVisibilityTrigger>
+</template>
+```
+
+`src/components/password-input/password-input.base.ts`:
+
+```ts
+import PasswordInputRoot from "./password-input-root.base.vue";
+import PasswordInputRootProvider from "./password-input-root-provider.base.vue";
+import PasswordInputLabel from "./password-input-label.base.vue";
+import PasswordInputControl from "./password-input-control.base.vue";
+import PasswordInputField from "./password-input-field.base.vue";
+import PasswordInputVisibilityTrigger from "./password-input-visibility-trigger.base.vue";
+import PasswordInputIndicator from "./password-input-indicator.base.vue";
+
+export const PasswordInputBase = {
+  Root: PasswordInputRoot,
+  RootProvider: PasswordInputRootProvider,
+  Label: PasswordInputLabel,
+  Control: PasswordInputControl,
+  Field: PasswordInputField,
+  VisibilityTrigger: PasswordInputVisibilityTrigger,
+  Indicator: PasswordInputIndicator,
+};
+```
+
+`src/components/password-input/password-input.vue`:
+
+```vue
+<script setup lang="ts">
+import { PasswordInputBase } from "./password-input.base";
+import PasswordInputControl from "./password-input-control.vue";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{
+  label?: string;
+  error?: boolean;
+}>();
+
+// Attributes that belong on the native input; everything else goes to the root.
+const inputKeys = new Set([
+  "placeholder",
+  "type",
+  "form",
+  "value",
+  "onInput",
+  "onChange",
+  "onBlur",
+]);
+
+function split(attrs: Record<string, unknown>, input: boolean) {
+  return Object.fromEntries(Object.entries(attrs).filter(([key]) => inputKeys.has(key) === input));
+}
+</script>
+
+<template>
+  <PasswordInputBase.Root v-bind="split($attrs, false)">
+    <PasswordInputBase.Label v-if="label" :error="error">{{ label }}</PasswordInputBase.Label>
+    <PasswordInputControl v-bind="split($attrs, true)" />
+  </PasswordInputBase.Root>
+</template>
+```
+
+`src/components/password-input/index.ts`:
+
+```ts
+export { default as PasswordInput } from "./password-input.vue";
+export { default as PasswordInputRootProvider } from "./password-input-root-provider.vue";
+export { PasswordInputBase } from "./password-input.base";
+export { passwordInputVariants, type PasswordInputVariants } from "../recipes/password-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

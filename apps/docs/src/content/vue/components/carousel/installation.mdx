@@ -1,0 +1,415 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add carousel -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/carousel.ts`:
+
+```ts
+import { tv } from "tailwind-variants";
+
+export const carouselVariants = tv({
+  slots: {
+    root: "flex flex-col relative w-full",
+    control: "flex items-center justify-between gap-2",
+    itemGroup: "flex flex-1 overflow-hidden rounded-lg",
+    item: "flex-0 flex-shrink-0 min-w-0",
+    prevTrigger:
+      "inline-flex items-center justify-center size-9 cursor-pointer rounded-md border border-input bg-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+    nextTrigger:
+      "inline-flex items-center justify-center size-9 cursor-pointer rounded-md border border-input bg-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+    indicatorGroup: "flex justify-center gap-2",
+    indicator:
+      "size-2.5 rounded-full bg-muted data-[current]:bg-foreground cursor-pointer transition-colors",
+    autoplayTrigger:
+      "inline-flex items-center justify-center size-8 rounded-full bg-background/80 transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent",
+    progressText: "text-sm font-medium font-variant-numeric tabular-nums",
+  },
+});
+
+export type CarouselVariants = ReturnType<typeof carouselVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/carousel/carousel-autoplay-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselAutoplayTrigger as ArkCarouselAutoplayTrigger,
+  type CarouselAutoplayTriggerProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselAutoplayTriggerProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselAutoplayTrigger
+    v-bind="{ ...$attrs, class: styles.autoplayTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselAutoplayTrigger>
+</template>
+```
+
+`src/components/carousel/carousel-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselControl as ArkCarouselControl,
+  type CarouselControlProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselControlProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselControl>
+</template>
+```
+
+`src/components/carousel/carousel-indicator-group.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselIndicatorGroup as ArkCarouselIndicatorGroup,
+  type CarouselIndicatorGroupProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselIndicatorGroupProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselIndicatorGroup
+    v-bind="{ ...$attrs, class: styles.indicatorGroup({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselIndicatorGroup>
+</template>
+```
+
+`src/components/carousel/carousel-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { CarouselIndicator as ArkCarouselIndicator } from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  index: { type: Number, required: true },
+});
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselIndicator
+    :index="index"
+    v-bind="{ ...$attrs, class: styles.indicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselIndicator>
+</template>
+```
+
+`src/components/carousel/carousel-item-group.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselItemGroup as ArkCarouselItemGroup,
+  type CarouselItemGroupProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselItemGroupProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselItemGroup
+    v-bind="{ ...$attrs, class: styles.itemGroup({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselItemGroup>
+</template>
+```
+
+`src/components/carousel/carousel-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { CarouselItem as ArkCarouselItem } from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  index: { type: Number, required: true },
+});
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselItem
+    :index="index"
+    v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselItem>
+</template>
+```
+
+`src/components/carousel/carousel-next-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselNextTrigger as ArkCarouselNextTrigger,
+  type CarouselNextTriggerProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselNextTriggerProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselNextTrigger
+    v-bind="{ ...$attrs, class: styles.nextTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselNextTrigger>
+</template>
+```
+
+`src/components/carousel/carousel-prev-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselPrevTrigger as ArkCarouselPrevTrigger,
+  type CarouselPrevTriggerProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselPrevTriggerProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselPrevTrigger
+    v-bind="{ ...$attrs, class: styles.prevTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselPrevTrigger>
+</template>
+```
+
+`src/components/carousel/carousel-progress-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  CarouselProgressText as ArkCarouselProgressText,
+  type CarouselProgressTextProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ CarouselProgressTextProps {}
+defineProps<Props>();
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselProgressText
+    v-bind="{ ...$attrs, class: styles.progressText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselProgressText>
+</template>
+```
+
+`src/components/carousel/carousel-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  CarouselRootProvider as ArkCarouselRootProvider,
+  type CarouselRootProviderProps,
+} from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<CarouselRootProviderProps["value"]>, required: true },
+});
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselRootProvider>
+</template>
+```
+
+`src/components/carousel/carousel-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { CarouselRoot as ArkCarouselRoot } from "@ark-ui/vue/carousel";
+import type { ClassValue } from "tailwind-variants";
+import { carouselVariants } from "../recipes/carousel";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  slideCount: { type: Number, required: true },
+});
+
+const styles = carouselVariants();
+</script>
+
+<template>
+  <ArkCarouselRoot
+    :slide-count="slideCount"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkCarouselRoot>
+</template>
+```
+
+`src/components/carousel/carousel.base.ts`:
+
+```ts
+import { CarouselAutoplayIndicator } from "@ark-ui/vue/carousel";
+import CarouselRoot from "./carousel-root.base.vue";
+import CarouselRootProvider from "./carousel-root-provider.base.vue";
+import CarouselControl from "./carousel-control.base.vue";
+import CarouselItemGroup from "./carousel-item-group.base.vue";
+import CarouselItem from "./carousel-item.base.vue";
+import CarouselPrevTrigger from "./carousel-prev-trigger.base.vue";
+import CarouselNextTrigger from "./carousel-next-trigger.base.vue";
+import CarouselIndicatorGroup from "./carousel-indicator-group.base.vue";
+import CarouselIndicator from "./carousel-indicator.base.vue";
+import CarouselAutoplayTrigger from "./carousel-autoplay-trigger.base.vue";
+import CarouselProgressText from "./carousel-progress-text.base.vue";
+
+export const CarouselBase = {
+  Root: CarouselRoot,
+  RootProvider: CarouselRootProvider,
+  Control: CarouselControl,
+  ItemGroup: CarouselItemGroup,
+  Item: CarouselItem,
+  PrevTrigger: CarouselPrevTrigger,
+  NextTrigger: CarouselNextTrigger,
+  IndicatorGroup: CarouselIndicatorGroup,
+  Indicator: CarouselIndicator,
+  AutoplayTrigger: CarouselAutoplayTrigger,
+  ProgressText: CarouselProgressText,
+  AutoplayIndicator: CarouselAutoplayIndicator,
+};
+```
+
+`src/components/carousel/index.ts`:
+
+```ts
+import { CarouselBase } from "./carousel.base";
+
+const Carousel = CarouselBase.Root;
+const CarouselControl = CarouselBase.Control;
+const CarouselItemGroup = CarouselBase.ItemGroup;
+const CarouselItem = CarouselBase.Item;
+const CarouselPrevTrigger = CarouselBase.PrevTrigger;
+const CarouselNextTrigger = CarouselBase.NextTrigger;
+const CarouselIndicatorGroup = CarouselBase.IndicatorGroup;
+const CarouselIndicator = CarouselBase.Indicator;
+const CarouselAutoplayTrigger = CarouselBase.AutoplayTrigger;
+const CarouselProgressText = CarouselBase.ProgressText;
+
+export {
+  Carousel,
+  CarouselControl,
+  CarouselItemGroup,
+  CarouselItem,
+  CarouselPrevTrigger,
+  CarouselNextTrigger,
+  CarouselIndicatorGroup,
+  CarouselIndicator,
+  CarouselAutoplayTrigger,
+  CarouselProgressText,
+  CarouselBase,
+};
+
+export { carouselVariants, type CarouselVariants } from "../recipes/carousel";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

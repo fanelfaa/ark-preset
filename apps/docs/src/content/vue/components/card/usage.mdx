@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import CardBasicDemo from "@vue-demos/card-demo/CardBasicDemo.vue";
+import CardBasicDemoCode from "@vue-demos/card-demo/CardBasicDemo.vue?code";
+import CardNotificationsDemo from "@vue-demos/card-demo/CardNotificationsDemo.vue";
+import CardNotificationsDemoCode from "@vue-demos/card-demo/CardNotificationsDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={CardBasicDemoCode}>
+  <CardBasicDemo client:load />
+</ComponentPreview>
+
+### Notifications
+
+A card example displaying notification items.
+
+<ComponentPreview lang="vue" code={CardNotificationsDemoCode}>
+  <CardNotificationsDemo client:load />
+</ComponentPreview>

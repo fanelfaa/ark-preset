@@ -1,0 +1,255 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add hover-card -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/hover-card.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const hoverCardVariants = tv({
+  slots: {
+    root: "inline-flex",
+    trigger:
+      "inline-flex items-center justify-center gap-2 rounded-md border border-input bg-transparent px-4 py-2 text-sm font-medium text-foreground ring-offset-background transition-colors hover:bg-accent max-sm:select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    positioner: "",
+    content:
+      "z-[100] w-72 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+    arrow: "[--arrow-size:10px]",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+  },
+});
+
+export type HoverCardVariants = VariantProps<typeof hoverCardVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/hover-card/hover-card-arrow-tip.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  HoverCardArrowTip as ArkHoverCardArrowTip,
+  type HoverCardArrowTipProps,
+} from "@ark-ui/vue/hover-card";
+import type { ClassValue } from "tailwind-variants";
+import { hoverCardVariants } from "../recipes/hover-card";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ HoverCardArrowTipProps {}
+defineProps<Props>();
+
+const styles = hoverCardVariants();
+</script>
+
+<template>
+  <ArkHoverCardArrowTip
+    v-bind="{
+      ...$attrs,
+      class: styles.arrowTip({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkHoverCardArrowTip>
+</template>
+```
+
+`src/components/hover-card/hover-card-arrow.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  HoverCardArrow as ArkHoverCardArrow,
+  type HoverCardArrowProps,
+} from "@ark-ui/vue/hover-card";
+import type { ClassValue } from "tailwind-variants";
+import { hoverCardVariants } from "../recipes/hover-card";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ HoverCardArrowProps {}
+defineProps<Props>();
+
+const styles = hoverCardVariants();
+</script>
+
+<template>
+  <ArkHoverCardArrow
+    v-bind="{
+      ...$attrs,
+      class: styles.arrow({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkHoverCardArrow>
+</template>
+```
+
+`src/components/hover-card/hover-card-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  HoverCardContent as ArkHoverCardContent,
+  type HoverCardContentProps,
+} from "@ark-ui/vue/hover-card";
+import type { ClassValue } from "tailwind-variants";
+import { hoverCardVariants } from "../recipes/hover-card";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ HoverCardContentProps {}
+defineProps<Props>();
+
+const styles = hoverCardVariants();
+</script>
+
+<template>
+  <ArkHoverCardContent
+    v-bind="{
+      ...$attrs,
+      class: styles.content({ class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkHoverCardContent>
+</template>
+```
+
+`src/components/hover-card/hover-card-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { HoverCardBase } from "./hover-card.base";
+
+defineOptions({ inheritAttrs: false });
+
+/** When true, renders an arrow pointing to the trigger element */
+defineProps({ useArrow: { type: Boolean, default: false } });
+</script>
+
+<template>
+  <HoverCardBase.Positioner>
+    <HoverCardBase.Content v-bind="$attrs">
+      <HoverCardBase.Arrow v-if="useArrow">
+        <HoverCardBase.ArrowTip />
+      </HoverCardBase.Arrow>
+      <slot />
+    </HoverCardBase.Content>
+  </HoverCardBase.Positioner>
+</template>
+```
+
+`src/components/hover-card/hover-card-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import {
+  HoverCardPositioner as ArkHoverCardPositioner,
+  type HoverCardPositionerProps,
+} from "@ark-ui/vue/hover-card";
+import type { ClassValue } from "tailwind-variants";
+import { hoverCardVariants } from "../recipes/hover-card";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ HoverCardPositionerProps {}
+defineProps<Props>();
+
+const styles = hoverCardVariants();
+
+// Teleported content is not server-rendered; mount it on the client to avoid hydration mismatches.
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+</script>
+
+<template>
+  <Teleport v-if="mounted" to="body">
+    <ArkHoverCardPositioner
+      v-bind="{ ...$attrs, class: styles.positioner({ class: $attrs.class as ClassValue }) }"
+    >
+      <template v-if="$slots.default" #default><slot /></template>
+    </ArkHoverCardPositioner>
+  </Teleport>
+</template>
+```
+
+`src/components/hover-card/hover-card-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { HoverCardTrigger as ArkHoverCardTrigger } from "@ark-ui/vue/hover-card";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/hover-card";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkHoverCardTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkHoverCardTrigger>
+</template>
+```
+
+`src/components/hover-card/hover-card.base.ts`:
+
+```ts
+import { HoverCardRoot, HoverCardRootProvider } from "@ark-ui/vue/hover-card";
+import HoverCardTrigger from "./hover-card-trigger.base.vue";
+import HoverCardPositioner from "./hover-card-positioner.base.vue";
+import HoverCardContent from "./hover-card-content.base.vue";
+import HoverCardArrow from "./hover-card-arrow.base.vue";
+import HoverCardArrowTip from "./hover-card-arrow-tip.base.vue";
+
+export const HoverCardBase = {
+  Root: HoverCardRoot,
+  RootProvider: HoverCardRootProvider,
+  Trigger: HoverCardTrigger,
+  Positioner: HoverCardPositioner,
+  Content: HoverCardContent,
+  Arrow: HoverCardArrow,
+  ArrowTip: HoverCardArrowTip,
+};
+```
+
+`src/components/hover-card/index.ts`:
+
+```ts
+import { HoverCardBase } from "./hover-card.base";
+
+const HoverCard = HoverCardBase.Root;
+const HoverCardTrigger = HoverCardBase.Trigger;
+
+export { default as HoverCardContent } from "./hover-card-content.vue";
+export { HoverCard, HoverCardTrigger, HoverCardBase };
+export { hoverCardVariants, type HoverCardVariants } from "../recipes/hover-card";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/vue/components/button).

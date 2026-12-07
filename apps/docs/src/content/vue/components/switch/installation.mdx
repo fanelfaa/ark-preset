@@ -1,0 +1,250 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add switch -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/switch.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const switchVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-2 data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+    control:
+      "inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+    thumb:
+      "pointer-events-none block size-4 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0",
+  },
+});
+
+export type SwitchVariants = VariantProps<typeof switchVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/switch/switch-control.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SwitchControl as ArkSwitchControl, type SwitchControlProps } from "@ark-ui/vue/switch";
+import type { ClassValue } from "tailwind-variants";
+import { switchVariants } from "../recipes/switch";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SwitchControlProps {}
+defineProps<Props>();
+
+const styles = switchVariants();
+</script>
+
+<template>
+  <ArkSwitchControl
+    v-bind="{ ...$attrs, class: styles.control({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSwitchControl>
+</template>
+```
+
+`src/components/switch/switch-control.vue`:
+
+```vue
+<script setup lang="ts">
+import { SwitchBase } from "./switch.base";
+</script>
+
+<template>
+  <SwitchBase.Control>
+    <SwitchBase.Thumb />
+  </SwitchBase.Control>
+  <SwitchBase.HiddenInput />
+</template>
+```
+
+`src/components/switch/switch-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SwitchLabel as ArkSwitchLabel, type SwitchLabelProps } from "@ark-ui/vue/switch";
+import type { ClassValue } from "tailwind-variants";
+import { labelVariants } from "../recipes/switch";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SwitchLabelProps {}
+defineProps<Props>();
+</script>
+
+<template>
+  <ArkSwitchLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSwitchLabel>
+</template>
+```
+
+`src/components/switch/switch-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import {
+  SwitchRootProvider as ArkSwitchRootProvider,
+  type SwitchRootProviderProps,
+} from "@ark-ui/vue/switch";
+import type { ClassValue } from "tailwind-variants";
+import { switchVariants } from "../recipes/switch";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<SwitchRootProviderProps["value"]>, required: true },
+});
+
+const styles = switchVariants();
+</script>
+
+<template>
+  <ArkSwitchRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSwitchRootProvider>
+</template>
+```
+
+`src/components/switch/switch-root-provider.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { SwitchRootProviderProps } from "@ark-ui/vue/switch";
+import { SwitchBase } from "./switch.base";
+import SwitchControl from "./switch-control.vue";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: Object as PropType<SwitchRootProviderProps["value"]>, required: true },
+});
+</script>
+
+<template>
+  <SwitchBase.RootProvider v-bind="$attrs" :value="value">
+    <SwitchControl />
+    <slot />
+  </SwitchBase.RootProvider>
+</template>
+```
+
+`src/components/switch/switch-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SwitchRoot as ArkSwitchRoot, type SwitchRootProps } from "@ark-ui/vue/switch";
+import type { ClassValue } from "tailwind-variants";
+import { switchVariants } from "../recipes/switch";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SwitchRootProps {}
+defineProps<Props>();
+
+const styles = switchVariants();
+</script>
+
+<template>
+  <ArkSwitchRoot v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }">
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSwitchRoot>
+</template>
+```
+
+`src/components/switch/switch-thumb.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { SwitchThumb as ArkSwitchThumb, type SwitchThumbProps } from "@ark-ui/vue/switch";
+import type { ClassValue } from "tailwind-variants";
+import { switchVariants } from "../recipes/switch";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ SwitchThumbProps {}
+defineProps<Props>();
+
+const styles = switchVariants();
+</script>
+
+<template>
+  <ArkSwitchThumb
+    v-bind="{ ...$attrs, class: styles.thumb({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkSwitchThumb>
+</template>
+```
+
+`src/components/switch/switch.base.ts`:
+
+```ts
+import { SwitchHiddenInput } from "@ark-ui/vue/switch";
+import SwitchRoot from "./switch-root.base.vue";
+import SwitchRootProvider from "./switch-root-provider.base.vue";
+import SwitchControl from "./switch-control.base.vue";
+import SwitchThumb from "./switch-thumb.base.vue";
+import SwitchLabel from "./switch-label.base.vue";
+
+export const SwitchBase = {
+  Root: SwitchRoot,
+  RootProvider: SwitchRootProvider,
+  Control: SwitchControl,
+  Thumb: SwitchThumb,
+  Label: SwitchLabel,
+  HiddenInput: SwitchHiddenInput,
+};
+```
+
+`src/components/switch/switch.vue`:
+
+```vue
+<script setup lang="ts">
+import { SwitchBase } from "./switch.base";
+import SwitchControl from "./switch-control.vue";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <SwitchBase.Root v-bind="$attrs">
+    <SwitchControl />
+    <slot />
+  </SwitchBase.Root>
+</template>
+```
+
+`src/components/switch/index.ts`:
+
+```ts
+import { SwitchBase } from "./switch.base";
+
+const SwitchLabel = SwitchBase.Label;
+
+export { default as Switch } from "./switch.vue";
+export { default as SwitchRootProvider } from "./switch-root-provider.vue";
+export { SwitchLabel, SwitchBase };
+export { switchVariants, type SwitchVariants } from "../recipes/switch";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

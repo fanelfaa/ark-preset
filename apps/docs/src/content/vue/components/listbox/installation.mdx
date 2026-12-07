@@ -1,0 +1,373 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add listbox -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/listbox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const listboxVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1",
+    content: "flex flex-col gap-0.5 rounded-md border border-border bg-background p-1 outline-none",
+    item: [
+      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none transition-colors",
+      "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "hover:bg-muted",
+      "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+      "data-[state=checked]:bg-primary/15 data-[state=checked]:text-primary data-[state=checked]:font-medium",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    ],
+    itemText: "flex-1 text-sm",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  },
+  variants: {
+    orientation: {
+      vertical: {
+        root: "flex-col",
+        content: "flex-col",
+      },
+      horizontal: {
+        root: "flex-row",
+        content: "flex-row",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type ListboxVariants = VariantProps<typeof listboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/listbox/listbox-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, type PropType } from "vue";
+import { ListboxContent as ArkListboxContent } from "@ark-ui/vue/listbox";
+import type { ClassValue } from "tailwind-variants";
+import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+import { listboxOrientationKey } from "./listbox-context";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  orientation: { type: String as PropType<ListboxVariants["orientation"]>, default: undefined },
+});
+
+const ctxOrientation = inject(listboxOrientationKey, undefined);
+const styles = listboxVariants();
+</script>
+
+<template>
+  <ArkListboxContent
+    v-bind="{
+      ...$attrs,
+      class: styles.content({
+        orientation: orientation ?? ctxOrientation,
+        class: $attrs.class as ClassValue,
+      }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkListboxContent>
+</template>
+```
+
+`src/components/listbox/listbox-context.ts`:
+
+```ts
+import type { InjectionKey, Ref } from "vue";
+import type { ListboxVariants } from "../recipes/listbox";
+
+export const listboxOrientationKey: InjectionKey<Ref<ListboxVariants["orientation"]>> =
+  Symbol("listbox-orientation");
+```
+
+`src/components/listbox/listbox-item-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ListboxItemIndicator as ArkListboxItemIndicator,
+  type ListboxItemIndicatorProps,
+} from "@ark-ui/vue/listbox";
+import type { ClassValue } from "tailwind-variants";
+import { listboxVariants } from "../recipes/listbox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ListboxItemIndicatorProps {}
+defineProps<Props>();
+
+const styles = listboxVariants();
+</script>
+
+<template>
+  <ArkListboxItemIndicator
+    v-bind="{ ...$attrs, class: styles.itemIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkListboxItemIndicator>
+</template>
+```
+
+`src/components/listbox/listbox-item-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  ListboxItemText as ArkListboxItemText,
+  type ListboxItemTextProps,
+} from "@ark-ui/vue/listbox";
+import type { ClassValue } from "tailwind-variants";
+import { listboxVariants } from "../recipes/listbox";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ ListboxItemTextProps {}
+defineProps<Props>();
+
+const styles = listboxVariants();
+</script>
+
+<template>
+  <ArkListboxItemText
+    v-bind="{ ...$attrs, class: styles.itemText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkListboxItemText>
+</template>
+```
+
+`src/components/listbox/listbox-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { inject, type PropType } from "vue";
+import { ListboxItem as ArkListboxItem } from "@ark-ui/vue/listbox";
+import type { ClassValue } from "tailwind-variants";
+import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+import { listboxOrientationKey } from "./listbox-context";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  item: { type: null as unknown as PropType<unknown>, required: true },
+  orientation: { type: String as PropType<ListboxVariants["orientation"]>, default: undefined },
+});
+
+const ctxOrientation = inject(listboxOrientationKey, undefined);
+const styles = listboxVariants();
+</script>
+
+<template>
+  <ArkListboxItem
+    :item="item"
+    v-bind="{
+      ...$attrs,
+      class: styles.item({
+        orientation: orientation ?? ctxOrientation,
+        class: $attrs.class as ClassValue,
+      }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkListboxItem>
+</template>
+```
+
+`src/components/listbox/listbox-item.vue`:
+
+```vue
+<script setup lang="ts">
+import { ListboxBase } from "./listbox.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ item: unknown }>();
+</script>
+
+<template>
+  <ListboxBase.Item :item="item" v-bind="$attrs">
+    <ListboxBase.ItemText><slot /></ListboxBase.ItemText>
+    <ListboxBase.ItemIndicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </ListboxBase.ItemIndicator>
+  </ListboxBase.Item>
+</template>
+```
+
+`src/components/listbox/listbox-root-provider.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef, type PropType } from "vue";
+import {
+  ListboxRootProvider as ArkListboxRootProvider,
+  type ListboxRootProviderProps,
+} from "@ark-ui/vue/listbox";
+import type { ClassValue } from "tailwind-variants";
+import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+import { listboxOrientationKey } from "./listbox-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  value: {
+    type: Object as PropType<ListboxRootProviderProps<any>["value"]>,
+    required: true,
+  },
+  orientation: { type: String as PropType<ListboxVariants["orientation"]>, default: undefined },
+});
+
+provide(listboxOrientationKey, toRef(props, "orientation"));
+
+const styles = listboxVariants();
+</script>
+
+<template>
+  <ArkListboxRootProvider
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.root({ orientation, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkListboxRootProvider>
+</template>
+```
+
+`src/components/listbox/listbox-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { provide, toRef, type PropType } from "vue";
+import { ListboxRoot as ArkListboxRoot, type ListboxRootProps } from "@ark-ui/vue/listbox";
+import type { ClassValue } from "tailwind-variants";
+import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+import { listboxOrientationKey } from "./listbox-context";
+
+defineOptions({ inheritAttrs: false });
+
+const props = defineProps({
+  collection: {
+    type: Object as PropType<ListboxRootProps<any>["collection"]>,
+    required: true,
+  },
+  orientation: { type: String as PropType<ListboxVariants["orientation"]>, default: undefined },
+});
+
+provide(listboxOrientationKey, toRef(props, "orientation"));
+
+const styles = listboxVariants();
+</script>
+
+<template>
+  <ArkListboxRoot
+    :collection="collection"
+    :orientation="orientation"
+    v-bind="{ ...$attrs, class: styles.root({ orientation, class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkListboxRoot>
+</template>
+```
+
+`src/components/listbox/listbox.base.ts`:
+
+```ts
+import {
+  ListboxEmpty,
+  ListboxInput,
+  ListboxItemGroup,
+  ListboxItemGroupLabel,
+  ListboxValueText,
+} from "@ark-ui/vue/listbox";
+import ListboxRoot from "./listbox-root.base.vue";
+import ListboxRootProvider from "./listbox-root-provider.base.vue";
+import ListboxContent from "./listbox-content.base.vue";
+import ListboxItem from "./listbox-item.base.vue";
+import ListboxItemText from "./listbox-item-text.base.vue";
+import ListboxItemIndicator from "./listbox-item-indicator.base.vue";
+
+export const ListboxBase = {
+  Root: ListboxRoot,
+  RootProvider: ListboxRootProvider,
+  Content: ListboxContent,
+  Item: ListboxItem,
+  ItemText: ListboxItemText,
+  ItemIndicator: ListboxItemIndicator,
+  Empty: ListboxEmpty,
+  ItemGroup: ListboxItemGroup,
+  ItemGroupLabel: ListboxItemGroupLabel,
+  ValueText: ListboxValueText,
+  Input: ListboxInput,
+};
+```
+
+`src/components/listbox/listbox.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { ListboxRootProps } from "@ark-ui/vue/listbox";
+import { ListboxBase } from "./listbox.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  collection: {
+    type: Object as PropType<ListboxRootProps<any>["collection"]>,
+    required: true,
+  },
+});
+</script>
+
+<template>
+  <ListboxBase.Root :collection="collection" v-bind="$attrs">
+    <ListboxBase.Content><slot /></ListboxBase.Content>
+  </ListboxBase.Root>
+</template>
+```
+
+`src/components/listbox/index.ts`:
+
+```ts
+import { ListboxBase } from "./listbox.base";
+
+const ListboxContent = ListboxBase.Content;
+const ListboxEmpty = ListboxBase.Empty;
+const ListboxRootProvider = ListboxBase.RootProvider;
+
+export { default as Listbox } from "./listbox.vue";
+export { default as ListboxItem } from "./listbox-item.vue";
+export { ListboxContent, ListboxEmpty, ListboxRootProvider, ListboxBase };
+export { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

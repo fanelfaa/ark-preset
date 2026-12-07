@@ -1,0 +1,212 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add input -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const inputVariants = tv({
+  slots: {
+    root: "grid gap-1.5",
+    input:
+      "h-8 rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+    description: "text-sm text-muted-foreground",
+    error: "text-sm text-destructive",
+  },
+  variants: {
+    error: {
+      true: {
+        input: "border-destructive focus-visible:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type InputVariants = VariantProps<typeof inputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/input/input-description.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  FieldHelperText as ArkFieldHelperText,
+  type FieldHelperTextProps,
+} from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { inputVariants } from "../recipes/input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldHelperTextProps {}
+defineProps<Props>();
+
+const styles = inputVariants();
+</script>
+
+<template>
+  <ArkFieldHelperText
+    v-bind="{ ...$attrs, class: styles.description({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldHelperText>
+</template>
+```
+
+`src/components/input/input-error-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { FieldErrorText as ArkFieldErrorText, type FieldErrorTextProps } from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { inputVariants } from "../recipes/input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldErrorTextProps {}
+defineProps<Props>();
+
+const styles = inputVariants();
+</script>
+
+<template>
+  <ArkFieldErrorText
+    v-bind="{ ...$attrs, class: styles.error({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldErrorText>
+</template>
+```
+
+`src/components/input/input-field.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { FieldInput as ArkFieldInput } from "@ark-ui/vue/field";
+import { inputVariants } from "../recipes/input";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ error?: boolean }>();
+
+const styles = inputVariants();
+</script>
+
+<template>
+  <ArkFieldInput
+    v-bind="{ ...$attrs, class: styles.input({ error, class: $attrs.class as ClassValue }) }"
+  />
+</template>
+```
+
+`src/components/input/input-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { ClassValue } from "tailwind-variants";
+import { FieldLabel as ArkFieldLabel } from "@ark-ui/vue/field";
+import { labelVariants } from "../recipes/input";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <ArkFieldLabel
+    v-bind="{ ...$attrs, class: labelVariants({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldLabel>
+</template>
+```
+
+`src/components/input/input-root.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { FieldRoot as ArkFieldRoot, type FieldRootProps } from "@ark-ui/vue/field";
+import type { ClassValue } from "tailwind-variants";
+import { inputVariants } from "../recipes/input";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ FieldRootProps {}
+defineProps<Props>();
+
+const styles = inputVariants();
+</script>
+
+<template>
+  <ArkFieldRoot v-bind="{ ...$attrs, class: styles.root({ class: $attrs.class as ClassValue }) }">
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkFieldRoot>
+</template>
+```
+
+`src/components/input/input.base.ts`:
+
+```ts
+import InputRoot from "./input-root.base.vue";
+import InputLabel from "./input-label.base.vue";
+import InputField from "./input-field.base.vue";
+import InputDescription from "./input-description.base.vue";
+import InputErrorText from "./input-error-text.base.vue";
+
+export const InputBase = {
+  Root: InputRoot,
+  Label: InputLabel,
+  Field: InputField,
+  Description: InputDescription,
+  ErrorText: InputErrorText,
+};
+```
+
+`src/components/input/input.vue`:
+
+```vue
+<script setup lang="ts">
+import { InputBase } from "./input.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{
+  label?: string;
+  description?: string;
+  error?: string;
+}>();
+</script>
+
+<template>
+  <InputBase.Root :class="$attrs.class" :invalid="!!error">
+    <InputBase.Label v-if="label">{{ label }}</InputBase.Label>
+    <InputBase.Field v-bind="{ ...$attrs, class: undefined }" :error="!!error" />
+    <InputBase.Description v-if="description && !error">{{ description }}</InputBase.Description>
+    <InputBase.ErrorText v-if="error">{{ error }}</InputBase.ErrorText>
+  </InputBase.Root>
+</template>
+```
+
+`src/components/input/index.ts`:
+
+```ts
+export { default as Input } from "./input.vue";
+export { InputBase } from "./input.base";
+export { inputVariants, type InputVariants } from "../recipes/input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

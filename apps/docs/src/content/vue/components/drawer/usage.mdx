@@ -1,0 +1,61 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import DrawerBasicDemo from '@vue-demos/drawer-demo/DrawerBasicDemo.vue';
+import DrawerBasicDemoCode from '@vue-demos/drawer-demo/DrawerBasicDemo.vue?code';
+import DrawerWithFormDemo from '@vue-demos/drawer-demo/DrawerWithFormDemo.vue';
+import DrawerWithFormDemoCode from '@vue-demos/drawer-demo/DrawerWithFormDemo.vue?code';
+import DrawerRootProviderDemo from '@vue-demos/drawer-demo/DrawerRootProviderDemo.vue';
+import DrawerRootProviderDemoCode from '@vue-demos/drawer-demo/DrawerRootProviderDemo.vue?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic drawer that slides in from the screen edge.
+
+<ComponentPreview lang="vue" code={DrawerBasicDemoCode}>
+  <DrawerBasicDemo client:load />
+</ComponentPreview>
+
+### With Form
+
+Combine with form elements for profile editing, settings, or data entry.
+
+<ComponentPreview lang="vue" code={DrawerWithFormDemoCode}>
+  <DrawerWithFormDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `DrawerBase.RootProvider` when you need to access the drawer state outside of the component tree. This pattern uses the `useDrawer` composable from Ark UI to create a shared context.
+
+<ComponentPreview lang="vue" code={DrawerRootProviderDemoCode}>
+  <DrawerRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Drawer`** — manages its own state internally. Use for simple, self-contained usage.
+- **`DrawerBase.RootProvider`** — accepts a pre-created context via `useDrawer`. Use when you need to read or control the drawer state from outside the component tree.
+- **`DrawerBase.Context`** — a renderless component with a scoped slot that provides access to the drawer state. Use when you need to read the open/close state inside the drawer tree.
+
+Example using `DrawerBase.Context`:
+
+```vue
+<script setup lang="ts">
+import { Drawer, DrawerTrigger, DrawerContent, DrawerBase } from "@ark-preset/vue";
+</script>
+
+<template>
+  <Drawer>
+    <DrawerTrigger>Open</DrawerTrigger>
+    <DrawerContent>
+      <DrawerBase.Context v-slot="drawer">
+        <p>Drawer is {{ drawer.open ? "open" : "closed" }}</p>
+      </DrawerBase.Context>
+    </DrawerContent>
+  </Drawer>
+</template>
+```

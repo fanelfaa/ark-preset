@@ -1,0 +1,669 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add menu -f vue
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/menu.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const menuVariants = tv({
+  slots: {
+    root: "",
+    indicator: "size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-180",
+    positioner: "z-50",
+    content:
+      "min-w-[10rem] p-2 bg-popover text-popover-foreground border border-border rounded-lg shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 focus-visible:outline-none",
+    arrow: "",
+    arrowTip: "h-2 w-2 rotate-45 border-b border-l border-border bg-popover",
+    item: "flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[disabled]:opacity-50 data-[disabled]:pointer-events-none",
+    itemText: "text-sm",
+    itemIndicator: "size-4 shrink-0 hidden data-[state=checked]:block",
+    separator: "-mx-1 my-2 h-px bg-border/50",
+    contextTrigger:
+      "flex items-center gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent",
+    triggerItem:
+      "flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[state=open]:bg-accent",
+    checkboxItem:
+      "flex items-center gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[checked]:font-medium",
+    radioItem:
+      "flex items-center gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[checked]:font-medium",
+    itemGroup: "p-1",
+    itemGroupLabel: "px-2 py-1.5 text-xs text-muted-foreground",
+  },
+});
+
+export type MenuVariants = VariantProps<typeof menuVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/menu/menu-arrow-tip.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuArrowTip as ArkMenuArrowTip, type MenuArrowTipProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuArrowTipProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuArrowTip
+    v-bind="{ ...$attrs, class: styles.arrowTip({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuArrowTip>
+</template>
+```
+
+`src/components/menu/menu-arrow.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuArrow as ArkMenuArrow, type MenuArrowProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuArrowProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuArrow v-bind="{ ...$attrs, class: styles.arrow({ class: $attrs.class as ClassValue }) }">
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuArrow>
+</template>
+```
+
+`src/components/menu/menu-checkbox-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuCheckboxItem as ArkMenuCheckboxItem } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  value: { type: String, required: true },
+  checked: { type: Boolean, default: false },
+});
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuCheckboxItem
+    :value="value"
+    :checked="checked"
+    v-bind="{ ...$attrs, class: styles.checkboxItem({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuCheckboxItem>
+</template>
+```
+
+`src/components/menu/menu-content.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuContent as ArkMenuContent, type MenuContentProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuContentProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuContent
+    v-bind="{ ...$attrs, class: styles.content({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuContent>
+</template>
+```
+
+`src/components/menu/menu-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuBase } from "./menu.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <MenuBase.Positioner>
+    <MenuBase.Content v-bind="$attrs">
+      <MenuBase.Arrow />
+      <slot />
+    </MenuBase.Content>
+  </MenuBase.Positioner>
+</template>
+```
+
+`src/components/menu/menu-context-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  MenuContextTrigger as ArkMenuContextTrigger,
+  type MenuContextTriggerProps,
+} from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuContextTriggerProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuContextTrigger
+    v-bind="{ ...$attrs, class: styles.contextTrigger({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuContextTrigger>
+</template>
+```
+
+`src/components/menu/menu-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuIndicator as ArkMenuIndicator, type MenuIndicatorProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuIndicatorProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuIndicator
+    v-bind="{ ...$attrs, class: styles.indicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuIndicator>
+</template>
+```
+
+`src/components/menu/menu-item-group-label.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  MenuItemGroupLabel as ArkMenuItemGroupLabel,
+  type MenuItemGroupLabelProps,
+} from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuItemGroupLabelProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuItemGroupLabel
+    v-bind="{ ...$attrs, class: styles.itemGroupLabel({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuItemGroupLabel>
+</template>
+```
+
+`src/components/menu/menu-item-group.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuItemGroup as ArkMenuItemGroup, type MenuItemGroupProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuItemGroupProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuItemGroup
+    v-bind="{ ...$attrs, class: styles.itemGroup({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuItemGroup>
+</template>
+```
+
+`src/components/menu/menu-item-indicator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import {
+  MenuItemIndicator as ArkMenuItemIndicator,
+  type MenuItemIndicatorProps,
+} from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuItemIndicatorProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuItemIndicator
+    v-bind="{ ...$attrs, class: styles.itemIndicator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuItemIndicator>
+</template>
+```
+
+`src/components/menu/menu-item-text.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuItemText as ArkMenuItemText, type MenuItemTextProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuItemTextProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuItemText
+    v-bind="{ ...$attrs, class: styles.itemText({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuItemText>
+</template>
+```
+
+`src/components/menu/menu-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuItem as ArkMenuItem } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ value: string }>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuItem
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.item({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuItem>
+</template>
+```
+
+`src/components/menu/menu-item.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuBase } from "./menu.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ value: string }>();
+</script>
+
+<template>
+  <MenuBase.Item :value="value" v-bind="$attrs">
+    <MenuBase.ItemText><slot /></MenuBase.ItemText>
+    <MenuBase.ItemIndicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </MenuBase.ItemIndicator>
+  </MenuBase.Item>
+</template>
+```
+
+`src/components/menu/menu-positioner.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuPositioner as ArkMenuPositioner, type MenuPositionerProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuPositionerProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuPositioner
+    v-bind="{ ...$attrs, class: styles.positioner({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuPositioner>
+</template>
+```
+
+`src/components/menu/menu-radio-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuRadioItem as ArkMenuRadioItem } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps<{ value: string }>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuRadioItem
+    :value="value"
+    v-bind="{ ...$attrs, class: styles.radioItem({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuRadioItem>
+</template>
+```
+
+`src/components/menu/menu-separator.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuSeparator as ArkMenuSeparator, type MenuSeparatorProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuSeparatorProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuSeparator
+    v-bind="{ ...$attrs, class: styles.separator({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuSeparator>
+</template>
+```
+
+`src/components/menu/menu-trigger-item.base.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuTriggerItem as ArkMenuTriggerItem, type MenuTriggerItemProps } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { menuVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+export interface Props extends /* @vue-ignore */ MenuTriggerItemProps {}
+defineProps<Props>();
+
+const styles = menuVariants();
+</script>
+
+<template>
+  <ArkMenuTriggerItem
+    v-bind="{ ...$attrs, class: styles.triggerItem({ class: $attrs.class as ClassValue }) }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuTriggerItem>
+</template>
+```
+
+`src/components/menu/menu-trigger-item.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuBase } from "./menu.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <MenuBase.TriggerItem v-bind="$attrs">
+    <slot />
+    <MenuBase.Indicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </MenuBase.Indicator>
+  </MenuBase.TriggerItem>
+</template>
+```
+
+`src/components/menu/menu-trigger.base.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import { MenuTrigger as ArkMenuTrigger } from "@ark-ui/vue/menu";
+import type { ClassValue } from "tailwind-variants";
+import { buttonVariants, type ButtonVariants } from "../recipes/menu";
+
+defineOptions({ inheritAttrs: false });
+
+// Ark's own props are forwarded via $attrs; only the button variants are declared here.
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+});
+</script>
+
+<template>
+  <ArkMenuTrigger
+    v-bind="{
+      ...$attrs,
+      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+    }"
+  >
+    <template v-if="$slots.default" #default><slot /></template>
+  </ArkMenuTrigger>
+</template>
+```
+
+`src/components/menu/menu-trigger.vue`:
+
+```vue
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { ButtonVariants } from "../recipes/menu";
+import { MenuBase } from "./menu.base";
+
+defineOptions({ inheritAttrs: false });
+
+defineProps({
+  variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
+  size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+  hideIndicator: { type: Boolean, default: false },
+});
+</script>
+
+<template>
+  <MenuBase.Trigger v-bind="$attrs" :variant="variant || 'outline'" :size="size">
+    <slot />
+    <MenuBase.Indicator v-if="!hideIndicator">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </MenuBase.Indicator>
+  </MenuBase.Trigger>
+</template>
+```
+
+`src/components/menu/menu.base.ts`:
+
+```ts
+import { MenuRoot, MenuRootProvider, MenuRadioItemGroup } from "@ark-ui/vue/menu";
+import MenuTrigger from "./menu-trigger.base.vue";
+import MenuIndicator from "./menu-indicator.base.vue";
+import MenuPositioner from "./menu-positioner.base.vue";
+import MenuArrow from "./menu-arrow.base.vue";
+import MenuArrowTip from "./menu-arrow-tip.base.vue";
+import MenuSeparator from "./menu-separator.base.vue";
+import MenuContextTrigger from "./menu-context-trigger.base.vue";
+import MenuTriggerItem from "./menu-trigger-item.base.vue";
+import MenuContent from "./menu-content.base.vue";
+import MenuItem from "./menu-item.base.vue";
+import MenuItemText from "./menu-item-text.base.vue";
+import MenuItemIndicator from "./menu-item-indicator.base.vue";
+import MenuCheckboxItem from "./menu-checkbox-item.base.vue";
+import MenuRadioItem from "./menu-radio-item.base.vue";
+import MenuItemGroup from "./menu-item-group.base.vue";
+import MenuItemGroupLabel from "./menu-item-group-label.base.vue";
+
+export const MenuBase = {
+  Root: MenuRoot,
+  RootProvider: MenuRootProvider,
+  Trigger: MenuTrigger,
+  RadioItemGroup: MenuRadioItemGroup,
+  Indicator: MenuIndicator,
+  Positioner: MenuPositioner,
+  Arrow: MenuArrow,
+  ArrowTip: MenuArrowTip,
+  Separator: MenuSeparator,
+  ContextTrigger: MenuContextTrigger,
+  TriggerItem: MenuTriggerItem,
+  Content: MenuContent,
+  Item: MenuItem,
+  ItemText: MenuItemText,
+  ItemIndicator: MenuItemIndicator,
+  CheckboxItem: MenuCheckboxItem,
+  RadioItem: MenuRadioItem,
+  ItemGroup: MenuItemGroup,
+  ItemGroupLabel: MenuItemGroupLabel,
+};
+```
+
+`src/components/menu/nested-menu-content.vue`:
+
+```vue
+<script setup lang="ts">
+import { MenuBase } from "./menu.base";
+
+defineOptions({ inheritAttrs: false });
+</script>
+
+<template>
+  <MenuBase.Positioner>
+    <MenuBase.Content v-bind="$attrs"><slot /></MenuBase.Content>
+  </MenuBase.Positioner>
+</template>
+```
+
+`src/components/menu/index.ts`:
+
+```ts
+import { MenuBase } from "./menu.base";
+
+const Menu = MenuBase.Root;
+const MenuSeparator = MenuBase.Separator;
+
+export { default as MenuTrigger } from "./menu-trigger.vue";
+export { default as MenuContent } from "./menu-content.vue";
+export { default as MenuItem } from "./menu-item.vue";
+export { default as MenuTriggerItem } from "./menu-trigger-item.vue";
+export { default as NestedMenuContent } from "./nested-menu-content.vue";
+export { Menu, MenuSeparator, MenuBase };
+export { menuVariants, type MenuVariants } from "../recipes/menu";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/vue/components/button).

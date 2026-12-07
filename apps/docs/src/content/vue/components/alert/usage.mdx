@@ -1,0 +1,42 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AlertBasicDemo from "@vue-demos/alert-demo/AlertBasicDemo.vue";
+import AlertBasicDemoCode from "@vue-demos/alert-demo/AlertBasicDemo.vue?code";
+import AlertDestructiveDemo from "@vue-demos/alert-demo/AlertDestructiveDemo.vue";
+import AlertDestructiveDemoCode from "@vue-demos/alert-demo/AlertDestructiveDemo.vue?code";
+import AlertIconDemo from "@vue-demos/alert-demo/AlertIconDemo.vue";
+import AlertIconDemoCode from "@vue-demos/alert-demo/AlertIconDemo.vue?code";
+import AlertVariantsDemo from "@vue-demos/alert-demo/AlertVariantsDemo.vue";
+import AlertVariantsDemoCode from "@vue-demos/alert-demo/AlertVariantsDemo.vue?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="vue" code={AlertBasicDemoCode}>
+  <AlertBasicDemo client:load />
+</ComponentPreview>
+
+### Destructive
+
+Use the `destructive` variant for error or destructive alerts.
+
+<ComponentPreview lang="vue" code={AlertDestructiveDemoCode}>
+  <AlertDestructiveDemo client:load />
+</ComponentPreview>
+
+### With Icon
+
+Display an icon alongside the alert content.
+
+<ComponentPreview lang="vue" code={AlertIconDemoCode}>
+  <AlertIconDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview lang="vue" code={AlertVariantsDemoCode}>
+  <AlertVariantsDemo client:load />
+</ComponentPreview>
