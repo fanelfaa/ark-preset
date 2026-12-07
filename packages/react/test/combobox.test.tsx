@@ -43,3 +43,25 @@ describe("Combobox", () => {
     expect(typeof comboboxVariants).toBe("function");
   });
 });
+
+const clearTrigger = (c: HTMLElement) => c.querySelector('[data-part="clear-trigger"]');
+
+describe("Combobox clearable", () => {
+  it("hides the clear button by default", () => {
+    const { container } = render(
+      <Combobox collection={collection}>
+        <ComboboxInputTrigger />
+      </Combobox>,
+    );
+    expect(clearTrigger(container)).toBeNull();
+  });
+
+  it("shows the clear button when clearable", () => {
+    const { container } = render(
+      <Combobox collection={collection}>
+        <ComboboxInputTrigger clearable />
+      </Combobox>,
+    );
+    expect(clearTrigger(container)).not.toBeNull();
+  });
+});
