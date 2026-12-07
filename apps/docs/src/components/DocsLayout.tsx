@@ -35,8 +35,8 @@ const frameworks = createListCollection({
 export const DocsLayout: Component<DocsLayoutProps> = (props) => {
   const framework = () => props.currentFramework || "solid";
 
-  const switchFramework = (next: string) => {
-    if (next === framework()) return;
+  const switchFramework = (next?: string) => {
+    if (!next || next === framework()) return;
     const slug = window.location.pathname.match(/^\/(?:solid|react)\/components\/([^/]+)\/?$/)?.[1];
     const target = slug && props.availableByFramework?.[next]?.includes(slug) ? slug : "button";
     window.location.href = `/${next}/components/${target}`;
@@ -80,9 +80,10 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
                   collection={frameworks}
                   value={[framework()]}
                   onValueChange={(details) => switchFramework(details.value[0])}
+                  deselectable={false}
                   positioning={{ placement: "bottom-end" }}
                 >
-                  <SelectTrigger data-testid="framework-selector" />
+                  <SelectTrigger data-testid="framework-selector" clearable={false} />
                   <SelectContent>
                     <Index each={frameworks.items}>
                       {(item) => <SelectItem item={item()}>{item().label}</SelectItem>}

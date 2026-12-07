@@ -311,10 +311,11 @@ const SelectLabel = SelectBase.Label;
 
 type SelectTriggerProps = ArkSelect.TriggerProps & {
   placeholder?: string;
+  clearable?: boolean;
 };
 
 const SelectTrigger: Component<SelectTriggerProps> = (props) => {
-  const [local, others] = splitProps(props, ["class", "placeholder"]);
+  const [local, others] = splitProps(props, ["class", "placeholder", "clearable"]);
   return (
     <SelectBase.Control class={local.class}>
       <SelectBase.Trigger {...others}>
@@ -323,9 +324,11 @@ const SelectTrigger: Component<SelectTriggerProps> = (props) => {
           <ChevronDownIcon />
         </SelectBase.Indicator>
       </SelectBase.Trigger>
-      <SelectBase.ClearTrigger class="absolute right-13">
-        <XIcon />
-      </SelectBase.ClearTrigger>
+      <Show when={local.clearable ?? true}>
+        <SelectBase.ClearTrigger class="absolute right-13">
+          <XIcon />
+        </SelectBase.ClearTrigger>
+      </Show>
     </SelectBase.Control>
   );
 };
