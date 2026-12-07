@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SolidIntro from '../../../content/solid/tanstack-form/intro.mdx';
+import SolidUsage from '../../../content/solid/tanstack-form/usage.mdx';
+import ReactIntro from '../../../content/react/tanstack-form/intro.mdx';
+import ReactUsage from '../../../content/react/tanstack-form/usage.mdx';
+
+export function getStaticPaths() {
+  return [{ params: { framework: 'solid' } }, { params: { framework: 'react' } }];
+}
+
+const { framework } = Astro.params;
+const Intro = framework === 'react' ? ReactIntro : SolidIntro;
+const Usage = framework === 'react' ? ReactUsage : SolidUsage;
+---
+
+<Layout title="TanStack Form — Ark Preset UI" currentFramework={framework}>
+  <Intro />
+  <Usage />
+</Layout>
