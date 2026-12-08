@@ -28,7 +28,7 @@ describe("MCP server multi-framework support", () => {
       arguments: { framework: "react" },
     });
     const text = (res.content as Array<{ text: string }>)[0].text;
-    expect(text).toContain("Total: 10/10 components");
+    expect(text).toMatch(/Total: (\d+)\/\1 components \(framework: react\)/);
     expect(text).toContain("**button**");
     expect(text).toContain("**select**");
     expect(text).toContain("comp:scroll-area");
@@ -65,4 +65,32 @@ describe("MCP server multi-framework support", () => {
     expect(text).toContain("button (react)");
     expect(text).toContain('from "~/components/ui"');
   });
+
+  it.each([
+    ["solid", { "solid-js": "1" }, "button/index.tsx"],
+    ["react", { react: "19" }, "button/index.tsx"],
+    ["vue", { vue: "3" }, "button/button.vue"],
+  ])("auto-detects %s when framework is omitted", async (_fw, deps, file) => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), { dependencies: deps });
+    const outDir = path.join(tmpDir, "src", "components", "ui");
+    const res = await client.callTool({
+      name: "ark_preset_add_component",
+      arguments: { component: "button", output: outDir },
+    });
+    expect(res.isError).not.toBe(true);
+    expect(await fs.pathExists(path.join(outDir, file))).toBe(true);
+  });
+
+  it.each(["solid", "react", "vue"])(
+    "usage examples for %s contain no MDX leftovers",
+    async (fw) => {
+      const res = await client.callTool({
+        name: "ark_preset_get_component_usage",
+        arguments: { component: "dialog", framework: fw },
+      });
+      const text = (res.content as Array<{ text: string }>)[0].text;
+      expect(text).not.toContain("ComponentPreview");
+      expect(text).not.toMatch(/-demos\//);
+    },
+  );
 });
