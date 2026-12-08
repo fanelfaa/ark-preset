@@ -1,6 +1,6 @@
 {
   "name": "@ark-preset/vue",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "description": "Vue component library — Ark UI primitives styled with tailwind-variants",
   "keywords": [
     "ark-ui",

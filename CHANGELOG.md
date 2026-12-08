@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 (2026-12-08)
+
+### Features
+
+- **vue**: First npm release of `@ark-preset/vue` (Vue 3.5+, 46 components), versioned in lockstep with core, solid, react and cli
+- **cli**: Support Vue in `add`, framework detection and MCP usage examples
+- **select, combobox, date-picker**: Clear button is now opt-in via `clearable`
+
+### Documentation
+
+- Docs updated for Solid and React support with a framework selector
+
+---
+
 ## 0.1.8 (2026-12-07)
 
 ### Chores
