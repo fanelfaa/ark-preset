@@ -11,7 +11,7 @@
     "ui-components",
     "vue"
   ],
-  "homepage": "https://github.com/fanelfaa/ark-preset#readme",
+  "homepage": "https://ark-preset.netlify.app/",
   "bugs": {
     "url": "https://github.com/fanelfaa/ark-preset/issues"
   },
