@@ -120,3 +120,4 @@ moon ci                        # CI pipeline
 ## CRITICAL RULES
 
 - **Strict User Confirmation Required**: NEVER execute `git commit`, `git push`, or create merge requests without explicit confirmation and approval from the user. Always ask the user for confirmation and summarize the changes before making any commit or push.
+- **No direct push to `main`**: the `contrib rules` ruleset protects `main` with no bypass, so direct pushes are rejected. Work on a `<type>/<description>` branch and merge via PR, including release bump commits. Release tags (`v*`) are owner-only and are pushed after the bump PR is merged.
