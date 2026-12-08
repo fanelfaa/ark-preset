@@ -8,9 +8,17 @@
 - **cli**: Support Vue in `add`, framework detection and MCP usage examples
 - **select, combobox, date-picker**: Clear button is now opt-in via `clearable`
 
+### Breaking changes
+
+- **select, combobox, date-picker**: The clear button is no longer rendered by default. Pass `clearable` to keep the old behavior
+
 ### Documentation
 
 - Docs updated for Solid and React support with a framework selector
+
+### Chores
+
+- **ci**: Fix empty status in the npm publish summary
 
 ---
 
