@@ -3,7 +3,7 @@ import { Command } from "commander";
 
 const program = new Command()
   .name("ark-preset")
-  .description("Add UI components to your Solid.js or React project")
+  .description("Add UI components to your Solid.js, React or Vue project")
   .version("0.1.2");
 
 program
@@ -12,7 +12,7 @@ program
   .option("-o, --output <path>", "Output directory", "./src/components/ui")
   .option(
     "-f, --framework <type>",
-    "Framework type (solid|react) — auto-detected from package.json if omitted",
+    "Framework type (solid|react|vue) — auto-detected from package.json if omitted",
   )
   .action(async (component, options) => {
     const { addComponent } = await import("./commands/add.js");

@@ -14,6 +14,7 @@ import {
   getAvailableFrameworks,
   getFrameworkManifest,
   getManifestPaths,
+  detectFramework,
   installComponentFiles,
   loadManifest,
   resolveWithDependencies,
@@ -110,13 +111,13 @@ export async function createServer(): Promise<McpServer> {
       },
       instructions: `# ark-preset MCP Server
 
-Ark Preset is an opinionated UI component library built on Ark UI primitives with tailwind-variants styling for Solid.js and React projects.
+Ark Preset is an opinionated UI component library built on Ark UI primitives with tailwind-variants styling for Solid.js, React and Vue projects.
 
 ## Key Concepts
 
 - **Component**: A UI component (e.g., "button", "dialog", "select")
 - **Recipe**: A tailwind-variants (tv()) styling definition that defines variants and slots
-- **Wrapper**: A Solid.js or React component that wraps an Ark UI primitive with the recipe styling
+- **Wrapper**: A Solid.js, React or Vue component that wraps an Ark UI primitive with the recipe styling
 - **Dependencies**: Components can depend on other components' recipes or components (e.g., select depends on scroll-area)
 
 ## Workflow
@@ -349,7 +350,7 @@ Ark Preset is an opinionated UI component library built on Ark UI primitives wit
   server.registerTool(
     "ark_preset_add_component",
     {
-      description: "Generate component files into your Solid.js or React project.",
+      description: "Generate component files into your Solid.js, React or Vue project.",
       inputSchema: {
         component: z.string().describe("Component name to generate (kebab-case)"),
         output: z
@@ -357,13 +358,16 @@ Ark Preset is an opinionated UI component library built on Ark UI primitives wit
           .optional()
           .default("./src/components/ui")
           .describe("Output directory for generated components"),
-        framework: frameworkSchema,
+        framework: z
+          .enum(SUPPORTED_FRAMEWORKS)
+          .optional()
+          .describe("Target framework; auto-detected from the nearest package.json if omitted"),
       },
     },
     async (args) => {
       const componentName = args.component.toLowerCase();
       const outputDir = args.output ?? "./src/components/ui";
-      const framework = (args.framework ?? "solid") as Framework;
+      const framework = args.framework ?? detectFramework(path.resolve(outputDir));
 
       const manifest = loadManifest(MANIFEST_PATH);
       if (!manifest) {

@@ -101,7 +101,7 @@ function replaceComponentPreviewWithCode(
   framework: Framework,
 ): string {
   const componentPreviewRegex =
-    /<ComponentPreview\s+code=\{(\w+)}\s*>\s*<(\w+)[^/]*\/>\s*<\/ComponentPreview>\s*/gs;
+    /<ComponentPreview\s+[^>]*?code=\{(\w+)}[^>]*>\s*<(\w+)[^/]*\/>\s*<\/ComponentPreview>\s*/gs;
 
   return content.replace(componentPreviewRegex, (match, _codeVar, demoName) => {
     const demoSource = demoFiles.get(demoName);
@@ -120,9 +120,9 @@ function processUsageExample(
 ): string {
   let out = content.replace(/^---[\s\S]*?---\n*/, "");
   const dropPatterns = [
-    /import [^\n]*ComponentPreview[^\n]* from "[^"]+";\n*/g,
-    /import [^\n]* from "@(?:demos|react-demos|vue-demos)\/[^"]+";\n*/g,
-    /import [^\n]* from "@ark-preset\/(?:solid|react|vue)";\n*/g,
+    /import [^\n]*ComponentPreview[^\n]* from ["'][^"']+["'];\n*/g,
+    /import [^\n]* from ["']@(?:demos|react-demos|vue-demos)\/[^"']+["'];\n*/g,
+    /import [^\n]* from ["']@ark-preset\/(?:solid|react|vue)["'];\n*/g,
   ];
   for (const pattern of dropPatterns) {
     out = out.replace(pattern, "");
