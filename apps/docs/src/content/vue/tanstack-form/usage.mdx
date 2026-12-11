@@ -1,0 +1,397 @@
+## Installation
+
+Install TanStack Form:
+
+```bash
+npm install @tanstack/vue-form
+```
+
+Optionally install a schema validation library:
+
+```bash
+npm install zod
+# or
+npm install valibot
+# or
+npm install arktype
+```
+
+## Basic Usage
+
+Create a form with `useForm` and use `form.Field` with the default slot to wire up Ark Preset components:
+
+```vue
+<script setup lang="ts">
+import { useForm } from "@tanstack/vue-form";
+import { Input, Button } from "@ark-preset/vue";
+
+const form = useForm({
+  defaultValues: {
+    name: "",
+    email: "",
+  },
+  onSubmit: async ({ value }) => {
+    console.log("Submit", value);
+  },
+});
+</script>
+
+<template>
+  <form class="flex max-w-sm flex-col gap-4" @submit.prevent.stop="form.handleSubmit()">
+    <form.Field name="name">
+      <template #default="{ field }">
+        <Input
+          :name="field.name"
+          :value="field.state.value"
+          label="Name"
+          placeholder="Enter your name"
+          @blur="field.handleBlur"
+          @input="(e: Event) => field.handleChange((e.target as HTMLInputElement).value)"
+        />
+      </template>
+    </form.Field>
+
+    <form.Field name="email">
+      <template #default="{ field }">
+        <Input
+          :name="field.name"
+          :value="field.state.value"
+          label="Email"
+          placeholder="Enter your email"
+          @blur="field.handleBlur"
+          @input="(e: Event) => field.handleChange((e.target as HTMLInputElement).value)"
+        />
+      </template>
+    </form.Field>
+
+    <Button type="submit">Submit</Button>
+  </form>
+</template>
+```
+
+## Validation
+
+### Inline Validators
+
+Pass synchronous or asynchronous validators directly to `form.Field`:
+
+```vue
+<form.Field
+  name="email"
+  :validators="{
+    onChange: ({ value }) => {
+      if (!value) return 'Email is required';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Invalid email format';
+      return undefined;
+    },
+    onChangeAsyncDebounceMs: 500,
+    onChangeAsync: async ({ value }) => {
+      await new Promise((r) => setTimeout(r, 300));
+      return value === 'taken@example.com' ? 'Email is already in use' : undefined;
+    },
+  }"
+>
+  <template #default="{ field }">
+    <Input
+      :name="field.name"
+      :value="field.state.value"
+      label="Email"
+      placeholder="Enter your email"
+      :error="field.state.meta.isTouched ? field.state.meta.errors.join(', ') : undefined"
+      @blur="field.handleBlur"
+      @input="(e: Event) => field.handleChange((e.target as HTMLInputElement).value)"
+    />
+  </template>
+</form.Field>
+```
+
+### Schema Validation with Zod
+
+Use Zod schemas for declarative validation:
+
+```vue
+<script setup lang="ts">
+import { z } from "zod";
+import { useForm } from "@tanstack/vue-form";
+import { Input } from "@ark-preset/vue";
+
+const signupSchema = z.object({
+  name: z.string().min(3, "Name must be at least 3 characters"),
+  email: z.string().email("Invalid email address"),
+  age: z.coerce.number().min(18, "Must be at least 18"),
+});
+
+const form = useForm({
+  defaultValues: {
+    name: "",
+    email: "",
+    age: 0,
+  },
+  validators: {
+    onChange: signupSchema,
+  },
+  onSubmit: async ({ value }) => {
+    console.log("Validated data:", value);
+  },
+});
+</script>
+
+<template>
+  <form @submit.prevent="form.handleSubmit()">
+    <form.Field name="name">
+      <template #default="{ field }">
+        <Input
+          :name="field.name"
+          :value="field.state.value"
+          label="Name"
+          :error="field.state.meta.isTouched ? field.state.meta.errors[0]?.message : undefined"
+          @blur="field.handleBlur"
+          @input="(e: Event) => field.handleChange((e.target as HTMLInputElement).value)"
+        />
+      </template>
+    </form.Field>
+    <!-- ... more fields -->
+  </form>
+</template>
+```
+
+With a schema, each error is an issue object, so read `.message`. Inline validators return plain strings.
+
+TanStack Form also supports **Valibot**, **ArkType**, and **Effect** schemas via [Standard Schema](https://standardschema.dev/) — no adapter needed.
+
+## Subscribe to Form State
+
+Use `form.Subscribe` to track form-level state. The `selector` picks the values you need, and the default slot receives them:
+
+```vue
+<form.Subscribe :selector="(state) => ({ canSubmit: state.canSubmit, isSubmitting: state.isSubmitting })">
+  <template #default="{ canSubmit, isSubmitting }">
+    <Button type="submit" :disabled="!canSubmit">
+      {{ isSubmitting ? "Submitting..." : "Submit" }}
+    </Button>
+  </template>
+</form.Subscribe>
+```
+
+## Working with Non-Input Components
+
+Ark Preset components that are not native inputs use Ark UI events instead of `input`. Map each event to `field.handleChange`.
+
+### Select
+
+```vue
+<script setup lang="ts">
+import { createListCollection } from "@ark-ui/vue/select";
+import { Select, SelectLabel, SelectTrigger, SelectContent, SelectItem } from "@ark-preset/vue";
+
+const frameworks = createListCollection({
+  items: [
+    { label: "React", value: "react" },
+    { label: "Solid", value: "solid" },
+    { label: "Vue", value: "vue" },
+    { label: "Svelte", value: "svelte" },
+  ],
+});
+</script>
+
+<!-- Inside your form: -->
+<form.Field
+  name="framework"
+  :validators="{
+    onBlur: ({ value }) => (!value ? 'Please select a framework' : undefined),
+  }"
+>
+  <template #default="{ field }">
+    <Select
+      :name="field.name"
+      :collection="frameworks"
+      :model-value="field.state.value ? [field.state.value] : []"
+      @value-change="(e) => field.handleChange(e.value[0] ?? '')"
+      @open-change="(e) => !e.open && field.handleBlur()"
+    >
+      <SelectLabel>Framework</SelectLabel>
+      <SelectTrigger placeholder="Select a framework" />
+      <SelectContent>
+        <SelectItem v-for="item in frameworks.items" :key="item.value" :item="item">
+          {{ item.label }}
+        </SelectItem>
+      </SelectContent>
+    </Select>
+    <div v-if="field.state.meta.errors[0]" class="text-destructive mt-1 text-sm">
+      {{ field.state.meta.errors[0] }}
+    </div>
+  </template>
+</form.Field>
+```
+
+### Checkbox
+
+```vue
+<script setup lang="ts">
+import { Checkbox, CheckboxLabel } from "@ark-preset/vue";
+</script>
+
+<form.Field
+  name="accepted"
+  :validators="{
+    onChange: ({ value }) => (!value ? 'You must accept the terms' : undefined),
+  }"
+>
+  <template #default="{ field }">
+    <Checkbox
+      :name="field.name"
+      :checked="field.state.value"
+      :invalid="!!field.state.meta.errors[0]"
+      @checked-change="(e) => field.handleChange(!!e.checked)"
+      @blur="field.handleBlur"
+    >
+      <CheckboxLabel>I accept the terms and conditions</CheckboxLabel>
+    </Checkbox>
+    <div v-if="field.state.meta.errors[0]" class="text-destructive mt-1 text-sm">
+      {{ field.state.meta.errors[0] }}
+    </div>
+  </template>
+</form.Field>
+```
+
+### Switch
+
+```vue
+<script setup lang="ts">
+import { Switch, SwitchLabel } from "@ark-preset/vue";
+</script>
+
+<form.Field name="notifications">
+  <template #default="{ field }">
+    <Switch
+      :name="field.name"
+      :checked="field.state.value"
+      @checked-change="(e) => field.handleChange(!!e.checked)"
+      @blur="field.handleBlur"
+    >
+      <SwitchLabel>Enable notifications</SwitchLabel>
+    </Switch>
+  </template>
+</form.Field>
+```
+
+### Textarea
+
+```vue
+<script setup lang="ts">
+import { Textarea } from "@ark-preset/vue";
+</script>
+
+<form.Field
+  name="bio"
+  :validators="{
+    onChange: ({ value }) => (value.length > 500 ? 'Bio must be under 500 characters' : undefined),
+  }"
+>
+  <template #default="{ field }">
+    <Textarea
+      :name="field.name"
+      :value="field.state.value"
+      label="Bio"
+      placeholder="Tell us about yourself"
+      :error="field.state.meta.errors[0]"
+      @blur="field.handleBlur"
+      @input="(e: Event) => field.handleChange((e.target as HTMLTextAreaElement).value)"
+    />
+  </template>
+</form.Field>
+```
+
+### Radio Group
+
+```vue
+<script setup lang="ts">
+import { RadioGroup, RadioGroupItem } from "@ark-preset/vue";
+</script>
+
+<form.Field name="plan">
+  <template #default="{ field }">
+    <RadioGroup
+      :name="field.name"
+      :model-value="field.state.value"
+      @value-change="(e) => field.handleChange(e.value ?? '')"
+      @blur="field.handleBlur"
+    >
+      <RadioGroupItem value="free">Free</RadioGroupItem>
+      <RadioGroupItem value="pro">Pro</RadioGroupItem>
+      <RadioGroupItem value="enterprise">Enterprise</RadioGroupItem>
+    </RadioGroup>
+  </template>
+</form.Field>
+```
+
+## Custom Field Components
+
+For reusable field patterns, use `createFormHookContexts` and `createFormHook`:
+
+```ts
+// src/lib/form-context.ts
+import { createFormHookContexts } from "@tanstack/vue-form";
+
+export const { useFieldContext, useFormContext, fieldContext, formContext } =
+  createFormHookContexts();
+```
+
+```vue
+<!-- src/components/TextField.vue -->
+<script setup lang="ts">
+import { Input } from "@ark-preset/vue";
+import { useFieldContext } from "../lib/form-context";
+
+defineProps<{ label: string; placeholder?: string }>();
+
+const field = useFieldContext<string>();
+</script>
+
+<template>
+  <Input
+    :name="field.name"
+    :value="field.state.value"
+    :label="label"
+    :placeholder="placeholder"
+    :error="field.state.meta.isTouched ? String(field.state.meta.errors[0] ?? '') || undefined : undefined"
+    @blur="field.handleBlur"
+    @input="(e: Event) => field.handleChange((e.target as HTMLInputElement).value)"
+  />
+</template>
+```
+
+```ts
+// src/lib/form.ts
+import { createFormHook } from "@tanstack/vue-form";
+import TextField from "../components/TextField.vue";
+import { fieldContext, formContext } from "./form-context";
+
+export const { useAppForm } = createFormHook({
+  fieldComponents: { TextField },
+  formComponents: {},
+  fieldContext,
+  formContext,
+});
+```
+
+```vue
+<script setup lang="ts">
+import { useAppForm } from "../lib/form";
+
+const form = useAppForm({
+  defaultValues: { name: "" },
+  onSubmit: async ({ value }) => console.log(value),
+});
+</script>
+
+<template>
+  <form @submit.prevent="form.handleSubmit()">
+    <form.AppField name="name">
+      <template #default="{ field }">
+        <field.TextField label="Name" placeholder="Enter your name" />
+      </template>
+    </form.AppField>
+  </form>
+</template>
+```

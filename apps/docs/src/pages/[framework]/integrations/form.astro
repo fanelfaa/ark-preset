@@ -6,18 +6,21 @@ import ReactIntro from '../../../content/react/tanstack-form/intro.mdx';
 import ReactUsage from '../../../content/react/tanstack-form/usage.mdx';
 import SvelteIntro from '../../../content/svelte/tanstack-form/intro.mdx';
 import SvelteUsage from '../../../content/svelte/tanstack-form/usage.mdx';
+import VueIntro from '../../../content/vue/tanstack-form/intro.mdx';
+import VueUsage from '../../../content/vue/tanstack-form/usage.mdx';
 
 export function getStaticPaths() {
   return [
     { params: { framework: 'solid' } },
     { params: { framework: 'react' } },
+    { params: { framework: 'vue' } },
     { params: { framework: 'svelte' } },
   ];
 }
 
 const { framework } = Astro.params;
-const Intro = { solid: SolidIntro, react: ReactIntro, svelte: SvelteIntro }[framework as string] ?? SolidIntro;
-const Usage = { solid: SolidUsage, react: ReactUsage, svelte: SvelteUsage }[framework as string] ?? SolidUsage;
+const Intro = { solid: SolidIntro, react: ReactIntro, vue: VueIntro, svelte: SvelteIntro }[framework as string] ?? SolidIntro;
+const Usage = { solid: SolidUsage, react: ReactUsage, vue: VueUsage, svelte: SvelteUsage }[framework as string] ?? SolidUsage;
 ---
 
 <Layout title="TanStack Form — Ark Preset UI" currentFramework={framework}>
