@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AvatarBasicDemo from "@svelte-demos/avatar-demo/AvatarBasicDemo.svelte";
+import AvatarBasicDemoCode from "@svelte-demos/avatar-demo/AvatarBasicDemo.svelte?code";
+import AvatarFallbackDemo from "@svelte-demos/avatar-demo/AvatarFallbackDemo.svelte";
+import AvatarFallbackDemoCode from "@svelte-demos/avatar-demo/AvatarFallbackDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={AvatarBasicDemoCode}>
+  <AvatarBasicDemo client:load />
+</ComponentPreview>
+
+### With Fallback Only
+
+When no image is provided or the image fails to load, the fallback is shown:
+
+<ComponentPreview lang="svelte" code={AvatarFallbackDemoCode}>
+  <AvatarFallbackDemo client:load />
+</ComponentPreview>
