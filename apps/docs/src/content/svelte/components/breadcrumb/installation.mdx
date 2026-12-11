@@ -1,0 +1,222 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add breadcrumb -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/breadcrumb.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const breadcrumbVariants = tv({
+  slots: {
+    list: "flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5",
+    item: "inline-flex items-center gap-1.5",
+    link: "transition-colors hover:text-foreground",
+    page: "font-normal text-foreground",
+    separator: "[&>svg]:size-3.5",
+    ellipsis: "flex size-9 items-center justify-center",
+  },
+});
+
+export type BreadcrumbVariants = VariantProps<typeof breadcrumbVariants>;
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-ellipsis.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+  type Props = HTMLProps<"span"> & PolymorphicProps<"span">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = breadcrumbVariants();
+</script>
+
+<Ark as="span" class={styles.ellipsis({ class: className as ClassValue })} {...rest}>
+  {#if children}
+    {@render children()}
+  {:else}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="19" cy="12" r="1" />
+      <circle cx="5" cy="12" r="1" />
+    </svg>
+  {/if}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+  type Props = HTMLProps<"li"> & PolymorphicProps<"li">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = breadcrumbVariants();
+</script>
+
+<Ark as="li" class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-link.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+  type Props = HTMLProps<"a"> & PolymorphicProps<"a">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = breadcrumbVariants();
+</script>
+
+<Ark as="a" class={styles.link({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-list.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+  type Props = HTMLProps<"ol"> & PolymorphicProps<"ol">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = breadcrumbVariants();
+</script>
+
+<Ark as="ol" class={styles.list({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-page.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+  type Props = HTMLProps<"span"> & PolymorphicProps<"span">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = breadcrumbVariants();
+</script>
+
+<Ark as="span" class={styles.page({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb-separator.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { breadcrumbVariants } from "../recipes/breadcrumb";
+
+  type Props = HTMLProps<"li"> & PolymorphicProps<"li">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = breadcrumbVariants();
+</script>
+
+<Ark as="li" class={styles.separator({ class: className as ClassValue })} {...rest}>
+  {#if children}
+    {@render children()}
+  {:else}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  {/if}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/breadcrumb.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+
+  type Props = HTMLProps<"nav"> & PolymorphicProps<"nav">;
+
+  let { children, ...rest }: Props = $props();
+</script>
+
+<Ark as="nav" aria-label="breadcrumb" {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/breadcrumb/index.ts`:
+
+```ts
+export { default as Breadcrumb } from "./breadcrumb.svelte";
+export { default as BreadcrumbList } from "./breadcrumb-list.svelte";
+export { default as BreadcrumbItem } from "./breadcrumb-item.svelte";
+export { default as BreadcrumbLink } from "./breadcrumb-link.svelte";
+export { default as BreadcrumbPage } from "./breadcrumb-page.svelte";
+export { default as BreadcrumbSeparator } from "./breadcrumb-separator.svelte";
+export { default as BreadcrumbEllipsis } from "./breadcrumb-ellipsis.svelte";
+export { breadcrumbVariants, type BreadcrumbVariants } from "../recipes/breadcrumb";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

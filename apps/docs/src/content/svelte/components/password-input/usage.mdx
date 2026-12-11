@@ -1,0 +1,31 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import PasswordInputBasicDemo from '@svelte-demos/password-input-demo/PasswordInputBasicDemo.svelte';
+import PasswordInputBasicDemoCode from '@svelte-demos/password-input-demo/PasswordInputBasicDemo.svelte?code';
+import PasswordInputRootProviderDemo from '@svelte-demos/password-input-demo/PasswordInputRootProviderDemo.svelte';
+import PasswordInputRootProviderDemoCode from '@svelte-demos/password-input-demo/PasswordInputRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic password input field with a toggle visibility button.
+
+<ComponentPreview lang="svelte" code={PasswordInputBasicDemoCode}>
+  <PasswordInputBasicDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `PasswordInputRootProvider` when you need to control the password input state externally.
+
+<ComponentPreview lang="svelte" code={PasswordInputRootProviderDemoCode}>
+  <PasswordInputRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`PasswordInput` (Root)** — manages its own state internally. Use for simple, self-contained password inputs.
+- **`PasswordInputRootProvider`** — accepts a pre-created password input context via `usePasswordInput`. Use when you need to read or control the password input state from outside the component tree.

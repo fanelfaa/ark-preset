@@ -1,0 +1,42 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import BreadcrumbBasicDemo from "@svelte-demos/breadcrumb-demo/BreadcrumbBasicDemo.svelte";
+import BreadcrumbBasicDemoCode from "@svelte-demos/breadcrumb-demo/BreadcrumbBasicDemo.svelte?code";
+import BreadcrumbLinkDemo from "@svelte-demos/breadcrumb-demo/BreadcrumbLinkDemo.svelte";
+import BreadcrumbLinkDemoCode from "@svelte-demos/breadcrumb-demo/BreadcrumbLinkDemo.svelte?code";
+import BreadcrumbEllipsisDemo from "@svelte-demos/breadcrumb-demo/BreadcrumbEllipsisDemo.svelte";
+import BreadcrumbEllipsisDemoCode from "@svelte-demos/breadcrumb-demo/BreadcrumbEllipsisDemo.svelte?code";
+import BreadcrumbCustomSeparatorDemo from "@svelte-demos/breadcrumb-demo/BreadcrumbCustomSeparatorDemo.svelte";
+import BreadcrumbCustomSeparatorDemoCode from "@svelte-demos/breadcrumb-demo/BreadcrumbCustomSeparatorDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={BreadcrumbBasicDemoCode}>
+  <BreadcrumbBasicDemo client:load />
+</ComponentPreview>
+
+### Link and Current Page
+
+Combine navigation links with the current page indicator.
+
+<ComponentPreview lang="svelte" code={BreadcrumbLinkDemoCode}>
+  <BreadcrumbLinkDemo client:load />
+</ComponentPreview>
+
+### Ellipsis
+
+Collapse intermediate items into an ellipsis for long paths.
+
+<ComponentPreview lang="svelte" code={BreadcrumbEllipsisDemoCode}>
+  <BreadcrumbEllipsisDemo client:load />
+</ComponentPreview>
+
+### Custom Separator
+
+Use a custom icon or element as the separator.
+
+<ComponentPreview lang="svelte" code={BreadcrumbCustomSeparatorDemoCode}>
+  <BreadcrumbCustomSeparatorDemo client:load />
+</ComponentPreview>

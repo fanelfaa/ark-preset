@@ -1,0 +1,63 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ToggleBasicDemo from '@svelte-demos/toggle-demo/ToggleBasicDemo.svelte';
+import ToggleBasicDemoCode from '@svelte-demos/toggle-demo/ToggleBasicDemo.svelte?code';
+import ToggleDefaultPressedDemo from '@svelte-demos/toggle-demo/ToggleDefaultPressedDemo.svelte';
+import ToggleDefaultPressedDemoCode from '@svelte-demos/toggle-demo/ToggleDefaultPressedDemo.svelte?code';
+import ToggleControlledDemo from '@svelte-demos/toggle-demo/ToggleControlledDemo.svelte';
+import ToggleControlledDemoCode from '@svelte-demos/toggle-demo/ToggleControlledDemo.svelte?code';
+import ToggleDisabledDemo from '@svelte-demos/toggle-demo/ToggleDisabledDemo.svelte';
+import ToggleDisabledDemoCode from '@svelte-demos/toggle-demo/ToggleDisabledDemo.svelte?code';
+import ToggleIndicatorDemo from '@svelte-demos/toggle-demo/ToggleIndicatorDemo.svelte';
+import ToggleIndicatorDemoCode from '@svelte-demos/toggle-demo/ToggleIndicatorDemo.svelte?code';
+import ToggleSizesDemo from '@svelte-demos/toggle-demo/ToggleSizesDemo.svelte';
+import ToggleSizesDemoCode from '@svelte-demos/toggle-demo/ToggleSizesDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={ToggleBasicDemoCode}>
+  <ToggleBasicDemo client:load />
+</ComponentPreview>
+
+### Default Pressed
+
+Use the <code>defaultPressed</code> prop to set the initial pressed state.
+
+<ComponentPreview lang="svelte" code={ToggleDefaultPressedDemoCode}>
+  <ToggleDefaultPressedDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Control the pressed state with <code>bind:pressed</code>.
+
+<ComponentPreview lang="svelte" code={ToggleControlledDemoCode}>
+  <ToggleControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={ToggleDisabledDemoCode}>
+  <ToggleDisabledDemo client:load />
+</ComponentPreview>
+
+### With Indicator
+
+`ToggleIndicator` renders different content based on the toggle state — the `fallback` snippet is shown when off, and the children are shown when on.
+
+<ComponentPreview lang="svelte" code={ToggleIndicatorDemoCode}>
+  <ToggleIndicatorDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the `size` prop to change the toggle size.
+
+<ComponentPreview lang="svelte" code={ToggleSizesDemoCode}>
+  <ToggleSizesDemo client:load />
+</ComponentPreview>

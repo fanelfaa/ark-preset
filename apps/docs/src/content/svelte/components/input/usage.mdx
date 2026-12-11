@@ -1,0 +1,34 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import InputBasicDemo from '@svelte-demos/input-demo/InputBasicDemo.svelte';
+import InputBasicDemoCode from '@svelte-demos/input-demo/InputBasicDemo.svelte?code';
+import InputDescriptionDemo from '@svelte-demos/input-demo/InputDescriptionDemo.svelte';
+import InputDescriptionDemoCode from '@svelte-demos/input-demo/InputDescriptionDemo.svelte?code';
+import InputErrorDemo from '@svelte-demos/input-demo/InputErrorDemo.svelte';
+import InputErrorDemoCode from '@svelte-demos/input-demo/InputErrorDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic text input field.
+
+<ComponentPreview lang="svelte" code={InputBasicDemoCode}>
+  <InputBasicDemo client:load />
+</ComponentPreview>
+
+### With Description
+
+Add a helper description below the input using the `description` prop.
+
+<ComponentPreview lang="svelte" code={InputDescriptionDemoCode}>
+  <InputDescriptionDemo client:load />
+</ComponentPreview>
+
+### With Error State
+
+Display an error message below the input using the `error` prop.
+
+<ComponentPreview lang="svelte" code={InputErrorDemoCode}>
+  <InputErrorDemo client:load />
+</ComponentPreview>

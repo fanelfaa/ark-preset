@@ -1,0 +1,213 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add progress -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/progress.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const progressVariants = tv({
+  slots: {
+    root: "relative w-full",
+    track: "h-2 w-full overflow-hidden rounded-full bg-muted",
+    range:
+      "h-full w-full flex-1 bg-primary transition-all data-[state=indeterminate]:animate-progress-indeterminate",
+    valueText: "text-base md:text-sm font-medium tabular-nums text-muted-foreground",
+    view: "",
+  },
+});
+
+export type ProgressVariants = VariantProps<typeof progressVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/progress/progress-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressLabelProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ProgressLabelProps = $props();
+</script>
+
+<Progress.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Progress.Label>
+```
+
+`src/components/progress/progress-range.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressRangeProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { progressVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ProgressRangeProps = $props();
+
+  const styles = progressVariants();
+</script>
+
+<Progress.Range bind:ref class={styles.range({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Progress.Range>
+```
+
+`src/components/progress/progress-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressRootProviderProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { progressVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ProgressRootProviderProps = $props();
+
+  const styles = progressVariants();
+</script>
+
+<Progress.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Progress.RootProvider>
+```
+
+`src/components/progress/progress-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressRootProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { progressVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), value = $bindable(), class: className, children, ...rest }: ProgressRootProps = $props();
+
+  const styles = progressVariants();
+</script>
+
+<Progress.Root bind:ref bind:value class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Progress.Root>
+```
+
+`src/components/progress/progress-track.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressTrackProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { progressVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ProgressTrackProps = $props();
+
+  const styles = progressVariants();
+</script>
+
+<Progress.Track bind:ref class={styles.track({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Progress.Track>
+```
+
+`src/components/progress/progress-track.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ProgressTrackProps } from "@ark-ui/svelte/progress";
+  import { ProgressBase } from "./progress.base";
+
+  let { ref = $bindable(null), children, ...rest }: ProgressTrackProps = $props();
+</script>
+
+<ProgressBase.Track bind:ref {...rest}>
+  <ProgressBase.Range />
+  {@render children?.()}
+</ProgressBase.Track>
+```
+
+`src/components/progress/progress-value-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressValueTextProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { progressVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ProgressValueTextProps = $props();
+
+  const styles = progressVariants();
+</script>
+
+<Progress.ValueText bind:ref class={styles.valueText({ class: className as ClassValue })} {...rest} {children} />
+```
+
+`src/components/progress/progress-view.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Progress, type ProgressViewProps } from "@ark-ui/svelte/progress";
+  import type { ClassValue } from "tailwind-variants";
+  import { progressVariants } from "../recipes/progress";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ProgressViewProps = $props();
+
+  const styles = progressVariants();
+</script>
+
+<Progress.View bind:ref class={styles.view({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Progress.View>
+```
+
+`src/components/progress/progress.base.ts`:
+
+```ts
+import { Progress } from "@ark-ui/svelte/progress";
+import ProgressRoot from "./progress-root.base.svelte";
+import ProgressRootProvider from "./progress-root-provider.base.svelte";
+import ProgressLabel from "./progress-label.base.svelte";
+import ProgressTrack from "./progress-track.base.svelte";
+import ProgressRange from "./progress-range.base.svelte";
+import ProgressValueText from "./progress-value-text.base.svelte";
+import ProgressView from "./progress-view.base.svelte";
+
+export const ProgressBase = {
+  Root: ProgressRoot,
+  RootProvider: ProgressRootProvider,
+  Label: ProgressLabel,
+  Track: ProgressTrack,
+  Range: ProgressRange,
+  ValueText: ProgressValueText,
+  View: ProgressView,
+  Circle: Progress.Circle,
+  CircleRange: Progress.CircleRange,
+  CircleTrack: Progress.CircleTrack,
+};
+```
+
+`src/components/progress/index.ts`:
+
+```ts
+import { ProgressBase } from "./progress.base";
+
+const Progress = ProgressBase.Root;
+const ProgressRootProvider = ProgressBase.RootProvider;
+const ProgressLabel = ProgressBase.Label;
+const ProgressValueText = ProgressBase.ValueText;
+
+export { default as ProgressTrack } from "./progress-track.svelte";
+export { Progress, ProgressRootProvider, ProgressLabel, ProgressValueText, ProgressBase };
+export { progressVariants, type ProgressVariants } from "../recipes/progress";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

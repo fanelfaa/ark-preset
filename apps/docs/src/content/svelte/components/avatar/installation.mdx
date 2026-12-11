@@ -1,0 +1,133 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add avatar -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/avatar.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const avatarVariants = tv({
+  slots: {
+    root: "relative flex shrink-0 overflow-hidden rounded-full size-10",
+    fallback:
+      "flex h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium",
+    image: "aspect-square size-full object-cover",
+  },
+});
+
+export type AvatarVariants = VariantProps<typeof avatarVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/avatar/avatar-fallback.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Avatar, type AvatarFallbackProps } from "@ark-ui/svelte/avatar";
+  import type { ClassValue } from "tailwind-variants";
+  import { avatarVariants } from "../recipes/avatar";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AvatarFallbackProps = $props();
+
+  const styles = avatarVariants();
+</script>
+
+<Avatar.Fallback bind:ref class={styles.fallback({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Avatar.Fallback>
+```
+
+`src/components/avatar/avatar-image.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Avatar, type AvatarImageProps } from "@ark-ui/svelte/avatar";
+  import type { ClassValue } from "tailwind-variants";
+  import { avatarVariants } from "../recipes/avatar";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AvatarImageProps = $props();
+
+  const styles = avatarVariants();
+</script>
+
+<Avatar.Image bind:ref class={styles.image({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Avatar.Image>
+```
+
+`src/components/avatar/avatar-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Avatar, type AvatarRootProviderProps } from "@ark-ui/svelte/avatar";
+  import type { ClassValue } from "tailwind-variants";
+  import { avatarVariants } from "../recipes/avatar";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AvatarRootProviderProps = $props();
+
+  const styles = avatarVariants();
+</script>
+
+<Avatar.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Avatar.RootProvider>
+```
+
+`src/components/avatar/avatar-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Avatar, type AvatarRootProps } from "@ark-ui/svelte/avatar";
+  import type { ClassValue } from "tailwind-variants";
+  import { avatarVariants } from "../recipes/avatar";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AvatarRootProps = $props();
+
+  const styles = avatarVariants();
+</script>
+
+<Avatar.Root bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Avatar.Root>
+```
+
+`src/components/avatar/avatar.base.ts`:
+
+```ts
+import AvatarRoot from "./avatar-root.base.svelte";
+import AvatarRootProvider from "./avatar-root-provider.base.svelte";
+import AvatarFallback from "./avatar-fallback.base.svelte";
+import AvatarImage from "./avatar-image.base.svelte";
+
+export const AvatarBase = {
+  Root: AvatarRoot,
+  RootProvider: AvatarRootProvider,
+  Fallback: AvatarFallback,
+  Image: AvatarImage,
+};
+```
+
+`src/components/avatar/index.ts`:
+
+```ts
+import { AvatarBase } from "./avatar.base";
+
+const Avatar = AvatarBase.Root;
+const AvatarFallback = AvatarBase.Fallback;
+const AvatarImage = AvatarBase.Image;
+
+export { Avatar, AvatarFallback, AvatarImage, AvatarBase };
+export { avatarVariants, type AvatarVariants } from "../recipes/avatar";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

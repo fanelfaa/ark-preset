@@ -9,13 +9,14 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-export const SUPPORTED_FRAMEWORKS = ["solid", "react", "vue"] as const;
+export const SUPPORTED_FRAMEWORKS = ["solid", "react", "vue", "svelte"] as const;
 
 /** Source file extensions copied from each framework package into the CLI templates. */
 const SOURCE_EXTENSIONS: Record<DocsFramework, string[]> = {
   solid: [".tsx"],
   react: [".tsx"],
   vue: [".vue", ".ts"],
+  svelte: [".svelte", ".ts"],
 };
 
 /** Barrel entry file name inside a component directory. */
@@ -162,7 +163,7 @@ export function generateInstallationContent(
     sections.push("```\n");
   } else if (componentFiles.length > 1) {
     const hasBaseAndIndex =
-      componentFiles.some((f) => /\.base\.(tsx|vue|ts)$/.test(f.label)) &&
+      componentFiles.some((f) => /\.base\.(tsx|vue|svelte|ts)$/.test(f.label)) &&
       componentFiles.some((f) => /\/index\.(tsx|ts)$/.test(f.label));
 
     if (hasBaseAndIndex) {

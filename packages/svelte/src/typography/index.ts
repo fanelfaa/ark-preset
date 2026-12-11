@@ -1,0 +1,10 @@
+export { default as Heading } from "./heading.svelte";
+export { default as Paragraph } from "./paragraph.svelte";
+export { default as TextLead } from "./text-lead.svelte";
+export { default as TextLarge } from "./text-large.svelte";
+export { default as TextSmall } from "./text-small.svelte";
+export { default as TextMuted } from "./text-muted.svelte";
+export { default as TextInlineCode } from "./text-inline-code.svelte";
+export { default as TextBlockquote } from "./text-blockquote.svelte";
+export { default as TextList } from "./text-list.svelte";
+export { typographyVariants, type TypographyVariants } from "@ark-preset/core";

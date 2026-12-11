@@ -37,6 +37,20 @@ describe("detectFramework", () => {
     expect(detectFramework(tmpDir)).toBe("vue");
   });
 
+  it("detects svelte from svelte dependency", async () => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), {
+      dependencies: { svelte: "^5.0.0" },
+    });
+    expect(detectFramework(tmpDir)).toBe("svelte");
+  });
+
+  it("falls back to solid when svelte is declared alongside vue", async () => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), {
+      dependencies: { svelte: "^5.0.0", vue: "^3.5.0" },
+    });
+    expect(detectFramework(tmpDir)).toBe("solid");
+  });
+
   it("falls back to solid when vue is declared alongside react or solid-js", async () => {
     await fs.writeJson(path.join(tmpDir, "package.json"), {
       dependencies: { vue: "^3.5.0", "solid-js": "^1.9.0" },
@@ -158,5 +172,36 @@ describe("addComponent (vue)", () => {
 
     const uiIndex = await fs.readFile(path.join(outputDir, "index.ts"), "utf-8");
     expect(uiIndex).toContain("export * from './select'");
+  });
+});
+
+describe("addComponent (svelte)", () => {
+  let tmpDir: string;
+
+  beforeEach(async () => {
+    tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "ark-preset-add-svelte-"));
+  });
+
+  afterEach(async () => {
+    await fs.remove(tmpDir);
+  });
+
+  it("auto-detects svelte and copies .svelte and .ts files with the recipe import rewritten", async () => {
+    await fs.writeJson(path.join(tmpDir, "package.json"), {
+      dependencies: { svelte: "^5.0.0" },
+    });
+    const outputDir = path.join(tmpDir, "src", "components", "ui");
+
+    await addComponent("dialog", outputDir);
+
+    const dialogDir = path.join(outputDir, "dialog");
+    expect(await fs.pathExists(path.join(dialogDir, "dialog-content.svelte"))).toBe(true);
+    expect(await fs.pathExists(path.join(dialogDir, "dialog-title.base.svelte"))).toBe(true);
+    expect(await fs.pathExists(path.join(dialogDir, "dialog.base.ts"))).toBe(true);
+
+    const title = await fs.readFile(path.join(dialogDir, "dialog-title.base.svelte"), "utf-8");
+    expect(title).toContain("@ark-ui/svelte/dialog");
+    expect(title).toContain("from '../../recipes'");
+    expect(title).not.toContain("@ark-preset/core");
   });
 });

@@ -1,0 +1,335 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add dialog -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/dialog.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const dialogVariants = tv({
+  slots: {
+    backdrop:
+      "fixed inset-0 z-50 bg-background/10 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    positioner: "fixed inset-0 z-50 flex items-center justify-center",
+    content:
+      "relative z-50 grid w-full max-w-lg gap-4 border border-border bg-background p-4 shadow-lg rounded-2xl mx-2 sm:mx-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    header: "flex flex-col space-y-1.5 text-center sm:text-left",
+    footer:
+      "flex flex-col-reverse sm:flex-row sm:justify-end gap-2 bg-muted/50 p-4 -mx-4 -mb-4 rounded-b-2xl border-t border-border",
+    title: "text-lg font-semibold tracking-tight",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 p-1",
+  },
+});
+
+export type DialogVariants = VariantProps<typeof dialogVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/dialog/dialog-backdrop.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogBackdropProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogBackdropProps = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<Dialog.Backdrop bind:ref class={styles.backdrop({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Backdrop>
+```
+
+`src/components/dialog/dialog-close-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogCloseTriggerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/dialog";
+
+  interface Props extends DialogCloseTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Dialog.CloseTrigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Dialog.CloseTrigger>
+```
+
+`src/components/dialog/dialog-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogContentProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogContentProps = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<Dialog.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Content>
+```
+
+`src/components/dialog/dialog-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { DialogContentProps } from "@ark-ui/svelte/dialog";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import { DialogBase } from "./dialog.base";
+
+  let { ref = $bindable(null), children, ...rest }: DialogContentProps = $props();
+</script>
+
+<Portal>
+  <DialogBase.Backdrop />
+  <DialogBase.Positioner>
+    <DialogBase.Content bind:ref {...rest}>
+      {@render children?.()}
+      <DialogBase.IconCloseTrigger aria-label="Close">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="size-4"
+        >
+          <path d="M18 6L6 18" />
+          <path d="M6 6l12 12" />
+        </svg>
+      </DialogBase.IconCloseTrigger>
+    </DialogBase.Content>
+  </DialogBase.Positioner>
+</Portal>
+```
+
+`src/components/dialog/dialog-description.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogDescriptionProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogDescriptionProps = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<Dialog.Description bind:ref class={styles.description({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Description>
+```
+
+`src/components/dialog/dialog-footer.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { HTMLProps } from "@ark-ui/svelte";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { class: className, children, ...rest }: HTMLProps<"div"> = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<div class={styles.footer({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</div>
+```
+
+`src/components/dialog/dialog-header.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { HTMLProps } from "@ark-ui/svelte";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { class: className, children, ...rest }: HTMLProps<"div"> = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<div class={styles.header({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</div>
+```
+
+`src/components/dialog/dialog-icon-close-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogCloseTriggerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogCloseTriggerProps = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<Dialog.CloseTrigger bind:ref class={styles.closeTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.CloseTrigger>
+```
+
+`src/components/dialog/dialog-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogPositionerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogPositionerProps = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<Dialog.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Positioner>
+```
+
+`src/components/dialog/dialog-title.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogTitleProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { dialogVariants } from "../recipes/dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogTitleProps = $props();
+
+  const styles = dialogVariants();
+</script>
+
+<Dialog.Title bind:ref class={styles.title({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Title>
+```
+
+`src/components/dialog/dialog-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogTriggerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/dialog";
+
+  interface Props extends DialogTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Dialog.Trigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Dialog.Trigger>
+```
+
+`src/components/dialog/dialog.base.ts`:
+
+```ts
+import { Dialog } from "@ark-ui/svelte/dialog";
+import DialogTrigger from "./dialog-trigger.base.svelte";
+import DialogBackdrop from "./dialog-backdrop.base.svelte";
+import DialogPositioner from "./dialog-positioner.base.svelte";
+import DialogContent from "./dialog-content.base.svelte";
+import DialogCloseTrigger from "./dialog-close-trigger.base.svelte";
+import DialogIconCloseTrigger from "./dialog-icon-close-trigger.base.svelte";
+import DialogTitle from "./dialog-title.base.svelte";
+import DialogDescription from "./dialog-description.base.svelte";
+import DialogHeader from "./dialog-header.base.svelte";
+import DialogFooter from "./dialog-footer.base.svelte";
+
+export const DialogBase = {
+  Root: Dialog.Root,
+  RootProvider: Dialog.RootProvider,
+  Trigger: DialogTrigger,
+  Backdrop: DialogBackdrop,
+  Positioner: DialogPositioner,
+  Content: DialogContent,
+  CloseTrigger: DialogCloseTrigger,
+  UnstyledCloseTrigger: Dialog.CloseTrigger,
+  IconCloseTrigger: DialogIconCloseTrigger,
+  Title: DialogTitle,
+  Description: DialogDescription,
+  Header: DialogHeader,
+  Footer: DialogFooter,
+};
+```
+
+`src/components/dialog/index.ts`:
+
+```ts
+import { DialogBase } from "./dialog.base";
+
+const Dialog = DialogBase.Root;
+const DialogTrigger = DialogBase.Trigger;
+const DialogHeader = DialogBase.Header;
+const DialogTitle = DialogBase.Title;
+const DialogDescription = DialogBase.Description;
+const DialogFooter = DialogBase.Footer;
+const DialogCloseTrigger = DialogBase.CloseTrigger;
+const DialogUnstyledCloseTrigger = DialogBase.UnstyledCloseTrigger;
+const DialogIconCloseTrigger = DialogBase.IconCloseTrigger;
+
+export { default as DialogContent } from "./dialog-content.svelte";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogCloseTrigger,
+  DialogUnstyledCloseTrigger,
+  DialogIconCloseTrigger,
+  DialogBase,
+};
+export { dialogVariants, type DialogVariants } from "../recipes/dialog";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/svelte/components/button).

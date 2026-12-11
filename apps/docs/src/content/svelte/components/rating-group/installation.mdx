@@ -1,0 +1,361 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add rating-group -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/rating-group.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const ratingGroupVariants = tv({
+  slots: {
+    root: "flex items-center gap-2",
+    control: "flex items-center gap-0.5",
+    item: [
+      "group cursor-pointer transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 ease-out",
+      "data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+      "data-[readonly]:cursor-default",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm",
+    ],
+    itemIndicator: "relative inline-flex items-center justify-center",
+  },
+  variants: {
+    size: {
+      sm: {
+        item: "size-4",
+      },
+      md: {
+        item: "size-5",
+      },
+      lg: {
+        item: "size-6",
+      },
+    },
+    orientation: {
+      horizontal: {
+        root: "flex-row items-center gap-2",
+      },
+      vertical: {
+        root: "flex-col items-start gap-1",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+    orientation: "horizontal",
+  },
+});
+
+export type RatingGroupVariants = VariantProps<typeof ratingGroupVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/rating-group/rating-group-context.ts`:
+
+```ts
+import type { RatingGroupVariants } from "../recipes/rating-group";
+
+export type RatingGroupVariantContext = Pick<RatingGroupVariants, "size" | "orientation">;
+
+export const ratingGroupVariantKey = Symbol("rating-group-variant");
+```
+
+`src/components/rating-group/rating-group-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RatingGroup, type RatingGroupControlProps } from "@ark-ui/svelte/rating-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { ratingGroupVariants } from "../recipes/rating-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RatingGroupControlProps = $props();
+
+  const styles = ratingGroupVariants();
+</script>
+
+<RatingGroup.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RatingGroup.Control>
+```
+
+`src/components/rating-group/rating-group-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { RatingGroup, type RatingGroupItemProps } from "@ark-ui/svelte/rating-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { ratingGroupVariants, type RatingGroupVariants } from "../recipes/rating-group";
+  import { ratingGroupVariantKey, type RatingGroupVariantContext } from "./rating-group-context";
+
+  interface Props extends RatingGroupItemProps {
+    size?: RatingGroupVariants["size"];
+    orientation?: RatingGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    size,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  const ctx = getContext<(() => RatingGroupVariantContext) | undefined>(ratingGroupVariantKey)?.();
+  const styles = ratingGroupVariants();
+</script>
+
+<RatingGroup.Item
+  bind:ref
+  class={styles.item({
+    size: size ?? ctx?.size,
+    orientation: orientation ?? ctx?.orientation,
+    class: className as ClassValue,
+  })}
+  {...rest}
+>
+  {@render children?.()}
+</RatingGroup.Item>
+```
+
+`src/components/rating-group/rating-group-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { RatingGroupItemProps } from "@ark-ui/svelte/rating-group";
+  import { ratingGroupVariants } from "../recipes/rating-group";
+  import { RatingGroupBase } from "./rating-group.base";
+
+  let { index, ...rest }: Pick<RatingGroupItemProps, "index"> = $props();
+
+  const styles = ratingGroupVariants();
+</script>
+
+<RatingGroupBase.Item {index} {...rest}>
+  <RatingGroupBase.ItemContext>
+    {#snippet render()}
+      <span class={styles.itemIndicator()}>
+        <!-- Background unfilled star -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-full"
+        >
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+          />
+        </svg>
+        <!-- Foreground filled star (hidden when not highlighted, clip-path for half) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute inset-0 size-full opacity-0 group-data-[highlighted]:opacity-100 group-data-[half]:[clip-path:inset(0_50%_0_0)]"
+        >
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+          />
+        </svg>
+      </span>
+    {/snippet}
+  </RatingGroupBase.ItemContext>
+</RatingGroupBase.Item>
+```
+
+`src/components/rating-group/rating-group-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RatingGroup, type RatingGroupLabelProps } from "@ark-ui/svelte/rating-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/rating-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RatingGroupLabelProps = $props();
+</script>
+
+<RatingGroup.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RatingGroup.Label>
+```
+
+`src/components/rating-group/rating-group-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { RatingGroup, type RatingGroupRootProviderProps } from "@ark-ui/svelte/rating-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { ratingGroupVariants, type RatingGroupVariants } from "../recipes/rating-group";
+  import { ratingGroupVariantKey, type RatingGroupVariantContext } from "./rating-group-context";
+
+  interface Props extends RatingGroupRootProviderProps {
+    size?: RatingGroupVariants["size"];
+    orientation?: RatingGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    value,
+    size,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  setContext<() => RatingGroupVariantContext>(ratingGroupVariantKey, () => ({
+    size,
+    orientation,
+  }));
+
+  const styles = ratingGroupVariants();
+</script>
+
+<RatingGroup.RootProvider
+  bind:ref
+  {value}
+  class={styles.root({ size, orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</RatingGroup.RootProvider>
+```
+
+`src/components/rating-group/rating-group-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { RatingGroup, type RatingGroupRootProps } from "@ark-ui/svelte/rating-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { ratingGroupVariants, type RatingGroupVariants } from "../recipes/rating-group";
+  import { ratingGroupVariantKey, type RatingGroupVariantContext } from "./rating-group-context";
+
+  interface Props extends RatingGroupRootProps {
+    size?: RatingGroupVariants["size"];
+    orientation?: RatingGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    size,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  setContext<() => RatingGroupVariantContext>(ratingGroupVariantKey, () => ({
+    size,
+    orientation,
+  }));
+
+  const styles = ratingGroupVariants();
+</script>
+
+<RatingGroup.Root
+  bind:ref
+  bind:value
+  class={styles.root({ size, orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</RatingGroup.Root>
+```
+
+`src/components/rating-group/rating-group.base.ts`:
+
+```ts
+import { RatingGroup } from "@ark-ui/svelte/rating-group";
+import RatingGroupRoot from "./rating-group-root.base.svelte";
+import RatingGroupRootProvider from "./rating-group-root-provider.base.svelte";
+import RatingGroupLabel from "./rating-group-label.base.svelte";
+import RatingGroupControl from "./rating-group-control.base.svelte";
+import RatingGroupItem from "./rating-group-item.base.svelte";
+
+export const RatingGroupBase = {
+  Root: RatingGroupRoot,
+  RootProvider: RatingGroupRootProvider,
+  Label: RatingGroupLabel,
+  Control: RatingGroupControl,
+  Item: RatingGroupItem,
+  ItemContext: RatingGroup.ItemContext,
+  Context: RatingGroup.Context,
+  HiddenInput: RatingGroup.HiddenInput,
+};
+```
+
+`src/components/rating-group/rating-group.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { RatingGroupRootProps } from "@ark-ui/svelte/rating-group";
+  import { RatingGroupBase } from "./rating-group.base";
+  import RatingGroupItem from "./rating-group-item.svelte";
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    children,
+    ...rest
+  }: RatingGroupRootProps = $props();
+</script>
+
+<RatingGroupBase.Root bind:ref bind:value {...rest}>
+  {@render children?.()}
+  <RatingGroupBase.Context>
+    {#snippet render(api)}
+      <RatingGroupBase.Control>
+        {#each api().items as item (item)}
+          <RatingGroupItem index={item} />
+        {/each}
+        <RatingGroupBase.HiddenInput />
+      </RatingGroupBase.Control>
+    {/snippet}
+  </RatingGroupBase.Context>
+</RatingGroupBase.Root>
+```
+
+`src/components/rating-group/index.ts`:
+
+```ts
+import { RatingGroupBase } from "./rating-group.base";
+
+const RatingGroupLabel = RatingGroupBase.Label;
+const RatingGroupControl = RatingGroupBase.Control;
+const RatingGroupContext = RatingGroupBase.Context;
+const RatingGroupHiddenInput = RatingGroupBase.HiddenInput;
+
+export { default as RatingGroup } from "./rating-group.svelte";
+export { default as RatingGroupItem } from "./rating-group-item.svelte";
+export {
+  RatingGroupLabel,
+  RatingGroupControl,
+  RatingGroupContext,
+  RatingGroupHiddenInput,
+  RatingGroupBase,
+};
+export { ratingGroupVariants, type RatingGroupVariants } from "../recipes/rating-group";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

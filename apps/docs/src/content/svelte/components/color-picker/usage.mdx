@@ -1,0 +1,41 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ColorPickerBasicDemo from '@svelte-demos/color-picker-demo/ColorPickerBasicDemo.svelte';
+import ColorPickerBasicDemoCode from '@svelte-demos/color-picker-demo/ColorPickerBasicDemo.svelte?code';
+import ColorPickerInlineDemo from '@svelte-demos/color-picker-demo/ColorPickerInlineDemo.svelte';
+import ColorPickerInlineDemoCode from '@svelte-demos/color-picker-demo/ColorPickerInlineDemo.svelte?code';
+import ColorPickerControlledDemo from '@svelte-demos/color-picker-demo/ColorPickerControlledDemo.svelte';
+import ColorPickerControlledDemoCode from '@svelte-demos/color-picker-demo/ColorPickerControlledDemo.svelte?code';
+import ColorPickerAdvancedDemo from '@svelte-demos/color-picker-demo/ColorPickerAdvancedDemo.svelte';
+import ColorPickerAdvancedDemoCode from '@svelte-demos/color-picker-demo/ColorPickerAdvancedDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={ColorPickerBasicDemoCode}>
+  <ColorPickerBasicDemo client:load />
+</ComponentPreview>
+
+### Inline
+
+For inline rendering (no popover), use the `inline` prop:
+
+<ComponentPreview lang="svelte" code={ColorPickerInlineDemoCode}>
+  <ColorPickerInlineDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+<ComponentPreview lang="svelte" code={ColorPickerControlledDemoCode}>
+  <ColorPickerControlledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+For advanced layouts with custom composition, import `ColorPickerBase` to access individual parts:
+
+<ComponentPreview lang="svelte" code={ColorPickerAdvancedDemoCode}>
+  <ColorPickerAdvancedDemo client:load />
+</ComponentPreview>
+

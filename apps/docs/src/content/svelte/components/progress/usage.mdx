@@ -1,0 +1,22 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ProgressBasicDemo from '@svelte-demos/progress-demo/ProgressBasicDemo.svelte';
+import ProgressBasicDemoCode from '@svelte-demos/progress-demo/ProgressBasicDemo.svelte?code';
+import ProgressIndeterminateDemo from '@svelte-demos/progress-demo/ProgressIndeterminateDemo.svelte';
+import ProgressIndeterminateDemoCode from '@svelte-demos/progress-demo/ProgressIndeterminateDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={ProgressBasicDemoCode}>
+  <ProgressBasicDemo client:load />
+</ComponentPreview>
+
+### Indeterminate
+
+Pass `value={null}` to render an indeterminate progress bar:
+
+<ComponentPreview lang="svelte" code={ProgressIndeterminateDemoCode}>
+  <ProgressIndeterminateDemo client:load />
+</ComponentPreview>

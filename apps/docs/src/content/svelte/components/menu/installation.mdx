@@ -1,0 +1,549 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add menu -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/menu.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const menuVariants = tv({
+  slots: {
+    root: "",
+    indicator: "size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-180",
+    positioner: "z-50",
+    content:
+      "min-w-[10rem] p-2 bg-popover text-popover-foreground border border-border rounded-lg shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 focus-visible:outline-none",
+    arrow: "",
+    arrowTip: "h-2 w-2 rotate-45 border-b border-l border-border bg-popover",
+    item: "flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[disabled]:opacity-50 data-[disabled]:pointer-events-none",
+    itemText: "text-sm",
+    itemIndicator: "size-4 shrink-0 hidden data-[state=checked]:block",
+    separator: "-mx-1 my-2 h-px bg-border/50",
+    contextTrigger:
+      "flex items-center gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent",
+    triggerItem:
+      "flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[state=open]:bg-accent",
+    checkboxItem:
+      "flex items-center gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[checked]:font-medium",
+    radioItem:
+      "flex items-center gap-2 px-2.5 py-1.5 text-sm rounded-sm cursor-pointer transition-colors duration-150 data-[highlighted]:bg-accent data-[checked]:font-medium",
+    itemGroup: "p-1",
+    itemGroupLabel: "px-2 py-1.5 text-xs text-muted-foreground",
+  },
+});
+
+export type MenuVariants = VariantProps<typeof menuVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/menu/menu-arrow-tip.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuArrowTipProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuArrowTipProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.ArrowTip bind:ref class={styles.arrowTip({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.ArrowTip>
+```
+
+`src/components/menu/menu-arrow.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuArrowProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuArrowProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.Arrow bind:ref class={styles.arrow({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.Arrow>
+```
+
+`src/components/menu/menu-checkbox-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuCheckboxItemProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), checked = $bindable(false), class: className, children, ...rest }: MenuCheckboxItemProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.CheckboxItem bind:ref bind:checked class={styles.checkboxItem({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.CheckboxItem>
+```
+
+`src/components/menu/menu-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuContentProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuContentProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.Content>
+```
+
+`src/components/menu/menu-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { MenuContentProps } from "@ark-ui/svelte/menu";
+  import { MenuBase } from "./menu.base";
+
+  let { ref = $bindable(null), children, ...rest }: MenuContentProps = $props();
+</script>
+
+<MenuBase.Positioner>
+  <MenuBase.Content bind:ref {...rest}>
+    <MenuBase.Arrow />
+    {@render children?.()}
+  </MenuBase.Content>
+</MenuBase.Positioner>
+```
+
+`src/components/menu/menu-context-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuContextTriggerProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuContextTriggerProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.ContextTrigger bind:ref class={styles.contextTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.ContextTrigger>
+```
+
+`src/components/menu/menu-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuIndicatorProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuIndicatorProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.Indicator>
+```
+
+`src/components/menu/menu-item-group-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuItemGroupLabelProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuItemGroupLabelProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.ItemGroupLabel bind:ref class={styles.itemGroupLabel({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.ItemGroupLabel>
+```
+
+`src/components/menu/menu-item-group.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuItemGroupProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuItemGroupProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.ItemGroup bind:ref class={styles.itemGroup({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.ItemGroup>
+```
+
+`src/components/menu/menu-item-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuItemIndicatorProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuItemIndicatorProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.ItemIndicator bind:ref class={styles.itemIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.ItemIndicator>
+```
+
+`src/components/menu/menu-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuItemTextProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuItemTextProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.ItemText>
+```
+
+`src/components/menu/menu-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuItemProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuItemProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.Item bind:ref class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.Item>
+```
+
+`src/components/menu/menu-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { MenuItemProps } from "@ark-ui/svelte/menu";
+  import { MenuBase } from "./menu.base";
+
+  let { ref = $bindable(null), children, ...rest }: MenuItemProps = $props();
+</script>
+
+<MenuBase.Item bind:ref {...rest}>
+  <MenuBase.ItemText>{@render children?.()}</MenuBase.ItemText>
+  <MenuBase.ItemIndicator>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  </MenuBase.ItemIndicator>
+</MenuBase.Item>
+```
+
+`src/components/menu/menu-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuPositionerProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuPositionerProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.Positioner>
+```
+
+`src/components/menu/menu-radio-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuRadioItemProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuRadioItemProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.RadioItem bind:ref class={styles.radioItem({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.RadioItem>
+```
+
+`src/components/menu/menu-separator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuSeparatorProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuSeparatorProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.Separator bind:ref class={styles.separator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.Separator>
+```
+
+`src/components/menu/menu-trigger-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuTriggerItemProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { menuVariants } from "../recipes/menu";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: MenuTriggerItemProps = $props();
+
+  const styles = menuVariants();
+</script>
+
+<Menu.TriggerItem bind:ref class={styles.triggerItem({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Menu.TriggerItem>
+```
+
+`src/components/menu/menu-trigger-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { MenuTriggerItemProps } from "@ark-ui/svelte/menu";
+  import { MenuBase } from "./menu.base";
+
+  let { ref = $bindable(null), children, ...rest }: MenuTriggerItemProps = $props();
+</script>
+
+<MenuBase.TriggerItem bind:ref {...rest}>
+  {@render children?.()}
+  <MenuBase.Indicator>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  </MenuBase.Indicator>
+</MenuBase.TriggerItem>
+```
+
+`src/components/menu/menu-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Menu, type MenuTriggerProps } from "@ark-ui/svelte/menu";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/menu";
+
+  interface Props extends MenuTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Menu.Trigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Menu.Trigger>
+```
+
+`src/components/menu/menu-trigger.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { MenuTriggerProps } from "@ark-ui/svelte/menu";
+  import type { ButtonVariants } from "../recipes/menu";
+  import { MenuBase } from "./menu.base";
+
+  interface Props extends MenuTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+    hideIndicator?: boolean;
+  }
+
+  let {
+    ref = $bindable(null),
+    variant,
+    size,
+    hideIndicator = false,
+    children,
+    ...rest
+  }: Props = $props();
+</script>
+
+<MenuBase.Trigger bind:ref variant={variant || "outline"} {size} {...rest}>
+  {@render children?.()}
+  {#if !hideIndicator}
+    <MenuBase.Indicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </MenuBase.Indicator>
+  {/if}
+</MenuBase.Trigger>
+```
+
+`src/components/menu/menu.base.ts`:
+
+```ts
+import { Menu } from "@ark-ui/svelte/menu";
+import MenuTrigger from "./menu-trigger.base.svelte";
+import MenuIndicator from "./menu-indicator.base.svelte";
+import MenuPositioner from "./menu-positioner.base.svelte";
+import MenuArrow from "./menu-arrow.base.svelte";
+import MenuArrowTip from "./menu-arrow-tip.base.svelte";
+import MenuSeparator from "./menu-separator.base.svelte";
+import MenuContextTrigger from "./menu-context-trigger.base.svelte";
+import MenuTriggerItem from "./menu-trigger-item.base.svelte";
+import MenuContent from "./menu-content.base.svelte";
+import MenuItem from "./menu-item.base.svelte";
+import MenuItemText from "./menu-item-text.base.svelte";
+import MenuItemIndicator from "./menu-item-indicator.base.svelte";
+import MenuCheckboxItem from "./menu-checkbox-item.base.svelte";
+import MenuRadioItem from "./menu-radio-item.base.svelte";
+import MenuItemGroup from "./menu-item-group.base.svelte";
+import MenuItemGroupLabel from "./menu-item-group-label.base.svelte";
+
+export const MenuBase = {
+  Root: Menu.Root,
+  RootProvider: Menu.RootProvider,
+  Trigger: MenuTrigger,
+  RadioItemGroup: Menu.RadioItemGroup,
+  Indicator: MenuIndicator,
+  Positioner: MenuPositioner,
+  Arrow: MenuArrow,
+  ArrowTip: MenuArrowTip,
+  Separator: MenuSeparator,
+  ContextTrigger: MenuContextTrigger,
+  TriggerItem: MenuTriggerItem,
+  Content: MenuContent,
+  Item: MenuItem,
+  ItemText: MenuItemText,
+  ItemIndicator: MenuItemIndicator,
+  CheckboxItem: MenuCheckboxItem,
+  RadioItem: MenuRadioItem,
+  ItemGroup: MenuItemGroup,
+  ItemGroupLabel: MenuItemGroupLabel,
+};
+```
+
+`src/components/menu/nested-menu-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { MenuContentProps } from "@ark-ui/svelte/menu";
+  import { MenuBase } from "./menu.base";
+
+  let { ref = $bindable(null), children, ...rest }: MenuContentProps = $props();
+</script>
+
+<MenuBase.Positioner>
+  <MenuBase.Content bind:ref {...rest}>{@render children?.()}</MenuBase.Content>
+</MenuBase.Positioner>
+```
+
+`src/components/menu/index.ts`:
+
+```ts
+import { MenuBase } from "./menu.base";
+
+const Menu = MenuBase.Root;
+const MenuSeparator = MenuBase.Separator;
+
+export { default as MenuTrigger } from "./menu-trigger.svelte";
+export { default as MenuContent } from "./menu-content.svelte";
+export { default as MenuItem } from "./menu-item.svelte";
+export { default as MenuTriggerItem } from "./menu-trigger-item.svelte";
+export { default as NestedMenuContent } from "./nested-menu-content.svelte";
+export { Menu, MenuSeparator, MenuBase };
+export { menuVariants, type MenuVariants } from "../recipes/menu";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/svelte/components/button).

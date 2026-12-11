@@ -1,0 +1,405 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add tags-input -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/tags-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tagsInputVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5 w-full",
+    label: "text-sm font-medium text-foreground select-none data-[disabled]:opacity-50",
+    control: [
+      "relative flex flex-wrap items-center gap-1 min-h-8 w-full rounded-md border border-input bg-background px-2.5 py-0.5 text-sm ring-offset-background",
+      "has-[button]:pr-8",
+      "focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-1",
+      "data-[disabled]:opacity-50",
+      "data-[invalid]:border-destructive data-[invalid]:focus-within:ring-destructive",
+    ],
+    input: [
+      "flex-1 min-w-16 h-auto text-base md:text-sm bg-transparent border-none outline-none",
+      "placeholder:text-muted-foreground text-foreground",
+    ],
+    clearTrigger: [
+      "absolute top-1/2 right-2 -translate-y-1/2",
+      "flex items-center justify-center p-1 rounded",
+      "bg-transparent border-none cursor-pointer",
+      "text-muted-foreground hover:text-foreground hover:bg-muted",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    ],
+    item: "inline-flex items-center outline-none cursor-default",
+    itemPreview: [
+      "inline-flex items-center gap-1 py-0.5 pl-2 pr-1 rounded-sm h-6",
+      "bg-muted text-sm text-foreground outline-none",
+      "data-[highlighted]:bg-primary/10 data-[highlighted]:text-primary",
+    ],
+    itemText: "font-medium text-sm",
+    itemInput: [
+      "min-w-16 px-2 py-0.5 text-base md:text-sm bg-muted border border-border rounded",
+      "outline-none text-foreground",
+    ],
+    itemDeleteTrigger: [
+      "flex items-center justify-center p-0.5 rounded",
+      "bg-transparent border-none cursor-pointer text-muted-foreground",
+      "hover:text-foreground",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+    ],
+  },
+});
+
+export type TagsInputVariants = VariantProps<typeof tagsInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/tags-input/tags-input-clear-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputClearTriggerProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputClearTriggerProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.ClearTrigger bind:ref class={styles.clearTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.ClearTrigger>
+```
+
+`src/components/tags-input/tags-input-context.ts`:
+
+```ts
+export const tagsInputDisabledKey = Symbol("tags-input-disabled");
+```
+
+`src/components/tags-input/tags-input-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputControlProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputControlProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.Control>
+```
+
+`src/components/tags-input/tags-input-input.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputInputProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputInputProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.Input bind:ref class={styles.input({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.Input>
+```
+
+`src/components/tags-input/tags-input-item-delete-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputItemDeleteTriggerProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputItemDeleteTriggerProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.ItemDeleteTrigger bind:ref class={styles.itemDeleteTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.ItemDeleteTrigger>
+```
+
+`src/components/tags-input/tags-input-item-input.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputItemInputProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputItemInputProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.ItemInput bind:ref class={styles.itemInput({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.ItemInput>
+```
+
+`src/components/tags-input/tags-input-item-preview.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputItemPreviewProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputItemPreviewProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.ItemPreview bind:ref class={styles.itemPreview({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.ItemPreview>
+```
+
+`src/components/tags-input/tags-input-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputItemTextProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputItemTextProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.ItemText>
+```
+
+`src/components/tags-input/tags-input-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { TagsInput, type TagsInputItemProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+  import { tagsInputDisabledKey } from "./tags-input-context";
+
+  let {
+    ref = $bindable(null),
+    class: className,
+    disabled,
+    children,
+    ...rest
+  }: TagsInputItemProps = $props();
+
+  const rootDisabled = getContext<(() => boolean | undefined) | undefined>(tagsInputDisabledKey);
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.Item
+  bind:ref
+  class={styles.item({ class: className as ClassValue })}
+  disabled={disabled ?? rootDisabled?.()}
+  {...rest}
+>
+  {@render children?.()}
+</TagsInput.Item>
+```
+
+`src/components/tags-input/tags-input-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { TagsInputItemProps } from "@ark-ui/svelte/tags-input";
+  import { TagsInputBase } from "./tags-input.base";
+
+  let { children, ...rest }: TagsInputItemProps = $props();
+</script>
+
+<TagsInputBase.Item {...rest}>
+  <TagsInputBase.ItemPreview>
+    <TagsInputBase.ItemText>{@render children?.()}</TagsInputBase.ItemText>
+    <TagsInputBase.ItemDeleteTrigger>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </TagsInputBase.ItemDeleteTrigger>
+  </TagsInputBase.ItemPreview>
+  <TagsInputBase.ItemInput />
+</TagsInputBase.Item>
+```
+
+`src/components/tags-input/tags-input-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputLabelProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputLabelProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.Label bind:ref class={styles.label({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.Label>
+```
+
+`src/components/tags-input/tags-input-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { TagsInput, type TagsInputRootProviderProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TagsInputRootProviderProps = $props();
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.RootProvider>
+```
+
+`src/components/tags-input/tags-input-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { TagsInput, type TagsInputRootProps } from "@ark-ui/svelte/tags-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { tagsInputVariants } from "../recipes/tags-input";
+  import { tagsInputDisabledKey } from "./tags-input-context";
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    inputValue = $bindable(),
+    class: className,
+    children,
+    ...rest
+  }: TagsInputRootProps = $props();
+
+  setContext(tagsInputDisabledKey, () => rest.disabled);
+
+  const styles = tagsInputVariants();
+</script>
+
+<TagsInput.Root bind:ref bind:value bind:inputValue class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</TagsInput.Root>
+```
+
+`src/components/tags-input/tags-input.base.ts`:
+
+```ts
+import { TagsInput } from "@ark-ui/svelte/tags-input";
+import TagsInputRoot from "./tags-input-root.base.svelte";
+import TagsInputRootProvider from "./tags-input-root-provider.base.svelte";
+import TagsInputLabel from "./tags-input-label.base.svelte";
+import TagsInputControl from "./tags-input-control.base.svelte";
+import TagsInputInput from "./tags-input-input.base.svelte";
+import TagsInputClearTrigger from "./tags-input-clear-trigger.base.svelte";
+import TagsInputItem from "./tags-input-item.base.svelte";
+import TagsInputItemPreview from "./tags-input-item-preview.base.svelte";
+import TagsInputItemText from "./tags-input-item-text.base.svelte";
+import TagsInputItemInput from "./tags-input-item-input.base.svelte";
+import TagsInputItemDeleteTrigger from "./tags-input-item-delete-trigger.base.svelte";
+
+export const TagsInputBase = {
+  Root: TagsInputRoot,
+  RootProvider: TagsInputRootProvider,
+  Label: TagsInputLabel,
+  Control: TagsInputControl,
+  Input: TagsInputInput,
+  ClearTrigger: TagsInputClearTrigger,
+  Item: TagsInputItem,
+  ItemPreview: TagsInputItemPreview,
+  ItemText: TagsInputItemText,
+  ItemInput: TagsInputItemInput,
+  ItemDeleteTrigger: TagsInputItemDeleteTrigger,
+  Context: TagsInput.Context,
+  HiddenInput: TagsInput.HiddenInput,
+};
+```
+
+`src/components/tags-input/tags-input.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { TagsInputRootProps } from "@ark-ui/svelte/tags-input";
+  import { TagsInputBase } from "./tags-input.base";
+  import TagsInputItem from "./tags-input-item.svelte";
+
+  interface Props extends TagsInputRootProps {
+    label?: string;
+  }
+
+  let { ref = $bindable(null), value = $bindable(), inputValue = $bindable(), label, children, ...rest }: Props = $props();
+</script>
+
+<TagsInputBase.Root bind:ref bind:value bind:inputValue {...rest}>
+  <TagsInputBase.Context>
+    {#snippet render(api)}
+      {#if label}
+        <TagsInputBase.Label>{label}</TagsInputBase.Label>
+      {/if}
+      {@render children?.()}
+      <TagsInputBase.Control>
+        {#each api().value as tag, index (`${index}-${tag}`)}
+          <TagsInputItem {index} value={tag}>{tag}</TagsInputItem>
+        {/each}
+        <TagsInputBase.Input />
+      </TagsInputBase.Control>
+    {/snippet}
+  </TagsInputBase.Context>
+  <TagsInputBase.HiddenInput />
+</TagsInputBase.Root>
+```
+
+`src/components/tags-input/index.ts`:
+
+```ts
+export { default as TagsInput } from "./tags-input.svelte";
+export { default as TagsInputItem } from "./tags-input-item.svelte";
+export { TagsInputBase } from "./tags-input.base";
+export { tagsInputVariants, type TagsInputVariants } from "../recipes/tags-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

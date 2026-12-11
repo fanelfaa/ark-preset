@@ -1,0 +1,42 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SkeletonBasicDemo from '@svelte-demos/skeleton-demo/SkeletonBasicDemo.svelte';
+import SkeletonBasicDemoCode from '@svelte-demos/skeleton-demo/SkeletonBasicDemo.svelte?code';
+import SkeletonAvatarDemo from '@svelte-demos/skeleton-demo/SkeletonAvatarDemo.svelte';
+import SkeletonAvatarDemoCode from '@svelte-demos/skeleton-demo/SkeletonAvatarDemo.svelte?code';
+import SkeletonCardDemo from '@svelte-demos/skeleton-demo/SkeletonCardDemo.svelte';
+import SkeletonCardDemoCode from '@svelte-demos/skeleton-demo/SkeletonCardDemo.svelte?code';
+import SkeletonCustomizingDemo from '@svelte-demos/skeleton-demo/SkeletonCustomizingDemo.svelte';
+import SkeletonCustomizingDemoCode from '@svelte-demos/skeleton-demo/SkeletonCustomizingDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={SkeletonBasicDemoCode}>
+  <SkeletonBasicDemo client:load />
+</ComponentPreview>
+
+### Avatar Placeholder
+
+Use a circular skeleton as a placeholder for an avatar while loading.
+
+<ComponentPreview lang="svelte" code={SkeletonAvatarDemoCode}>
+  <SkeletonAvatarDemo client:load />
+</ComponentPreview>
+
+### Card Skeleton
+
+Combine multiple skeleton elements to create a card loading placeholder.
+
+<ComponentPreview lang="svelte" code={SkeletonCardDemoCode}>
+  <SkeletonCardDemo client:load />
+</ComponentPreview>
+
+### Customizing
+
+The skeleton is a simple `<div>` with `animate-pulse` and `bg-muted` applied. Use `class` to control dimensions and shape:
+
+<ComponentPreview lang="svelte" code={SkeletonCustomizingDemoCode}>
+  <SkeletonCustomizingDemo client:load />
+</ComponentPreview>

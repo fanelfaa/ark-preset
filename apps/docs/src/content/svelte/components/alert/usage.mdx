@@ -1,0 +1,42 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AlertBasicDemo from "@svelte-demos/alert-demo/AlertBasicDemo.svelte";
+import AlertBasicDemoCode from "@svelte-demos/alert-demo/AlertBasicDemo.svelte?code";
+import AlertDestructiveDemo from "@svelte-demos/alert-demo/AlertDestructiveDemo.svelte";
+import AlertDestructiveDemoCode from "@svelte-demos/alert-demo/AlertDestructiveDemo.svelte?code";
+import AlertIconDemo from "@svelte-demos/alert-demo/AlertIconDemo.svelte";
+import AlertIconDemoCode from "@svelte-demos/alert-demo/AlertIconDemo.svelte?code";
+import AlertVariantsDemo from "@svelte-demos/alert-demo/AlertVariantsDemo.svelte";
+import AlertVariantsDemoCode from "@svelte-demos/alert-demo/AlertVariantsDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={AlertBasicDemoCode}>
+  <AlertBasicDemo client:load />
+</ComponentPreview>
+
+### Destructive
+
+Use the `destructive` variant for error or destructive alerts.
+
+<ComponentPreview lang="svelte" code={AlertDestructiveDemoCode}>
+  <AlertDestructiveDemo client:load />
+</ComponentPreview>
+
+### With Icon
+
+Display an icon alongside the alert content.
+
+<ComponentPreview lang="svelte" code={AlertIconDemoCode}>
+  <AlertIconDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview lang="svelte" code={AlertVariantsDemoCode}>
+  <AlertVariantsDemo client:load />
+</ComponentPreview>

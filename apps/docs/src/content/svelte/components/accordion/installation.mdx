@@ -1,0 +1,209 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add accordion -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/accordion.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const accordionVariants = tv({
+  slots: {
+    root: "w-full",
+    item: "border-b border-border",
+    itemTrigger:
+      "flex w-full items-center justify-between gap-2 py-4 text-sm font-medium text-start ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    itemIndicator:
+      "size-4 shrink-0 text-foreground transition-transform duration-200 data-[state=open]:rotate-180",
+    itemContent:
+      "overflow-hidden transition-all duration-200 data-[state=open]:animate-accordion-expand data-[state=closed]:animate-accordion-collapse",
+    itemBody: "pb-4 text-sm text-foreground",
+  },
+});
+
+export type AccordionVariants = VariantProps<typeof accordionVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/accordion/accordion-item-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Accordion, type AccordionItemContentProps } from "@ark-ui/svelte/accordion";
+  import type { ClassValue } from "tailwind-variants";
+  import { accordionVariants } from "../recipes/accordion";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AccordionItemContentProps = $props();
+
+  const styles = accordionVariants();
+</script>
+
+<Accordion.ItemContent bind:ref class={styles.itemContent({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Accordion.ItemContent>
+```
+
+`src/components/accordion/accordion-item-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Accordion, type AccordionItemIndicatorProps } from "@ark-ui/svelte/accordion";
+  import type { ClassValue } from "tailwind-variants";
+  import { accordionVariants } from "../recipes/accordion";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AccordionItemIndicatorProps = $props();
+
+  const styles = accordionVariants();
+</script>
+
+<Accordion.ItemIndicator bind:ref class={styles.itemIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Accordion.ItemIndicator>
+```
+
+`src/components/accordion/accordion-item-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Accordion, type AccordionItemTriggerProps } from "@ark-ui/svelte/accordion";
+  import type { ClassValue } from "tailwind-variants";
+  import { accordionVariants } from "../recipes/accordion";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AccordionItemTriggerProps = $props();
+
+  const styles = accordionVariants();
+</script>
+
+<Accordion.ItemTrigger bind:ref class={styles.itemTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Accordion.ItemTrigger>
+```
+
+`src/components/accordion/accordion-item-trigger.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { AccordionItemTriggerProps } from "@ark-ui/svelte/accordion";
+  import { AccordionBase } from "./accordion.base";
+
+  let { ref = $bindable(null), children, ...rest }: AccordionItemTriggerProps = $props();
+</script>
+
+<AccordionBase.ItemTrigger bind:ref {...rest}>
+  {@render children?.()}
+  <AccordionBase.ItemIndicator>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </AccordionBase.ItemIndicator>
+</AccordionBase.ItemTrigger>
+```
+
+`src/components/accordion/accordion-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Accordion, type AccordionItemProps } from "@ark-ui/svelte/accordion";
+  import type { ClassValue } from "tailwind-variants";
+  import { accordionVariants } from "../recipes/accordion";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AccordionItemProps = $props();
+
+  const styles = accordionVariants();
+</script>
+
+<Accordion.Item bind:ref class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Accordion.Item>
+```
+
+`src/components/accordion/accordion-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Accordion, type AccordionRootProviderProps } from "@ark-ui/svelte/accordion";
+  import type { ClassValue } from "tailwind-variants";
+  import { accordionVariants } from "../recipes/accordion";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AccordionRootProviderProps = $props();
+
+  const styles = accordionVariants();
+</script>
+
+<Accordion.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Accordion.RootProvider>
+```
+
+`src/components/accordion/accordion-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Accordion, type AccordionRootProps } from "@ark-ui/svelte/accordion";
+  import type { ClassValue } from "tailwind-variants";
+  import { accordionVariants } from "../recipes/accordion";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: AccordionRootProps = $props();
+
+  const styles = accordionVariants();
+</script>
+
+<Accordion.Root bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Accordion.Root>
+```
+
+`src/components/accordion/accordion.base.ts`:
+
+```ts
+import AccordionRoot from "./accordion-root.base.svelte";
+import AccordionRootProvider from "./accordion-root-provider.base.svelte";
+import AccordionItem from "./accordion-item.base.svelte";
+import AccordionItemTrigger from "./accordion-item-trigger.base.svelte";
+import AccordionItemContent from "./accordion-item-content.base.svelte";
+import AccordionItemIndicator from "./accordion-item-indicator.base.svelte";
+
+export const AccordionBase = {
+  Root: AccordionRoot,
+  RootProvider: AccordionRootProvider,
+  Item: AccordionItem,
+  ItemTrigger: AccordionItemTrigger,
+  ItemContent: AccordionItemContent,
+  ItemIndicator: AccordionItemIndicator,
+};
+```
+
+`src/components/accordion/index.ts`:
+
+```ts
+import { AccordionBase } from "./accordion.base";
+
+const Accordion = AccordionBase.Root;
+const AccordionItem = AccordionBase.Item;
+const AccordionItemContent = AccordionBase.ItemContent;
+
+export { default as AccordionItemTrigger } from "./accordion-item-trigger.svelte";
+export { Accordion, AccordionItem, AccordionItemContent, AccordionBase };
+export { accordionVariants, type AccordionVariants } from "../recipes/accordion";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

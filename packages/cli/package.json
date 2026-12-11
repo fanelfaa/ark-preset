@@ -8,6 +8,7 @@
     "code-generator",
     "react",
     "solid-js",
+    "svelte",
     "ui-components",
     "vue"
   ],
@@ -45,6 +46,7 @@
     "@ark-preset/core": "workspace:*",
     "@ark-preset/react": "workspace:*",
     "@ark-preset/solid": "workspace:*",
+    "@ark-preset/svelte": "workspace:*",
     "@ark-preset/vue": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "commander": "^13.0.0",

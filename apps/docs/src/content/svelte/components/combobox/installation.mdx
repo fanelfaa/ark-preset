@@ -1,0 +1,489 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add combobox -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/combobox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const comboboxVariants = tv({
+  slots: {
+    root: "grid gap-1.5 w-full group/combobox",
+    control:
+      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-2.5 py-1 text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 group-data-[error]/combobox:border-destructive group-data-[error]/combobox:focus-within:ring-destructive",
+    input:
+      "flex flex-1 items-center justify-start bg-transparent text-base md:text-sm placeholder:text-muted-foreground outline-none disabled:cursor-not-allowed disabled:opacity-50",
+    trigger:
+      "flex size-4 items-center justify-center text-muted-foreground [&[data-state=open]>svg]:rotate-180",
+    clearTrigger:
+      "flex size-4 items-center justify-center text-muted-foreground hover:text-foreground",
+    positioner: "z-50",
+    content:
+      "z-50 min-w-[8rem] rounded-md border border-border bg-background p-1 shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+    list: "space-y-1",
+    item: "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+    itemText: "flex-1",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+    empty: "py-2 text-center text-sm text-muted-foreground",
+  },
+});
+
+export type ComboboxVariants = VariantProps<typeof comboboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/combobox/combobox-clear-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxClearTriggerProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxClearTriggerProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.ClearTrigger bind:ref class={styles.clearTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.ClearTrigger>
+```
+
+`src/components/combobox/combobox-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxContentProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxContentProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Content>
+```
+
+`src/components/combobox/combobox-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ComboboxContentProps } from "@ark-ui/svelte/combobox";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import { ScrollArea } from "../scroll-area";
+  import { ComboboxBase } from "./combobox.base";
+
+  let { ref = $bindable(null), children, ...rest }: ComboboxContentProps = $props();
+</script>
+
+<Portal>
+  <ComboboxBase.Positioner>
+    <ComboboxBase.Content bind:ref {...rest}>
+      <ComboboxBase.List>
+        <ScrollArea class="max-h-60" orientation="vertical">
+          {@render children?.()}
+        </ScrollArea>
+      </ComboboxBase.List>
+    </ComboboxBase.Content>
+  </ComboboxBase.Positioner>
+</Portal>
+```
+
+`src/components/combobox/combobox-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxControlProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxControlProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Control>
+```
+
+`src/components/combobox/combobox-empty.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxEmptyProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxEmptyProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Empty bind:ref class={styles.empty({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Empty>
+```
+
+`src/components/combobox/combobox-input-trigger.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ComboboxInputProps } from "@ark-ui/svelte/combobox";
+  import { ComboboxBase } from "./combobox.base";
+
+  interface Props extends ComboboxInputProps {
+    clearable?: boolean;
+  }
+
+  let { ref = $bindable(null), clearable = false, class: className, ...rest }: Props = $props();
+</script>
+
+<ComboboxBase.Control class={className}>
+  <ComboboxBase.Input bind:ref {...rest} />
+  {#if clearable}
+    <ComboboxBase.ClearTrigger>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </ComboboxBase.ClearTrigger>
+  {/if}
+  <ComboboxBase.Trigger>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </ComboboxBase.Trigger>
+</ComboboxBase.Control>
+```
+
+`src/components/combobox/combobox-input.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxInputProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxInputProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Input bind:ref class={styles.input({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Input>
+```
+
+`src/components/combobox/combobox-item-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxItemIndicatorProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxItemIndicatorProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.ItemIndicator bind:ref class={styles.itemIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.ItemIndicator>
+```
+
+`src/components/combobox/combobox-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxItemTextProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxItemTextProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.ItemText>
+```
+
+`src/components/combobox/combobox-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxItemProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxItemProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Item bind:ref class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Item>
+```
+
+`src/components/combobox/combobox-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ComboboxItemProps } from "@ark-ui/svelte/combobox";
+  import { ComboboxBase } from "./combobox.base";
+
+  let { ref = $bindable(null), children, ...rest }: ComboboxItemProps = $props();
+</script>
+
+<ComboboxBase.Item bind:ref {...rest}>
+  <ComboboxBase.ItemText>{@render children?.()}</ComboboxBase.ItemText>
+  <ComboboxBase.ItemIndicator>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  </ComboboxBase.ItemIndicator>
+</ComboboxBase.Item>
+```
+
+`src/components/combobox/combobox-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxLabelProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/combobox";
+
+  interface Props extends ComboboxLabelProps {
+    error?: boolean;
+  }
+
+  let { ref = $bindable(null), error, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Combobox.Label bind:ref class={labelVariants({ error, class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Label>
+```
+
+`src/components/combobox/combobox-list.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxListProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxListProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.List bind:ref class={styles.list({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.List>
+```
+
+`src/components/combobox/combobox-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxPositionerProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxPositionerProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Positioner>
+```
+
+`src/components/combobox/combobox-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem">
+  import { Combobox, type CollectionItem, type ComboboxRootProviderProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxRootProviderProps<T> = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.RootProvider>
+```
+
+`src/components/combobox/combobox-root.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem">
+  import { Combobox, type CollectionItem, type ComboboxRootProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  interface Props extends ComboboxRootProps<T> {
+    error?: boolean;
+  }
+
+  let {
+    ref = $bindable(null),
+    open = $bindable(),
+    value = $bindable(),
+    inputValue = $bindable(),
+    highlightedValue = $bindable(),
+    error = false,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Root
+  bind:ref
+  bind:open
+  bind:value
+  bind:inputValue
+  bind:highlightedValue
+  data-error={error ? "" : undefined}
+  class={styles.root({ class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Combobox.Root>
+```
+
+`src/components/combobox/combobox-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Combobox, type ComboboxTriggerProps } from "@ark-ui/svelte/combobox";
+  import type { ClassValue } from "tailwind-variants";
+  import { comboboxVariants } from "../recipes/combobox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ComboboxTriggerProps = $props();
+
+  const styles = comboboxVariants();
+</script>
+
+<Combobox.Trigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Combobox.Trigger>
+```
+
+`src/components/combobox/combobox.base.ts`:
+
+```ts
+import { Combobox } from "@ark-ui/svelte/combobox";
+import ComboboxRoot from "./combobox-root.base.svelte";
+import ComboboxRootProvider from "./combobox-root-provider.base.svelte";
+import ComboboxLabel from "./combobox-label.base.svelte";
+import ComboboxInput from "./combobox-input.base.svelte";
+import ComboboxTrigger from "./combobox-trigger.base.svelte";
+import ComboboxPositioner from "./combobox-positioner.base.svelte";
+import ComboboxList from "./combobox-list.base.svelte";
+import ComboboxItem from "./combobox-item.base.svelte";
+import ComboboxItemText from "./combobox-item-text.base.svelte";
+import ComboboxItemIndicator from "./combobox-item-indicator.base.svelte";
+import ComboboxEmpty from "./combobox-empty.base.svelte";
+import ComboboxControl from "./combobox-control.base.svelte";
+import ComboboxClearTrigger from "./combobox-clear-trigger.base.svelte";
+import ComboboxContent from "./combobox-content.base.svelte";
+
+export const ComboboxBase = {
+  Root: ComboboxRoot,
+  RootProvider: ComboboxRootProvider,
+  Label: ComboboxLabel,
+  Input: ComboboxInput,
+  Trigger: ComboboxTrigger,
+  Positioner: ComboboxPositioner,
+  List: ComboboxList,
+  Item: ComboboxItem,
+  ItemText: ComboboxItemText,
+  ItemIndicator: ComboboxItemIndicator,
+  Empty: ComboboxEmpty,
+  Control: ComboboxControl,
+  ClearTrigger: ComboboxClearTrigger,
+  Content: ComboboxContent,
+  ItemGroup: Combobox.ItemGroup,
+  ItemGroupLabel: Combobox.ItemGroupLabel,
+};
+```
+
+`src/components/combobox/index.ts`:
+
+```ts
+import { ComboboxBase } from "./combobox.base";
+
+const Combobox = ComboboxBase.Root;
+const ComboboxLabel = ComboboxBase.Label;
+const ComboboxRootProvider = ComboboxBase.RootProvider;
+
+export { default as ComboboxInputTrigger } from "./combobox-input-trigger.svelte";
+export { default as ComboboxContent } from "./combobox-content.svelte";
+export { default as ComboboxItem } from "./combobox-item.svelte";
+export { Combobox, ComboboxLabel, ComboboxRootProvider, ComboboxBase };
+export { comboboxVariants, type ComboboxVariants } from "../recipes/combobox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [scroll-area](/svelte/components/scroll-area).

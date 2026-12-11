@@ -6,6 +6,7 @@ dependsOn:
   - react
   - solid
   - vue
+  - svelte
 
 tasks:
   generate-manifest:
@@ -15,6 +16,7 @@ tasks:
       - react:build
       - solid:build
       - vue:build
+      - svelte:build
 
   build:
     script: tsup && cp -r templates component-manifest.json dist/

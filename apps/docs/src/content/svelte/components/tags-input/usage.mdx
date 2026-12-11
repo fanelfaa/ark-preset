@@ -1,0 +1,88 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import TagsInputBasicDemo from '@svelte-demos/tags-input-demo/TagsInputBasicDemo.svelte';
+import TagsInputBasicDemoCode from '@svelte-demos/tags-input-demo/TagsInputBasicDemo.svelte?code';
+import TagsInputControlledDemo from '@svelte-demos/tags-input-demo/TagsInputControlledDemo.svelte';
+import TagsInputControlledDemoCode from '@svelte-demos/tags-input-demo/TagsInputControlledDemo.svelte?code';
+import TagsInputDisabledDemo from '@svelte-demos/tags-input-demo/TagsInputDisabledDemo.svelte';
+import TagsInputDisabledDemoCode from '@svelte-demos/tags-input-demo/TagsInputDisabledDemo.svelte?code';
+import TagsInputInvalidDemo from '@svelte-demos/tags-input-demo/TagsInputInvalidDemo.svelte';
+import TagsInputInvalidDemoCode from '@svelte-demos/tags-input-demo/TagsInputInvalidDemo.svelte?code';
+import TagsInputRootProviderDemo from '@svelte-demos/tags-input-demo/TagsInputRootProviderDemo.svelte';
+import TagsInputRootProviderDemoCode from '@svelte-demos/tags-input-demo/TagsInputRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={TagsInputBasicDemoCode}>
+  <TagsInputBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Value
+
+Use `bind:value` to control the tag values externally:
+
+<ComponentPreview lang="svelte" code={TagsInputControlledDemoCode}>
+  <TagsInputControlledDemo  client:load />
+</ComponentPreview>
+
+### Disabled
+
+Use the `disabled` prop to disable the tags input:
+
+<ComponentPreview lang="svelte" code={TagsInputDisabledDemoCode}>
+  <TagsInputDisabledDemo  client:load />
+</ComponentPreview>
+
+### Invalid State
+
+Use the `invalid` prop (from Ark UI) to mark the input as invalid:
+
+<ComponentPreview lang="svelte" code={TagsInputInvalidDemoCode}>
+  <TagsInputInvalidDemo  client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `TagsInputBase`:
+
+```ts
+import { TagsInputBase } from "@ark-preset/svelte";
+```
+
+### RootProvider Pattern
+
+For full control over the tags input machine, use `useTagsInput` (from `@ark-ui/svelte/tags-input`) with `TagsInputBase.RootProvider`:
+
+<ComponentPreview lang="svelte" code={TagsInputRootProviderDemoCode}>
+  <TagsInputRootProviderDemo  client:load />
+</ComponentPreview>
+
+### Custom Tag Rendering with TagsInputItem
+
+For custom tag rendering (e.g., custom delete icon), use `TagsInputItem`:
+
+```svelte
+<script lang="ts">
+  import { TagsInputBase, TagsInputItem } from "@ark-preset/svelte";
+</script>
+
+<TagsInputBase.Root defaultValue={["Svelte", "Solid"]}>
+  <TagsInputBase.Label>Frameworks</TagsInputBase.Label>
+  <TagsInputBase.Context>
+    {#snippet render(api)}
+      <TagsInputBase.Control>
+        {#each api().value as value, index (`${index}-${value}`)}
+          <TagsInputItem {index} {value}>
+            {value}
+          </TagsInputItem>
+        {/each}
+        <TagsInputBase.Input />
+      </TagsInputBase.Control>
+    {/snippet}
+  </TagsInputBase.Context>
+  <TagsInputBase.HiddenInput />
+</TagsInputBase.Root>
+```

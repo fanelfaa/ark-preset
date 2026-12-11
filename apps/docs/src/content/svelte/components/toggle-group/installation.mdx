@@ -1,0 +1,124 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add toggle-group -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/toggle-group.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const toggleGroupVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-1 data-[orientation=vertical]:flex-col",
+    item: "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:border-transparent data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+  },
+  variants: {
+    size: {
+      sm: { item: "h-8 p-2" },
+      md: { item: "h-9 p-2.5" },
+      lg: { item: "h-10 p-3" },
+    },
+  },
+  defaultVariants: {
+    size: "sm",
+  },
+});
+
+export type ToggleGroupVariants = VariantProps<typeof toggleGroupVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/toggle-group/toggle-group-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ToggleGroup, type ToggleGroupItemProps } from "@ark-ui/svelte/toggle-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { toggleGroupVariants, type ToggleGroupVariants } from "../recipes/toggle-group";
+
+  interface Props extends ToggleGroupItemProps {
+    size?: ToggleGroupVariants["size"];
+  }
+
+  let { ref = $bindable(null), size, class: className, children, ...rest }: Props = $props();
+
+  const styles = toggleGroupVariants();
+</script>
+
+<ToggleGroup.Item bind:ref class={styles.item({ size, class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ToggleGroup.Item>
+```
+
+`src/components/toggle-group/toggle-group-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ToggleGroup, type ToggleGroupRootProviderProps } from "@ark-ui/svelte/toggle-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { toggleGroupVariants } from "../recipes/toggle-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ToggleGroupRootProviderProps = $props();
+
+  const styles = toggleGroupVariants();
+</script>
+
+<ToggleGroup.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ToggleGroup.RootProvider>
+```
+
+`src/components/toggle-group/toggle-group-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ToggleGroup, type ToggleGroupRootProps } from "@ark-ui/svelte/toggle-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { toggleGroupVariants } from "../recipes/toggle-group";
+
+  let { ref = $bindable(null), value = $bindable(), class: className, children, ...rest }: ToggleGroupRootProps = $props();
+
+  const styles = toggleGroupVariants();
+</script>
+
+<ToggleGroup.Root bind:ref bind:value class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ToggleGroup.Root>
+```
+
+`src/components/toggle-group/toggle-group.base.ts`:
+
+```ts
+import ToggleGroupRoot from "./toggle-group-root.base.svelte";
+import ToggleGroupRootProvider from "./toggle-group-root-provider.base.svelte";
+import ToggleGroupItem from "./toggle-group-item.base.svelte";
+
+export const ToggleGroupBase = {
+  Root: ToggleGroupRoot,
+  RootProvider: ToggleGroupRootProvider,
+  Item: ToggleGroupItem,
+};
+```
+
+`src/components/toggle-group/index.ts`:
+
+```ts
+import { ToggleGroupBase } from "./toggle-group.base";
+
+const ToggleGroup = ToggleGroupBase.Root;
+const ToggleGroupItem = ToggleGroupBase.Item;
+
+export { ToggleGroup, ToggleGroupItem, ToggleGroupBase };
+export { toggleGroupVariants, type ToggleGroupVariants } from "../recipes/toggle-group";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

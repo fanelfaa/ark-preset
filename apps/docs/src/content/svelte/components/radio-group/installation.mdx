@@ -1,0 +1,271 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add radio-group -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/radio-group.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const radioGroupVariants = tv({
+  slots: {
+    root: "flex gap-2",
+    item: [
+      "inline-flex items-center gap-2 cursor-pointer",
+      "data-[disabled]:opacity-80 data-[disabled]:cursor-not-allowed",
+    ],
+    itemControl: [
+      "peer size-5 shrink-0 rounded-full border border-input ring-offset-background transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "data-[state=checked]:border-primary data-[state=checked]:border-[6px] data-[state=checked]:text-primary-foreground",
+    ],
+    itemIndicator: "size-2 rounded-full hidden",
+    itemText: "text-sm font-medium text-foreground data-[disabled]:opacity-50",
+    itemHiddenInput: "absolute opacity-0 w-0 h-0 pointer-events-none",
+  },
+  variants: {
+    orientation: {
+      horizontal: {
+        root: "flex-row items-center gap-6",
+      },
+      vertical: {
+        root: "flex-col gap-2",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type RadioGroupVariants = VariantProps<typeof radioGroupVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/radio-group/radio-group-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupIndicatorProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { radioGroupVariants } from "../recipes/radio-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RadioGroupIndicatorProps = $props();
+
+  const styles = radioGroupVariants();
+</script>
+
+<RadioGroup.Indicator bind:ref class={styles.itemIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RadioGroup.Indicator>
+```
+
+`src/components/radio-group/radio-group-item-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupItemControlProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { radioGroupVariants } from "../recipes/radio-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RadioGroupItemControlProps = $props();
+
+  const styles = radioGroupVariants();
+</script>
+
+<RadioGroup.ItemControl bind:ref class={styles.itemControl({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RadioGroup.ItemControl>
+```
+
+`src/components/radio-group/radio-group-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupItemTextProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { radioGroupVariants } from "../recipes/radio-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RadioGroupItemTextProps = $props();
+
+  const styles = radioGroupVariants();
+</script>
+
+<RadioGroup.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RadioGroup.ItemText>
+```
+
+`src/components/radio-group/radio-group-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupItemProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { radioGroupVariants } from "../recipes/radio-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RadioGroupItemProps = $props();
+
+  const styles = radioGroupVariants();
+</script>
+
+<RadioGroup.Item bind:ref class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RadioGroup.Item>
+```
+
+`src/components/radio-group/radio-group-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { RadioGroupItemProps } from "@ark-ui/svelte/radio-group";
+  import { RadioGroupBase } from "./radio-group.base";
+
+  let { ref = $bindable(null), children, ...rest }: RadioGroupItemProps = $props();
+</script>
+
+<RadioGroupBase.Item bind:ref {...rest}>
+  <RadioGroupBase.ItemControl />
+  <RadioGroupBase.ItemText>{@render children?.()}</RadioGroupBase.ItemText>
+  <RadioGroupBase.ItemHiddenInput />
+</RadioGroupBase.Item>
+```
+
+`src/components/radio-group/radio-group-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupLabelProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/radio-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: RadioGroupLabelProps = $props();
+</script>
+
+<RadioGroup.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</RadioGroup.Label>
+```
+
+`src/components/radio-group/radio-group-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupRootProviderProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { radioGroupVariants, type RadioGroupVariants } from "../recipes/radio-group";
+
+  interface Props extends RadioGroupRootProviderProps {
+    orientation?: RadioGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  const styles = radioGroupVariants();
+</script>
+
+<RadioGroup.RootProvider
+  bind:ref
+  class={styles.root({ orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</RadioGroup.RootProvider>
+```
+
+`src/components/radio-group/radio-group-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { RadioGroup, type RadioGroupRootProps } from "@ark-ui/svelte/radio-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { radioGroupVariants } from "../recipes/radio-group";
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: RadioGroupRootProps = $props();
+
+  const styles = radioGroupVariants();
+</script>
+
+<RadioGroup.Root
+  bind:ref
+  bind:value
+  {orientation}
+  class={styles.root({ orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</RadioGroup.Root>
+```
+
+`src/components/radio-group/radio-group.base.ts`:
+
+```ts
+import { RadioGroup } from "@ark-ui/svelte/radio-group";
+import RadioGroupRoot from "./radio-group-root.base.svelte";
+import RadioGroupRootProvider from "./radio-group-root-provider.base.svelte";
+import RadioGroupLabel from "./radio-group-label.base.svelte";
+import RadioGroupItem from "./radio-group-item.base.svelte";
+import RadioGroupItemControl from "./radio-group-item-control.base.svelte";
+import RadioGroupItemText from "./radio-group-item-text.base.svelte";
+import RadioGroupIndicator from "./radio-group-indicator.base.svelte";
+
+export const RadioGroupBase = {
+  Root: RadioGroupRoot,
+  RootProvider: RadioGroupRootProvider,
+  Label: RadioGroupLabel,
+  Item: RadioGroupItem,
+  ItemControl: RadioGroupItemControl,
+  ItemText: RadioGroupItemText,
+  Indicator: RadioGroupIndicator,
+  ItemHiddenInput: RadioGroup.ItemHiddenInput,
+};
+```
+
+`src/components/radio-group/radio-group.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { RadioGroupRootProps } from "@ark-ui/svelte/radio-group";
+  import { RadioGroupBase } from "./radio-group.base";
+
+  let { ref = $bindable(null), value = $bindable(), children, ...rest }: RadioGroupRootProps = $props();
+</script>
+
+<RadioGroupBase.Root bind:ref bind:value {...rest}>
+  <RadioGroupBase.Indicator />
+  {@render children?.()}
+</RadioGroupBase.Root>
+```
+
+`src/components/radio-group/index.ts`:
+
+```ts
+export { default as RadioGroup } from "./radio-group.svelte";
+export { default as RadioGroupItem } from "./radio-group-item.svelte";
+export { RadioGroupBase } from "./radio-group.base";
+export { radioGroupVariants, type RadioGroupVariants } from "../recipes/radio-group";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

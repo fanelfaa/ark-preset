@@ -2,7 +2,7 @@ import fs from "fs-extra";
 import path from "path";
 import { fileURLToPath } from "url";
 
-export const SUPPORTED_FRAMEWORKS = ["solid", "react", "vue"] as const;
+export const SUPPORTED_FRAMEWORKS = ["solid", "react", "vue", "svelte"] as const;
 export type Framework = (typeof SUPPORTED_FRAMEWORKS)[number];
 
 export interface ComponentEntry {
@@ -82,7 +82,7 @@ export function getComponentEntry(
 /**
  * Walk upward from startDir looking for the nearest package.json to infer the target framework.
  * Returns "react" when react is declared without solid-js, "vue" when vue is declared without
- * react or solid-js; otherwise falls back to "solid".
+ * react or solid-js, "svelte" when svelte is declared without react, solid-js or vue; otherwise falls back to "solid".
  */
 export function detectFramework(startDir: string = process.cwd()): Framework {
   let dir = path.resolve(startDir);
@@ -103,8 +103,10 @@ export function detectFramework(startDir: string = process.cwd()): Framework {
         const hasReact = "react" in deps || "react-dom" in deps;
         const hasSolid = "solid-js" in deps;
         const hasVue = "vue" in deps;
+        const hasSvelte = "svelte" in deps;
         if (hasReact && !hasSolid) return "react";
-        if (hasVue && !hasReact && !hasSolid) return "vue";
+        if (hasVue && !hasReact && !hasSolid && !hasSvelte) return "vue";
+        if (hasSvelte && !hasReact && !hasSolid && !hasVue) return "svelte";
         return "solid";
       } catch {
         return "solid";

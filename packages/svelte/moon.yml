@@ -1,0 +1,26 @@
+language: typescript
+layer: library
+stack: frontend
+dependsOn:
+  - core
+
+tasks:
+  build:
+    command: "pnpm run build"
+    deps:
+      - "core:build"
+    inputs:
+      - "src/**"
+      - "package.json"
+      - "tsconfig.json"
+  typecheck:
+    command: "svelte-check --tsconfig ./tsconfig.json"
+  test:
+    command: "vitest run --maxWorkers=2"
+    inputs:
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - "vitest.config.ts"
+  test-watch:
+    command: "vitest"

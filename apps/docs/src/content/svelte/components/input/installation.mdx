@@ -1,0 +1,202 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add input -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const inputVariants = tv({
+  slots: {
+    root: "grid gap-1.5",
+    input:
+      "h-8 rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+    description: "text-sm text-muted-foreground",
+    error: "text-sm text-destructive",
+  },
+  variants: {
+    error: {
+      true: {
+        input: "border-destructive focus-visible:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type InputVariants = VariantProps<typeof inputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/input/input-description.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Field, type FieldHelperTextProps } from "@ark-ui/svelte/field";
+  import type { ClassValue } from "tailwind-variants";
+  import { inputVariants } from "../recipes/input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: FieldHelperTextProps = $props();
+
+  const styles = inputVariants();
+</script>
+
+<Field.HelperText bind:ref class={styles.description({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Field.HelperText>
+```
+
+`src/components/input/input-error-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Field, type FieldErrorTextProps } from "@ark-ui/svelte/field";
+  import type { ClassValue } from "tailwind-variants";
+  import { inputVariants } from "../recipes/input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: FieldErrorTextProps = $props();
+
+  const styles = inputVariants();
+</script>
+
+<Field.ErrorText bind:ref class={styles.error({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Field.ErrorText>
+```
+
+`src/components/input/input-field.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Field, type FieldInputProps } from "@ark-ui/svelte/field";
+  import type { ClassValue } from "tailwind-variants";
+  import { inputVariants } from "../recipes/input";
+
+  interface Props extends FieldInputProps {
+    error?: boolean;
+  }
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    error,
+    class: className,
+    ...rest
+  }: Props = $props();
+
+  const styles = inputVariants();
+</script>
+
+<Field.Input
+  bind:ref
+  bind:value
+  class={styles.input({ error, class: className as ClassValue })}
+  {...rest}
+/>
+```
+
+`src/components/input/input-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Field, type FieldLabelProps } from "@ark-ui/svelte/field";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: FieldLabelProps = $props();
+</script>
+
+<Field.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Field.Label>
+```
+
+`src/components/input/input-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Field, type FieldRootProps } from "@ark-ui/svelte/field";
+  import type { ClassValue } from "tailwind-variants";
+  import { inputVariants } from "../recipes/input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: FieldRootProps = $props();
+
+  const styles = inputVariants();
+</script>
+
+<Field.Root bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Field.Root>
+```
+
+`src/components/input/input.base.ts`:
+
+```ts
+import InputRoot from "./input-root.base.svelte";
+import InputLabel from "./input-label.base.svelte";
+import InputField from "./input-field.base.svelte";
+import InputDescription from "./input-description.base.svelte";
+import InputErrorText from "./input-error-text.base.svelte";
+
+export const InputBase = {
+  Root: InputRoot,
+  Label: InputLabel,
+  Field: InputField,
+  Description: InputDescription,
+  ErrorText: InputErrorText,
+};
+```
+
+`src/components/input/input.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { FieldInputProps } from "@ark-ui/svelte/field";
+  import { InputBase } from "./input.base";
+
+  interface Props extends FieldInputProps {
+    label?: string;
+    description?: string;
+    error?: string;
+  }
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    label,
+    description,
+    error,
+    class: className,
+    ...rest
+  }: Props = $props();
+</script>
+
+<InputBase.Root class={className} invalid={!!error}>
+  {#if label}<InputBase.Label>{label}</InputBase.Label>{/if}
+  <InputBase.Field bind:ref bind:value error={!!error} {...rest} />
+  {#if description && !error}<InputBase.Description>{description}</InputBase.Description>{/if}
+  {#if error}<InputBase.ErrorText>{error}</InputBase.ErrorText>{/if}
+</InputBase.Root>
+```
+
+`src/components/input/index.ts`:
+
+```ts
+export { default as Input } from "./input.svelte";
+export { InputBase } from "./input.base";
+export { inputVariants, type InputVariants } from "../recipes/input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

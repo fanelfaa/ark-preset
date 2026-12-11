@@ -1,0 +1,33 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SpinnerBasicDemo from '@svelte-demos/spinner-demo/SpinnerBasicDemo.svelte';
+import SpinnerBasicDemoCode from '@svelte-demos/spinner-demo/SpinnerBasicDemo.svelte?code';
+import SpinnerSizesDemo from '@svelte-demos/spinner-demo/SpinnerSizesDemo.svelte';
+import SpinnerSizesDemoCode from '@svelte-demos/spinner-demo/SpinnerSizesDemo.svelte?code';
+import SpinnerWithTextDemo from '@svelte-demos/spinner-demo/SpinnerWithTextDemo.svelte';
+import SpinnerWithTextDemoCode from '@svelte-demos/spinner-demo/SpinnerWithTextDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={SpinnerBasicDemoCode}>
+  <SpinnerBasicDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the <code>size</code> prop to change the spinner size.
+
+<ComponentPreview lang="svelte" code={SpinnerSizesDemoCode}>
+  <SpinnerSizesDemo client:load />
+</ComponentPreview>
+
+### With Text
+
+Display a text label alongside the spinner.
+
+<ComponentPreview lang="svelte" code={SpinnerWithTextDemoCode}>
+  <SpinnerWithTextDemo client:load />
+</ComponentPreview>
+

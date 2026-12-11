@@ -1,0 +1,212 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add toast -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/toast.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const toastVariants = tv({
+  slots: {
+    root: "group pointer-events-auto relative flex w-full min-w-sm max-w-sm items-center justify-between gap-x-4 overflow-hidden rounded-md outline-2 outline-border p-4 shadow-lg bg-background/80 backdrop-blur-3xl [translate:var(--x)_var(--y)] [scale:var(--scale)] [height:var(--height)] [opacity:var(--opacity)] [z-index:var(--z-index)] will-change-[translate,opacity,scale] transition-[translate,scale,opacity,height] [transition-timing-function:cubic-bezier(0.21,1.02,0.73,1)] duration-400 data-[state=closed]:[transition-timing-function:cubic-bezier(0.06,0.71,0.55,1)]",
+    title: "text-sm font-semibold",
+    description: "text-sm opacity-90",
+    closeTrigger:
+      "absolute right-1 top-1 p-1 text-foreground/50 transition-opacity group-hover:text-foreground focus:outline-none focus:ring-2 size-5 cursor-pointer grid place-content-center rounded",
+    actionTrigger:
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-xs font-medium transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 group-hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring",
+  },
+  variants: {
+    variant: {
+      default: { root: "outline-border" },
+      loading: { root: "outline-border" },
+      error: {
+        root: "outline-red-500 text-red-950 dark:outline-red-900 dark:text-red-50",
+      },
+      success: {
+        root: "outline-green-500 text-green-950 dark:outline-green-900 dark:text-green-50",
+      },
+      info: { root: "outline-border" },
+      warning: {
+        root: "outline-yellow-500 text-yellow-950 dark:outline-yellow-900 dark:text-yellow-50",
+      },
+    },
+  },
+  defaultVariants: { variant: "default" },
+});
+
+export type ToastVariants = VariantProps<typeof toastVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/toast/toast-action-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Toast, type ToastActionTriggerProps } from "@ark-ui/svelte/toast";
+  import type { ClassValue } from "tailwind-variants";
+  import { toastVariants } from "../recipes/toast";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ToastActionTriggerProps = $props();
+
+  const styles = toastVariants();
+</script>
+
+<Toast.ActionTrigger bind:ref class={styles.actionTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Toast.ActionTrigger>
+```
+
+`src/components/toast/toast-close-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Toast, type ToastCloseTriggerProps } from "@ark-ui/svelte/toast";
+  import type { ClassValue } from "tailwind-variants";
+  import { toastVariants } from "../recipes/toast";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ToastCloseTriggerProps = $props();
+
+  const styles = toastVariants();
+</script>
+
+<Toast.CloseTrigger bind:ref class={styles.closeTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Toast.CloseTrigger>
+```
+
+`src/components/toast/toast-description.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Toast, type ToastDescriptionProps } from "@ark-ui/svelte/toast";
+  import type { ClassValue } from "tailwind-variants";
+  import { toastVariants } from "../recipes/toast";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ToastDescriptionProps = $props();
+
+  const styles = toastVariants();
+</script>
+
+<Toast.Description bind:ref class={styles.description({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Toast.Description>
+```
+
+`src/components/toast/toast-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Toast, type ToastRootProps } from "@ark-ui/svelte/toast";
+  import type { ClassValue } from "tailwind-variants";
+  import { toastVariants, type ToastVariants } from "../recipes/toast";
+
+  interface Props extends ToastRootProps {
+    variant?: ToastVariants["variant"];
+  }
+
+  let { ref = $bindable(null), variant, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Toast.Root
+  bind:ref
+  class={toastVariants({ variant }).root({ class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Toast.Root>
+```
+
+`src/components/toast/toast-title.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Toast, type ToastTitleProps } from "@ark-ui/svelte/toast";
+  import type { ClassValue } from "tailwind-variants";
+  import { toastVariants } from "../recipes/toast";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ToastTitleProps = $props();
+
+  const styles = toastVariants();
+</script>
+
+<Toast.Title bind:ref class={styles.title({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Toast.Title>
+```
+
+`src/components/toast/toast.base.ts`:
+
+```ts
+import ToastRoot from "./toast-root.base.svelte";
+import ToastTitle from "./toast-title.base.svelte";
+import ToastDescription from "./toast-description.base.svelte";
+import ToastCloseTrigger from "./toast-close-trigger.base.svelte";
+import ToastActionTrigger from "./toast-action-trigger.base.svelte";
+
+export const ToastBase = {
+  Root: ToastRoot,
+  Title: ToastTitle,
+  Description: ToastDescription,
+  CloseTrigger: ToastCloseTrigger,
+  ActionTrigger: ToastActionTrigger,
+};
+```
+
+`src/components/toast/toaster.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Toaster as ArkToaster, type ToasterProps } from "@ark-ui/svelte/toast";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import type { ToastVariants } from "../recipes/toast";
+  import { ToastBase } from "./toast.base";
+
+  let { ref = $bindable(null), ...rest }: Omit<ToasterProps, "children"> = $props();
+</script>
+
+<Portal>
+  <ArkToaster bind:ref {...rest}>
+    {#snippet children(toast)}
+      {@const t = toast()}
+      <ToastBase.Root variant={(t.type as ToastVariants["variant"]) || "default"}>
+        <div class="grid gap-1">
+          {#if t.title}
+            <ToastBase.Title>{t.title}</ToastBase.Title>
+          {/if}
+          {#if t.description}
+            <ToastBase.Description>{t.description}</ToastBase.Description>
+          {/if}
+        </div>
+        <ToastBase.CloseTrigger>✕</ToastBase.CloseTrigger>
+        {#if t.action}
+          <ToastBase.ActionTrigger>{t.action.label}</ToastBase.ActionTrigger>
+        {/if}
+      </ToastBase.Root>
+    {/snippet}
+  </ArkToaster>
+</Portal>
+```
+
+`src/components/toast/index.ts`:
+
+```ts
+import { createToaster, type CreateToasterReturn } from "@ark-ui/svelte/toast";
+
+export { default as Toaster } from "./toaster.svelte";
+export { ToastBase } from "./toast.base";
+export { createToaster, type CreateToasterReturn };
+export { toastVariants, type ToastVariants } from "../recipes/toast";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

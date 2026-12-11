@@ -1,0 +1,22 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SeparatorBasicDemo from '@svelte-demos/separator-demo/SeparatorBasicDemo.svelte';
+import SeparatorBasicDemoCode from '@svelte-demos/separator-demo/SeparatorBasicDemo.svelte?code';
+import SeparatorVerticalDemo from '@svelte-demos/separator-demo/SeparatorVerticalDemo.svelte';
+import SeparatorVerticalDemoCode from '@svelte-demos/separator-demo/SeparatorVerticalDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={SeparatorBasicDemoCode}>
+  <SeparatorBasicDemo client:load />
+</ComponentPreview>
+
+### Vertical
+
+Set the <code>orientation</code> prop to <code>"vertical"</code> for a vertical separator.
+
+<ComponentPreview lang="svelte" code={SeparatorVerticalDemoCode}>
+  <SeparatorVerticalDemo client:load />
+</ComponentPreview>

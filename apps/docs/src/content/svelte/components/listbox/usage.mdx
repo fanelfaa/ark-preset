@@ -1,0 +1,52 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ListboxBasicDemo from '@svelte-demos/listbox-demo/ListboxBasicDemo.svelte';
+import ListboxBasicDemoCode from '@svelte-demos/listbox-demo/ListboxBasicDemo.svelte?code';
+import ListboxMultipleDemo from '@svelte-demos/listbox-demo/ListboxMultipleDemo.svelte';
+import ListboxMultipleDemoCode from '@svelte-demos/listbox-demo/ListboxMultipleDemo.svelte?code';
+import ListboxHorizontalDemo from '@svelte-demos/listbox-demo/ListboxHorizontalDemo.svelte';
+import ListboxHorizontalDemoCode from '@svelte-demos/listbox-demo/ListboxHorizontalDemo.svelte?code';
+import ListboxRootProviderDemo from '@svelte-demos/listbox-demo/ListboxRootProviderDemo.svelte';
+import ListboxRootProviderDemoCode from '@svelte-demos/listbox-demo/ListboxRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic listbox for single-item selection.
+
+<ComponentPreview lang="svelte" code={ListboxBasicDemoCode}>
+  <ListboxBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use `selectionMode="multiple"` to allow selecting multiple items:
+
+<ComponentPreview lang="svelte" code={ListboxMultipleDemoCode}>
+  <ListboxMultipleDemo client:load />
+</ComponentPreview>
+
+### Horizontal Orientation
+
+Use `orientation="horizontal"` for a horizontal layout:
+
+<ComponentPreview lang="svelte" code={ListboxHorizontalDemoCode}>
+  <ListboxHorizontalDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `ListboxBase`:
+
+```ts
+import { ListboxBase } from "@ark-preset/svelte";
+```
+
+### RootProvider Pattern
+
+For full control over the listbox machine, use the `useListbox` function with `ListboxBase.RootProvider`:
+
+<ComponentPreview lang="svelte" code={ListboxRootProviderDemoCode}>
+  <ListboxRootProviderDemo client:load />
+</ComponentPreview>

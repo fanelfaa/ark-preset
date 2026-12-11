@@ -1,0 +1,53 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TypographyHeadingsDemo from "@svelte-demos/typography-demo/TypographyHeadingsDemo.svelte";
+import TypographyHeadingsDemoCode from "@svelte-demos/typography-demo/TypographyHeadingsDemo.svelte?code";
+import TypographyBodyDemo from "@svelte-demos/typography-demo/TypographyBodyDemo.svelte";
+import TypographyBodyDemoCode from "@svelte-demos/typography-demo/TypographyBodyDemo.svelte?code";
+import TypographyInlineCodeDemo from "@svelte-demos/typography-demo/TypographyInlineCodeDemo.svelte";
+import TypographyInlineCodeDemoCode from "@svelte-demos/typography-demo/TypographyInlineCodeDemo.svelte?code";
+import TypographyBlockquoteDemo from "@svelte-demos/typography-demo/TypographyBlockquoteDemo.svelte";
+import TypographyBlockquoteDemoCode from "@svelte-demos/typography-demo/TypographyBlockquoteDemo.svelte?code";
+import TypographyListDemo from "@svelte-demos/typography-demo/TypographyListDemo.svelte";
+import TypographyListDemoCode from "@svelte-demos/typography-demo/TypographyListDemo.svelte?code";
+
+## Usage
+
+### Headings
+
+Heading component with `level` prop for structured document titles.
+
+<ComponentPreview lang="svelte" code={TypographyHeadingsDemoCode}>
+  <TypographyHeadingsDemo client:load />
+</ComponentPreview>
+
+### Body Text
+
+Components for paragraphs, lead text, large, small, and muted copy.
+
+<ComponentPreview lang="svelte" code={TypographyBodyDemoCode}>
+  <TypographyBodyDemo client:load />
+</ComponentPreview>
+
+### Inline Elements
+
+Use the <code>TextInlineCode</code> component for displaying inline snippets of code.
+
+<ComponentPreview lang="svelte" code={TypographyInlineCodeDemoCode}>
+  <TypographyInlineCodeDemo client:load />
+</ComponentPreview>
+
+### Blockquote
+
+Use the <code>TextBlockquote</code> component for quoted text callouts.
+
+<ComponentPreview lang="svelte" code={TypographyBlockquoteDemoCode}>
+  <TypographyBlockquoteDemo client:load />
+</ComponentPreview>
+
+### List
+
+Use the <code>TextList</code> component for formatted bulleted lists.
+
+<ComponentPreview lang="svelte" code={TypographyListDemoCode}>
+  <TypographyListDemo client:load />
+</ComponentPreview>

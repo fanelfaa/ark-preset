@@ -1,0 +1,199 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add hover-card -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/hover-card.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const hoverCardVariants = tv({
+  slots: {
+    root: "inline-flex",
+    trigger:
+      "inline-flex items-center justify-center gap-2 rounded-md border border-input bg-transparent px-4 py-2 text-sm font-medium text-foreground ring-offset-background transition-colors hover:bg-accent max-sm:select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    positioner: "",
+    content:
+      "z-[100] w-72 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+    arrow: "[--arrow-size:10px]",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+  },
+});
+
+export type HoverCardVariants = VariantProps<typeof hoverCardVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/hover-card/hover-card-arrow-tip.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { HoverCard, type HoverCardArrowTipProps } from "@ark-ui/svelte/hover-card";
+  import type { ClassValue } from "tailwind-variants";
+  import { hoverCardVariants } from "../recipes/hover-card";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: HoverCardArrowTipProps = $props();
+
+  const styles = hoverCardVariants();
+</script>
+
+<HoverCard.ArrowTip bind:ref class={styles.arrowTip({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</HoverCard.ArrowTip>
+```
+
+`src/components/hover-card/hover-card-arrow.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { HoverCard, type HoverCardArrowProps } from "@ark-ui/svelte/hover-card";
+  import type { ClassValue } from "tailwind-variants";
+  import { hoverCardVariants } from "../recipes/hover-card";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: HoverCardArrowProps = $props();
+
+  const styles = hoverCardVariants();
+</script>
+
+<HoverCard.Arrow bind:ref class={styles.arrow({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</HoverCard.Arrow>
+```
+
+`src/components/hover-card/hover-card-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { HoverCard, type HoverCardContentProps } from "@ark-ui/svelte/hover-card";
+  import type { ClassValue } from "tailwind-variants";
+  import { hoverCardVariants } from "../recipes/hover-card";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: HoverCardContentProps = $props();
+
+  const styles = hoverCardVariants();
+</script>
+
+<HoverCard.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</HoverCard.Content>
+```
+
+`src/components/hover-card/hover-card-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { HoverCardContentProps } from "@ark-ui/svelte/hover-card";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import { HoverCardBase } from "./hover-card.base";
+
+  interface Props extends HoverCardContentProps {
+    /** When true, renders an arrow pointing to the trigger element */
+    useArrow?: boolean;
+  }
+
+  let { ref = $bindable(null), useArrow = false, children, ...rest }: Props = $props();
+</script>
+
+<Portal>
+  <HoverCardBase.Positioner>
+    <HoverCardBase.Content bind:ref {...rest}>
+      {#if useArrow}
+        <HoverCardBase.Arrow>
+          <HoverCardBase.ArrowTip />
+        </HoverCardBase.Arrow>
+      {/if}
+      {@render children?.()}
+    </HoverCardBase.Content>
+  </HoverCardBase.Positioner>
+</Portal>
+```
+
+`src/components/hover-card/hover-card-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { HoverCard, type HoverCardPositionerProps } from "@ark-ui/svelte/hover-card";
+  import type { ClassValue } from "tailwind-variants";
+  import { hoverCardVariants } from "../recipes/hover-card";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: HoverCardPositionerProps = $props();
+
+  const styles = hoverCardVariants();
+</script>
+
+<HoverCard.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</HoverCard.Positioner>
+```
+
+`src/components/hover-card/hover-card-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { HoverCard, type HoverCardTriggerProps } from "@ark-ui/svelte/hover-card";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/hover-card";
+
+  interface Props extends HoverCardTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<HoverCard.Trigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</HoverCard.Trigger>
+```
+
+`src/components/hover-card/hover-card.base.ts`:
+
+```ts
+import { HoverCard } from "@ark-ui/svelte/hover-card";
+import HoverCardTrigger from "./hover-card-trigger.base.svelte";
+import HoverCardPositioner from "./hover-card-positioner.base.svelte";
+import HoverCardContent from "./hover-card-content.base.svelte";
+import HoverCardArrow from "./hover-card-arrow.base.svelte";
+import HoverCardArrowTip from "./hover-card-arrow-tip.base.svelte";
+
+export const HoverCardBase = {
+  Root: HoverCard.Root,
+  RootProvider: HoverCard.RootProvider,
+  Trigger: HoverCardTrigger,
+  Positioner: HoverCardPositioner,
+  Content: HoverCardContent,
+  Arrow: HoverCardArrow,
+  ArrowTip: HoverCardArrowTip,
+};
+```
+
+`src/components/hover-card/index.ts`:
+
+```ts
+import { HoverCardBase } from "./hover-card.base";
+
+const HoverCard = HoverCardBase.Root;
+const HoverCardTrigger = HoverCardBase.Trigger;
+
+export { default as HoverCardContent } from "./hover-card-content.svelte";
+export { HoverCard, HoverCardTrigger, HoverCardBase };
+export { hoverCardVariants, type HoverCardVariants } from "../recipes/hover-card";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/svelte/components/button).

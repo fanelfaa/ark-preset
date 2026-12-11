@@ -30,6 +30,7 @@ const frameworks = createListCollection({
     { label: "Solid", value: "solid" },
     { label: "React", value: "react" },
     { label: "Vue", value: "vue" },
+    { label: "Svelte", value: "svelte" },
   ],
 });
 
@@ -42,7 +43,8 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
     if (!props.isHome) return;
     try {
       const saved = localStorage.getItem("ui-framework");
-      if (saved === "solid" || saved === "react" || saved === "vue") setHomeFramework(saved);
+      if (saved === "solid" || saved === "react" || saved === "vue" || saved === "svelte")
+        setHomeFramework(saved);
     } catch {}
   });
 
@@ -56,24 +58,24 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
       setHomeFramework(next);
       document
         .querySelectorAll<HTMLAnchorElement>(
-          'a[href^="/solid/"], a[href^="/react/"], a[href^="/vue/"]',
+          'a[href^="/solid/"], a[href^="/react/"], a[href^="/vue/"], a[href^="/svelte/"]',
         )
         .forEach((a) => {
           a.setAttribute(
             "href",
-            a.getAttribute("href")!.replace(/^\/(?:solid|react|vue)\//, `/${next}/`),
+            a.getAttribute("href")!.replace(/^\/(?:solid|react|vue|svelte)\//, `/${next}/`),
           );
         });
       return;
     }
-    if (/^\/(?:solid|react|vue)\/integrations\/form\/?$/.test(window.location.pathname)) {
-      // The TanStack Form integration page only exists for Solid and React.
+    if (/^\/(?:solid|react|vue|svelte)\/integrations\/form\/?$/.test(window.location.pathname)) {
+      // The TanStack Form integration page does not exist for Vue.
       window.location.href =
         next === "vue" ? `/${next}/components/button` : `/${next}/integrations/form`;
       return;
     }
     const slug = window.location.pathname.match(
-      /^\/(?:solid|react|vue)\/components\/([^/]+)\/?$/,
+      /^\/(?:solid|react|vue|svelte)\/components\/([^/]+)\/?$/,
     )?.[1];
     const target = slug && props.availableByFramework?.[next]?.includes(slug) ? slug : "button";
     window.location.href = `/${next}/components/${target}`;
@@ -202,7 +204,7 @@ export function SidebarNav(props: {
 }) {
   const allowedSet = () => (props.availableComponents ? new Set(props.availableComponents) : null);
 
-  // The TanStack Form integration page only exists for Solid and React.
+  // The TanStack Form integration page does not exist for Vue.
   const hasFormIntegration = () => props.currentFramework !== "vue";
 
   const filteredNav = () => {

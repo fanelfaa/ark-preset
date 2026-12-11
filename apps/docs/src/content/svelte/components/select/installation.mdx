@@ -1,0 +1,582 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add select -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/select.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const selectVariants = tv({
+  slots: {
+    root: "grid gap-1.5 w-full",
+    control:
+      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+    trigger:
+      "flex flex-1 items-center justify-between self-stretch px-2.5 [&[data-state=open]>svg]:rotate-180",
+    valueText: "text-base md:text-sm data-[placeholder-shown]:text-muted-foreground",
+    indicator: "size-4 transition-transform text-muted-foreground",
+    clearTrigger:
+      "size-4 text-muted-foreground hover:text-foreground transition-colors pointer-events-auto",
+    searchInput:
+      "mx-1 mb-1.5 flex h-8 items-center rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring",
+    positioner: "z-50",
+    content:
+      "z-50 min-w-[8rem] w-[var(--reference-width)] rounded-md border border-border bg-background p-1 shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+    item: "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+    itemText: "flex-1",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  },
+  variants: {
+    error: {
+      true: {
+        control: "border-destructive focus-within:ring-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    error: false,
+  },
+});
+
+export type SelectVariants = VariantProps<typeof selectVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/select/select-clear-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectClearTriggerProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectClearTriggerProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.ClearTrigger bind:ref class={styles.clearTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.ClearTrigger>
+```
+
+`src/components/select/select-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectContentProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectContentProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Content>
+```
+
+`src/components/select/select-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import type { SelectContentProps } from "@ark-ui/svelte/select";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import { selectVariants } from "../recipes/select";
+  import { ScrollArea } from "../scroll-area";
+  import { SelectBase } from "./select.base";
+  import { selectSearchableKey, type SelectSearchable } from "./select-context";
+
+  let { ref = $bindable(null), children, ...rest }: SelectContentProps = $props();
+
+  const styles = selectVariants();
+  const ctx = getContext<SelectSearchable | undefined>(selectSearchableKey);
+</script>
+
+<Portal>
+  <SelectBase.Positioner>
+    <SelectBase.Content bind:ref {...rest}>
+      {#if ctx?.searchable}
+        <input
+          type="text"
+          value={ctx.searchValue}
+          placeholder="Search..."
+          class={styles.searchInput()}
+          oninput={(e) => ctx.onSearch(e.currentTarget.value)}
+          onpointerdown={(e) => e.stopPropagation()}
+        />
+      {/if}
+      <ScrollArea class="max-h-60" orientation="vertical">
+        {@render children?.()}
+      </ScrollArea>
+    </SelectBase.Content>
+  </SelectBase.Positioner>
+</Portal>
+```
+
+`src/components/select/select-context.ts`:
+
+```ts
+export type SelectSearchable = {
+  readonly searchable: boolean;
+  readonly searchValue: string;
+  onSearch: (value: string) => void;
+};
+
+export const selectSearchableKey = Symbol("select-searchable");
+```
+
+`src/components/select/select-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectControlProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectControlProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Control>
+```
+
+`src/components/select/select-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectIndicatorProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectIndicatorProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Indicator>
+```
+
+`src/components/select/select-item-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectItemIndicatorProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectItemIndicatorProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.ItemIndicator bind:ref class={styles.itemIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.ItemIndicator>
+```
+
+`src/components/select/select-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectItemTextProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectItemTextProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.ItemText>
+```
+
+`src/components/select/select-item.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem = CollectionItem">
+  import { Select, type CollectionItem, type SelectItemProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let {
+    ref = $bindable(null),
+    class: className,
+    children,
+    ...rest
+  }: SelectItemProps<T> = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.Item bind:ref class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Item>
+```
+
+`src/components/select/select-item.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem = CollectionItem">
+  import type { CollectionItem, SelectItemProps } from "@ark-ui/svelte/select";
+  import { SelectBase } from "./select.base";
+
+  let { ref = $bindable(null), children, ...rest }: SelectItemProps<T> = $props();
+</script>
+
+<SelectBase.Item bind:ref {...rest}>
+  <SelectBase.ItemText>{@render children?.()}</SelectBase.ItemText>
+  <SelectBase.ItemIndicator>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  </SelectBase.ItemIndicator>
+</SelectBase.Item>
+```
+
+`src/components/select/select-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectLabelProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/select";
+
+  interface Props extends SelectLabelProps {
+    error?: boolean;
+  }
+
+  let { ref = $bindable(null), error, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Select.Label bind:ref class={labelVariants({ error, class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Label>
+```
+
+`src/components/select/select-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectPositionerProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectPositionerProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Positioner>
+```
+
+`src/components/select/select-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem = CollectionItem">
+  import { Select, type CollectionItem, type SelectRootProviderProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let {
+    ref = $bindable(null),
+    value,
+    class: className,
+    children,
+    ...rest
+  }: SelectRootProviderProps<T> = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.RootProvider bind:ref {value} class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.RootProvider>
+```
+
+`src/components/select/select-root.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem = CollectionItem">
+  import { Select, type CollectionItem, type SelectRootProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  interface Props extends SelectRootProps<T> {
+    error?: boolean;
+  }
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    open = $bindable(),
+    highlightedValue = $bindable(),
+    error = false,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+</script>
+
+<Select.Root
+  bind:ref
+  bind:value
+  bind:open
+  bind:highlightedValue
+  class={selectVariants({ error: !!error }).root({ class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Select.Root>
+```
+
+`src/components/select/select-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectTriggerProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectTriggerProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.Trigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Select.Trigger>
+```
+
+`src/components/select/select-trigger.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SelectTriggerProps } from "@ark-ui/svelte/select";
+  import { SelectBase } from "./select.base";
+
+  interface Props extends SelectTriggerProps {
+    placeholder?: string;
+    clearable?: boolean;
+  }
+
+  let {
+    ref = $bindable(null),
+    placeholder = "Select...",
+    clearable = false,
+    class: className,
+    ...rest
+  }: Props = $props();
+</script>
+
+<SelectBase.Control class={className}>
+  <SelectBase.Trigger bind:ref {...rest}>
+    <SelectBase.ValueText {placeholder} />
+    <SelectBase.Indicator>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </SelectBase.Indicator>
+  </SelectBase.Trigger>
+  {#if clearable}
+    <SelectBase.ClearTrigger class="absolute right-13">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </SelectBase.ClearTrigger>
+  {/if}
+</SelectBase.Control>
+```
+
+`src/components/select/select-value-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Select, type SelectValueTextProps } from "@ark-ui/svelte/select";
+  import type { ClassValue } from "tailwind-variants";
+  import { selectVariants } from "../recipes/select";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SelectValueTextProps = $props();
+
+  const styles = selectVariants();
+</script>
+
+<Select.ValueText bind:ref class={styles.valueText({ class: className as ClassValue })} {...rest} {children} />
+```
+
+`src/components/select/select.base.ts`:
+
+```ts
+import { Select } from "@ark-ui/svelte/select";
+import SelectRoot from "./select-root.base.svelte";
+import SelectRootProvider from "./select-root-provider.base.svelte";
+import SelectLabel from "./select-label.base.svelte";
+import SelectTrigger from "./select-trigger.base.svelte";
+import SelectValueText from "./select-value-text.base.svelte";
+import SelectPositioner from "./select-positioner.base.svelte";
+import SelectItem from "./select-item.base.svelte";
+import SelectItemText from "./select-item-text.base.svelte";
+import SelectItemIndicator from "./select-item-indicator.base.svelte";
+import SelectControl from "./select-control.base.svelte";
+import SelectIndicator from "./select-indicator.base.svelte";
+import SelectContent from "./select-content.base.svelte";
+import SelectClearTrigger from "./select-clear-trigger.base.svelte";
+
+export const SelectBase = {
+  Root: SelectRoot,
+  RootProvider: SelectRootProvider,
+  Label: SelectLabel,
+  Trigger: SelectTrigger,
+  ValueText: SelectValueText,
+  Positioner: SelectPositioner,
+  Item: SelectItem,
+  ItemText: SelectItemText,
+  ItemIndicator: SelectItemIndicator,
+  Control: SelectControl,
+  Indicator: SelectIndicator,
+  Content: SelectContent,
+  ClearTrigger: SelectClearTrigger,
+  HiddenSelect: Select.HiddenSelect,
+  ItemGroup: Select.ItemGroup,
+  ItemGroupLabel: Select.ItemGroupLabel,
+  List: Select.List,
+};
+```
+
+`src/components/select/select.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem = CollectionItem">
+  import { setContext } from "svelte";
+  import type { CollectionItem, SelectRootProps } from "@ark-ui/svelte/select";
+  import { SelectBase } from "./select.base";
+  import { selectSearchableKey, type SelectSearchable } from "./select-context";
+
+  interface Props extends SelectRootProps<T> {
+    error?: boolean;
+    searchable?: boolean;
+    onSearch?: (value: string) => void;
+  }
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    open = $bindable(),
+    highlightedValue = $bindable(),
+    searchable = false,
+    onSearch: onSearchProp,
+    onOpenChange: onOpenChangeProp,
+    positioning,
+    children,
+    ...rest
+  }: Props = $props();
+
+  let searchValue = $state("");
+
+  function onSearch(next: string) {
+    searchValue = next;
+    onSearchProp?.(next);
+  }
+
+  setContext<SelectSearchable>(selectSearchableKey, {
+    get searchable() {
+      return searchable;
+    },
+    get searchValue() {
+      return searchValue;
+    },
+    onSearch,
+  });
+</script>
+
+<SelectBase.Root
+  bind:ref
+  bind:value
+  bind:open
+  bind:highlightedValue
+  positioning={{ placement: "bottom", sameWidth: true, ...positioning }}
+  onOpenChange={(details) => {
+    onOpenChangeProp?.(details);
+    if (details.open && searchable) onSearch("");
+  }}
+  {...rest}
+>
+  {@render children?.()}
+</SelectBase.Root>
+```
+
+`src/components/select/index.ts`:
+
+```ts
+import { SelectBase } from "./select.base";
+
+const SelectLabel = SelectBase.Label;
+const SelectRootProvider = SelectBase.RootProvider;
+
+export { default as Select } from "./select.svelte";
+export { default as SelectTrigger } from "./select-trigger.svelte";
+export { default as SelectContent } from "./select-content.svelte";
+export { default as SelectItem } from "./select-item.svelte";
+export { SelectLabel, SelectRootProvider, SelectBase };
+export { selectVariants, type SelectVariants } from "../recipes/select";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [scroll-area](/svelte/components/scroll-area).

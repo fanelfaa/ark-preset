@@ -1,0 +1,60 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import RatingGroupBasicDemo from '@svelte-demos/rating-group-demo/RatingGroupBasicDemo.svelte';
+import RatingGroupBasicDemoCode from '@svelte-demos/rating-group-demo/RatingGroupBasicDemo.svelte?code';
+import RatingGroupControlledDemo from '@svelte-demos/rating-group-demo/RatingGroupControlledDemo.svelte';
+import RatingGroupControlledDemoCode from '@svelte-demos/rating-group-demo/RatingGroupControlledDemo.svelte?code';
+import RatingGroupHalfStarDemo from '@svelte-demos/rating-group-demo/RatingGroupHalfStarDemo.svelte';
+import RatingGroupHalfStarDemoCode from '@svelte-demos/rating-group-demo/RatingGroupHalfStarDemo.svelte?code';
+import RatingGroupDisabledDemo from '@svelte-demos/rating-group-demo/RatingGroupDisabledDemo.svelte';
+import RatingGroupDisabledDemoCode from '@svelte-demos/rating-group-demo/RatingGroupDisabledDemo.svelte?code';
+import RatingGroupRootProviderDemo from '@svelte-demos/rating-group-demo/RatingGroupRootProviderDemo.svelte';
+import RatingGroupRootProviderDemoCode from '@svelte-demos/rating-group-demo/RatingGroupRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={RatingGroupBasicDemoCode}>
+  <RatingGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Use `bind:value` to control the rating value externally:
+
+<ComponentPreview lang="svelte" code={RatingGroupControlledDemoCode}>
+  <RatingGroupControlledDemo client:load />
+</ComponentPreview>
+
+### Half Star
+
+Allow `0.5` value steps by setting the `allow-half` prop to `true`:
+
+<ComponentPreview lang="svelte" code={RatingGroupHalfStarDemoCode}>
+  <RatingGroupHalfStarDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+To make the rating group disabled, set the `disabled` prop to `true`:
+
+<ComponentPreview lang="svelte" code={RatingGroupDisabledDemoCode}>
+  <RatingGroupDisabledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `RatingGroupBase`:
+
+```ts
+import { RatingGroupBase } from "~/components/ui";
+```
+
+### RootProvider Pattern
+
+For full control over the rating group machine, use `useRatingGroup` with `RatingGroupBase.RootProvider`:
+
+<ComponentPreview lang="svelte" code={RatingGroupRootProviderDemoCode}>
+  <RatingGroupRootProviderDemo client:load />
+</ComponentPreview>

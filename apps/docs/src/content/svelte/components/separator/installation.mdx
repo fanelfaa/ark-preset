@@ -1,0 +1,68 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add separator -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/separator.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const separatorVariants = tv({
+  base: "shrink-0 bg-border",
+  variants: {
+    orientation: {
+      horizontal: "h-px w-full",
+      vertical: "h-full w-px",
+    },
+  },
+  defaultVariants: {
+    orientation: "horizontal",
+  },
+});
+
+export type SeparatorVariants = VariantProps<typeof separatorVariants>;
+```
+
+Create the component file at `src/components/separator/separator.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { separatorVariants, type SeparatorVariants } from "../recipes/separator";
+
+  interface Props extends HTMLProps<"div">, PolymorphicProps<"div"> {
+    orientation?: SeparatorVariants["orientation"];
+  }
+
+  let { orientation, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Ark
+  as="div"
+  role="separator"
+  aria-orientation={orientation ?? "horizontal"}
+  class={separatorVariants({ orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/separator/index.ts`:
+
+```ts
+export { default as Separator } from "./separator.svelte";
+export { separatorVariants, type SeparatorVariants } from "../recipes/separator";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

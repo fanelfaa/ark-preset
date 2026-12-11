@@ -1,0 +1,33 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TextareaBasicDemo from "@svelte-demos/textarea-demo/TextareaBasicDemo.svelte";
+import TextareaBasicDemoCode from "@svelte-demos/textarea-demo/TextareaBasicDemo.svelte?code";
+import TextareaDescriptionDemo from "@svelte-demos/textarea-demo/TextareaDescriptionDemo.svelte";
+import TextareaDescriptionDemoCode from "@svelte-demos/textarea-demo/TextareaDescriptionDemo.svelte?code";
+import TextareaErrorDemo from "@svelte-demos/textarea-demo/TextareaErrorDemo.svelte";
+import TextareaErrorDemoCode from "@svelte-demos/textarea-demo/TextareaErrorDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={TextareaBasicDemoCode}>
+  <TextareaBasicDemo client:load />
+</ComponentPreview>
+
+### With Description
+
+Add a description below the textarea to provide additional guidance.
+
+<ComponentPreview lang="svelte" code={TextareaDescriptionDemoCode}>
+  <TextareaDescriptionDemo client:load />
+</ComponentPreview>
+
+### Error State
+
+Use the <code>error</code> prop to display an error message and indicate an invalid state.
+
+<ComponentPreview lang="svelte" code={TextareaErrorDemoCode}>
+  <TextareaErrorDemo client:load />
+</ComponentPreview>
+

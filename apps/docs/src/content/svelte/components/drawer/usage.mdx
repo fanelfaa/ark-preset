@@ -1,0 +1,61 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import DrawerBasicDemo from '@svelte-demos/drawer-demo/DrawerBasicDemo.svelte';
+import DrawerBasicDemoCode from '@svelte-demos/drawer-demo/DrawerBasicDemo.svelte?code';
+import DrawerWithFormDemo from '@svelte-demos/drawer-demo/DrawerWithFormDemo.svelte';
+import DrawerWithFormDemoCode from '@svelte-demos/drawer-demo/DrawerWithFormDemo.svelte?code';
+import DrawerRootProviderDemo from '@svelte-demos/drawer-demo/DrawerRootProviderDemo.svelte';
+import DrawerRootProviderDemoCode from '@svelte-demos/drawer-demo/DrawerRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+A basic drawer that slides in from the screen edge.
+
+<ComponentPreview lang="svelte" code={DrawerBasicDemoCode}>
+  <DrawerBasicDemo client:load />
+</ComponentPreview>
+
+### With Form
+
+Combine with form elements for profile editing, settings, or data entry.
+
+<ComponentPreview lang="svelte" code={DrawerWithFormDemoCode}>
+  <DrawerWithFormDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `DrawerBase.RootProvider` when you need to access the drawer state outside of the component tree. This pattern uses the `useDrawer` function from Ark UI to create a shared context.
+
+<ComponentPreview lang="svelte" code={DrawerRootProviderDemoCode}>
+  <DrawerRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Drawer`** — manages its own state internally. Use for simple, self-contained usage.
+- **`DrawerBase.RootProvider`** — accepts a pre-created context via `useDrawer`. Use when you need to read or control the drawer state from outside the component tree.
+- **`DrawerBase.Context`** — a renderless component that passes the drawer state to a `render` snippet. Use when you need to read the open/close state inside the drawer tree.
+
+Example using `DrawerBase.Context`:
+
+```svelte
+<script lang="ts">
+  import { Drawer, DrawerTrigger, DrawerContent, DrawerBase } from "@ark-preset/svelte";
+</script>
+
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerBase.Context>
+      {#snippet render(drawer)}
+        <p>Drawer is {drawer().open ? "open" : "closed"}</p>
+      {/snippet}
+    </DrawerBase.Context>
+  </DrawerContent>
+</Drawer>
+```

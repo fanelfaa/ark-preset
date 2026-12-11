@@ -19,25 +19,28 @@ const __dirname = path.dirname(__filename);
 const cliRoot = path.resolve(__dirname, "../..");
 const repoRoot = path.resolve(cliRoot, "../..");
 
-const FRAMEWORKS = ["solid", "react", "vue"] as const;
+const FRAMEWORKS = ["solid", "react", "vue", "svelte"] as const;
 
 /** Source file extensions copied per framework into the templates. */
 const SOURCE_EXTENSIONS: Record<Framework, string[]> = {
   solid: [".tsx"],
   react: [".tsx"],
   vue: [".vue", ".ts"],
+  svelte: [".svelte", ".ts"],
 };
 
 const DEMO_EXTENSION: Record<Framework, RegExp> = {
   solid: /\.tsx$/,
   react: /\.tsx$/,
   vue: /\.vue$/,
+  svelte: /\.svelte$/,
 };
 
 const DEMO_FENCE: Record<Framework, string> = {
   solid: "tsx",
   react: "tsx",
   vue: "vue",
+  svelte: "svelte",
 };
 type Framework = (typeof FRAMEWORKS)[number];
 
@@ -58,6 +61,7 @@ interface Manifest {
   solid: Record<string, ComponentEntry>;
   react: Record<string, ComponentEntry>;
   vue: Record<string, ComponentEntry>;
+  svelte: Record<string, ComponentEntry>;
 }
 
 function findDemoFiles(framework: Framework, component: string): Map<string, string> {
@@ -89,7 +93,10 @@ function findDemoFiles(framework: Framework, component: string): Map<string, str
 function rewriteDemoSource(source: string): string {
   let out = source;
   out = out.replace(/^\/\*\*\s*@jsxImportSource\s+[^*]+\*\/\s*\n?/gm, "");
-  out = out.replace(/from\s+["']@ark-preset\/(solid|react|vue)["']/g, `from "~/components/ui"`);
+  out = out.replace(
+    /from\s+["']@ark-preset\/(solid|react|vue|svelte)["']/g,
+    `from "~/components/ui"`,
+  );
   out = out.replace(/from\s+["']@ark-preset\/core["']/g, `from "~/components/ui/recipes"`);
   out = out.replace(/^import [^\n]*DemoWrapper[^\n]*$/gm, "");
   return out.trim();
@@ -121,8 +128,8 @@ function processUsageExample(
   let out = content.replace(/^---[\s\S]*?---\n*/, "");
   const dropPatterns = [
     /import [^\n]*ComponentPreview[^\n]* from ["'][^"']+["'];\n*/g,
-    /import [^\n]* from ["']@(?:demos|react-demos|vue-demos)\/[^"']+["'];\n*/g,
-    /import [^\n]* from ["']@ark-preset\/(?:solid|react|vue)["'];\n*/g,
+    /import [^\n]* from ["']@(?:demos|react-demos|vue-demos|svelte-demos)\/[^"']+["'];\n*/g,
+    /import [^\n]* from ["']@ark-preset\/(?:solid|react|vue|svelte)["'];\n*/g,
   ];
   for (const pattern of dropPatterns) {
     out = out.replace(pattern, "");
@@ -266,6 +273,7 @@ async function main() {
     solid: {},
     react: {},
     vue: {},
+    svelte: {},
   };
 
   for (const framework of FRAMEWORKS) {
@@ -356,7 +364,7 @@ async function main() {
     ).length;
 
   console.log(
-    `\n✅ Done! solid: ${Object.keys(manifest.solid).length}, react: ${Object.keys(manifest.react).length}, vue: ${Object.keys(manifest.vue).length}, ${totalFiles} template files.\n`,
+    `\n✅ Done! solid: ${Object.keys(manifest.solid).length}, react: ${Object.keys(manifest.react).length}, vue: ${Object.keys(manifest.vue).length}, svelte: ${Object.keys(manifest.svelte).length}, ${totalFiles} template files.\n`,
   );
 }
 

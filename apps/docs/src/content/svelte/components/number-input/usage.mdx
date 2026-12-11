@@ -1,0 +1,36 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import NumberInputBasicDemo from '@svelte-demos/number-input-demo/NumberInputBasicDemo.svelte';
+import NumberInputBasicDemoCode from '@svelte-demos/number-input-demo/NumberInputBasicDemo.svelte?code';
+import NumberInputErrorDemo from '@svelte-demos/number-input-demo/NumberInputErrorDemo.svelte';
+import NumberInputErrorDemoCode from '@svelte-demos/number-input-demo/NumberInputErrorDemo.svelte?code';
+import NumberInputDisabledDemo from '@svelte-demos/number-input-demo/NumberInputDisabledDemo.svelte';
+import NumberInputDisabledDemoCode from '@svelte-demos/number-input-demo/NumberInputDisabledDemo.svelte?code';
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--foreground`, `--input`, `--border`, etc.) or override the utility classes to match your design system.
+
+## Usage
+
+
+### Basic Usage
+
+A basic number input with increment and decrement controls.
+
+<ComponentPreview lang="svelte" code={NumberInputBasicDemoCode}>
+  <NumberInputBasicDemo client:load />
+</ComponentPreview>
+
+### Error State
+
+Use the `error` prop to show an error state.
+
+<ComponentPreview lang="svelte" code={NumberInputErrorDemoCode}>
+  <NumberInputErrorDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Use the `disabled` prop to disable the input.
+
+<ComponentPreview lang="svelte" code={NumberInputDisabledDemoCode}>
+  <NumberInputDisabledDemo client:load />
+</ComponentPreview>

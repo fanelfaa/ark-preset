@@ -23,7 +23,7 @@ packages/core/src/recipes/ ──                        ──       ↓
 1. **Manifest-driven**: CLI reads `component-manifest.json` (generated at build time) instead of hardcoded lists or direct FS reads.
 2. **Bundled templates**: Component source files copied into `templates/` at build time — CLI is self-contained.
 3. **Auto-detected dependencies**: Build script scans imports for recipeDependencies (`@ark-preset/core` imports) and componentDependencies (`../<component>` relative imports).
-4. **Multi-framework**: `templates/solid/`, `templates/react/`, `templates/vue/` directories. CLI selects via `--framework` flag.
+4. **Multi-framework**: `templates/solid/`, `templates/react/`, `templates/vue/`, `templates/svelte/` directories. CLI selects via `--framework` flag.
 
 ## WHERE TO LOOK
 

@@ -1,0 +1,11 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import SkeletonBasicDemo from "@svelte-demos/skeleton-demo/SkeletonBasicDemo.svelte";
+import SkeletonBasicDemoCode from "@svelte-demos/skeleton-demo/SkeletonBasicDemo.svelte?code";
+
+# Skeleton
+
+A placeholder component used to indicate loading content. Skeletons mimic the shape and layout of actual content while data is being fetched.
+
+<ComponentPreview lang="svelte" code={SkeletonBasicDemoCode}>
+  <SkeletonBasicDemo client:load />
+</ComponentPreview>

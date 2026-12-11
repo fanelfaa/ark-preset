@@ -1,0 +1,344 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add slider -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/slider.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const sliderVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5 w-full",
+    valueText: "text-base md:text-sm font-medium",
+    control: "relative flex items-center w-full h-5",
+    track: "h-1.5 w-full rounded-full bg-muted overflow-hidden",
+    range:
+      "h-full rounded-full bg-primary transition-[left,right,width] duration-200 data-[dragging]:transition-[left,right,width] data-[dragging]:duration-75",
+    thumb:
+      "size-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-[left,right,width,height,box-shadow] duration-200 hover:size-6 data-[dragging]:size-6 data-[dragging]:ring-4 data-[dragging]:ring-ring/30 data-[dragging]:transition-[left,right,width,height,box-shadow] data-[dragging]:duration-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    draggingIndicator: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
+    markerGroup: "flex justify-between w-full px-0.5",
+    marker: "text-xs text-muted-foreground",
+    hiddenInput: "sr-only",
+  },
+  variants: {
+    disabled: {
+      true: {
+        thumb: "disabled:pointer-events-none disabled:opacity-50",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+  },
+});
+
+export type SliderVariants = VariantProps<typeof sliderVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/slider/slider-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderControlProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderControlProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Control>
+```
+
+`src/components/slider/slider-control.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SliderControlProps } from "@ark-ui/svelte/slider";
+  import { SliderBase } from "./slider.base";
+
+  let { ref = $bindable(null), children, ...rest }: SliderControlProps = $props();
+</script>
+
+<SliderBase.Control bind:ref {...rest}>
+  <SliderBase.Track>
+    <SliderBase.Range />
+  </SliderBase.Track>
+  {@render children?.()}
+</SliderBase.Control>
+```
+
+`src/components/slider/slider-dragging-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderDraggingIndicatorProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderDraggingIndicatorProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.DraggingIndicator bind:ref class={styles.draggingIndicator({ class: className as ClassValue })} {...rest} {children} />
+```
+
+`src/components/slider/slider-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderLabelProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderLabelProps = $props();
+</script>
+
+<Slider.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Label>
+```
+
+`src/components/slider/slider-marker-group.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderMarkerGroupProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderMarkerGroupProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.MarkerGroup bind:ref class={styles.markerGroup({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.MarkerGroup>
+```
+
+`src/components/slider/slider-marker.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderMarkerProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderMarkerProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.Marker bind:ref class={styles.marker({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Marker>
+```
+
+`src/components/slider/slider-range.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderRangeProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderRangeProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.Range bind:ref class={styles.range({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Range>
+```
+
+`src/components/slider/slider-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderRootProviderProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let {
+    ref = $bindable(null),
+    value,
+    class: className,
+    children,
+    ...rest
+  }: SliderRootProviderProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.RootProvider bind:ref {value} class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.RootProvider>
+```
+
+`src/components/slider/slider-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderRootProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null),
+    value = $bindable(), class: className, children, ...rest }: SliderRootProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.Root bind:ref
+  bind:value class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Root>
+```
+
+`src/components/slider/slider-thumb.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderThumbProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderThumbProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.Thumb bind:ref class={styles.thumb({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Thumb>
+```
+
+`src/components/slider/slider-thumb.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SliderThumbProps } from "@ark-ui/svelte/slider";
+  import { SliderBase } from "./slider.base";
+
+  let { ref = $bindable(null), children, ...rest }: SliderThumbProps = $props();
+</script>
+
+<SliderBase.Thumb bind:ref {...rest}>
+  {@render children?.()}
+  <SliderBase.HiddenInput />
+</SliderBase.Thumb>
+```
+
+`src/components/slider/slider-track.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderTrackProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderTrackProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.Track bind:ref class={styles.track({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Slider.Track>
+```
+
+`src/components/slider/slider-value-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Slider, type SliderValueTextProps } from "@ark-ui/svelte/slider";
+  import type { ClassValue } from "tailwind-variants";
+  import { sliderVariants } from "../recipes/slider";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SliderValueTextProps = $props();
+
+  const styles = sliderVariants();
+</script>
+
+<Slider.ValueText bind:ref class={styles.valueText({ class: className as ClassValue })} {...rest} {children} />
+```
+
+`src/components/slider/slider.base.ts`:
+
+```ts
+import { Slider } from "@ark-ui/svelte/slider";
+import SliderRoot from "./slider-root.base.svelte";
+import SliderRootProvider from "./slider-root-provider.base.svelte";
+import SliderLabel from "./slider-label.base.svelte";
+import SliderValueText from "./slider-value-text.base.svelte";
+import SliderControl from "./slider-control.base.svelte";
+import SliderTrack from "./slider-track.base.svelte";
+import SliderRange from "./slider-range.base.svelte";
+import SliderThumb from "./slider-thumb.base.svelte";
+import SliderDraggingIndicator from "./slider-dragging-indicator.base.svelte";
+import SliderMarkerGroup from "./slider-marker-group.base.svelte";
+import SliderMarker from "./slider-marker.base.svelte";
+
+export const SliderBase = {
+  Root: SliderRoot,
+  RootProvider: SliderRootProvider,
+  Label: SliderLabel,
+  ValueText: SliderValueText,
+  Control: SliderControl,
+  Track: SliderTrack,
+  Range: SliderRange,
+  Thumb: SliderThumb,
+  HiddenInput: Slider.HiddenInput,
+  DraggingIndicator: SliderDraggingIndicator,
+  MarkerGroup: SliderMarkerGroup,
+  Marker: SliderMarker,
+};
+```
+
+`src/components/slider/index.ts`:
+
+```ts
+import { SliderBase } from "./slider.base";
+
+const Slider = SliderBase.Root;
+const SliderRootProvider = SliderBase.RootProvider;
+const SliderLabel = SliderBase.Label;
+const SliderValueText = SliderBase.ValueText;
+const SliderMarker = SliderBase.Marker;
+const SliderMarkerGroup = SliderBase.MarkerGroup;
+const SliderDraggingIndicator = SliderBase.DraggingIndicator;
+
+export { default as SliderControl } from "./slider-control.svelte";
+export { default as SliderThumb } from "./slider-thumb.svelte";
+export {
+  Slider,
+  SliderRootProvider,
+  SliderLabel,
+  SliderValueText,
+  SliderMarker,
+  SliderMarkerGroup,
+  SliderDraggingIndicator,
+  SliderBase,
+};
+export { sliderVariants, type SliderVariants } from "../recipes/slider";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

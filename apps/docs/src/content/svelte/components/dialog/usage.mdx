@@ -1,0 +1,52 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import DialogBasicDemo from '@svelte-demos/dialog-demo/DialogBasicDemo.svelte';
+import DialogBasicDemoCode from '@svelte-demos/dialog-demo/DialogBasicDemo.svelte?code';
+import DialogControlledDemo from '@svelte-demos/dialog-demo/DialogControlledDemo.svelte';
+import DialogControlledDemoCode from '@svelte-demos/dialog-demo/DialogControlledDemo.svelte?code';
+import DialogFormDemo from '@svelte-demos/dialog-demo/DialogFormDemo.svelte';
+import DialogFormDemoCode from '@svelte-demos/dialog-demo/DialogFormDemo.svelte?code';
+import DialogRootProviderDemo from '@svelte-demos/dialog-demo/DialogRootProviderDemo.svelte';
+import DialogRootProviderDemoCode from '@svelte-demos/dialog-demo/DialogRootProviderDemo.svelte?code';
+
+## Usage
+
+### Basic Usage
+
+A basic modal dialog with a trigger and dismissible content.
+
+<ComponentPreview lang="svelte" code={DialogBasicDemoCode}>
+  <DialogBasicDemo client:load />
+</ComponentPreview>
+
+### Simple Form
+
+Dialogs are commonly used for forms or data entry without leaving the current page.
+
+<ComponentPreview lang="svelte" code={DialogFormDemoCode}>
+  <DialogFormDemo client:load />
+</ComponentPreview>
+
+### Controlled Open
+
+Control the dialog open state with `bind:open`.
+
+<ComponentPreview lang="svelte" code={DialogControlledDemoCode}>
+  <DialogControlledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+Use `DialogBase` for the unopinionated parts (`DialogBase.Root`, `DialogBase.Content`, `DialogBase.Backdrop`, ...) when the composite `DialogContent` does not provide enough control.
+
+### Root Provider
+
+Use `DialogBase.RootProvider` when you need to access the dialog state outside of the component tree. This pattern uses the `useDialog` function from Ark UI to create a shared context that both the component and external elements can reference.
+
+<ComponentPreview lang="svelte" code={DialogRootProviderDemoCode}>
+  <DialogRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Dialog`** — manages its own state internally. Use for simple, self-contained usage.
+- **`DialogBase.RootProvider`** — accepts a pre-created context via `useDialog`. Use when you need to read or control the dialog state from outside the component tree.

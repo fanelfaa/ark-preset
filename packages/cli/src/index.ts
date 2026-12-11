@@ -12,7 +12,7 @@ program
   .option("-o, --output <path>", "Output directory", "./src/components/ui")
   .option(
     "-f, --framework <type>",
-    "Framework type (solid|react|vue) — auto-detected from package.json if omitted",
+    "Framework type (solid|react|vue|svelte) — auto-detected from package.json if omitted",
   )
   .action(async (component, options) => {
     const { addComponent } = await import("./commands/add.js");
