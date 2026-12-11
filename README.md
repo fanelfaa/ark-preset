@@ -2,7 +2,7 @@
 
 Pre-styled Ark UI components. Recipe-first, framework-optional.
 
-**Supported:** Solid.js, React 19+  
+**Supported:** Solid.js, React 19+, Vue 3.5+, Svelte 5  
 **Planned:** anything [Ark UI](https://ark-ui.com) supports.
 
 Heavily inspired by [shadcn/ui](https://ui.shadcn.com) and [solid-ui](https://www.solid-ui.com).
@@ -16,7 +16,7 @@ Ark UI gives you headless, accessible primitives. This project adds the styling 
 The architecture is **recipe-first**:
 
 ```
-recipe (tailwind-variants) → framework wrapper (Solid/React) → your app
+recipe (tailwind-variants) → framework wrapper (Solid/React/Vue/Svelte) → your app
 ```
 
 You can use just the recipes to style your own Ark UI components, or take the full framework wrapper for a ready-to-use component.
@@ -157,7 +157,7 @@ import { Button } from "@ark-preset/vue";
 
 ### `@ark-preset/svelte` — Svelte wrappers
 
-46 components, the same set as the other packages, written as Svelte 5 components on `@ark-ui/svelte`. Requires Svelte 5 and Vite. SvelteKit is not tested yet.
+46 components, the same set as the other packages, written as Svelte 5 components on `@ark-ui/svelte`. Requires Svelte 5 and Vite. SvelteKit is not tested yet. The package ships source files, so your Vite setup needs `@sveltejs/vite-plugin-svelte`.
 
 ```svelte
 <script lang="ts">
@@ -167,9 +167,11 @@ import { Button } from "@ark-preset/vue";
 <Button variant="outline" size="md">Click me</Button>
 ```
 
+The docs include a [TanStack Form](https://tanstack.com/form) integration guide for Solid, React and Svelte (not Vue yet).
+
 ### `@ark-preset/cli` — CLI
 
-Generates UI components (Solid or React) into your project. Reads a pre-built manifest and copies component source files to the specified output directory.
+Generates UI components (Solid, React, Vue or Svelte) into your project. Reads a pre-built manifest and copies component source files to the specified output directory.
 
 ```bash
 npx @ark-preset/cli add button
