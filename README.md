@@ -167,8 +167,6 @@ import { Button } from "@ark-preset/vue";
 <Button variant="outline" size="md">Click me</Button>
 ```
 
-The docs include a [TanStack Form](https://tanstack.com/form) integration guide for Solid, React and Svelte (not Vue yet).
-
 ### `@ark-preset/cli` — CLI
 
 Generates UI components (Solid, React, Vue or Svelte) into your project. Reads a pre-built manifest and copies component source files to the specified output directory.
