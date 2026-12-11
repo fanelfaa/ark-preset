@@ -1,0 +1,60 @@
+
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ToggleGroupBasicDemo from '@svelte-demos/toggle-group-demo/ToggleGroupBasicDemo.svelte';
+import ToggleGroupBasicDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupBasicDemo.svelte?code';
+import ToggleGroupMultipleDemo from '@svelte-demos/toggle-group-demo/ToggleGroupMultipleDemo.svelte';
+import ToggleGroupMultipleDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupMultipleDemo.svelte?code';
+import ToggleGroupSizesDemo from '@svelte-demos/toggle-group-demo/ToggleGroupSizesDemo.svelte';
+import ToggleGroupSizesDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupSizesDemo.svelte?code';
+import ToggleGroupRootProviderDemo from '@svelte-demos/toggle-group-demo/ToggleGroupRootProviderDemo.svelte';
+import ToggleGroupRootProviderDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={ToggleGroupBasicDemoCode}>
+  <ToggleGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use the <code>multiple</code> prop to allow selecting multiple items.
+
+<ComponentPreview lang="svelte" code={ToggleGroupMultipleDemoCode}>
+  <ToggleGroupMultipleDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the `size` prop to change the toggle group item size.
+
+<ComponentPreview lang="svelte" code={ToggleGroupSizesDemoCode}>
+  <ToggleGroupSizesDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `ToggleGroupBase.RootProvider` when you need to control the toggle group state externally.
+
+<ComponentPreview lang="svelte" code={ToggleGroupRootProviderDemoCode}>
+  <ToggleGroupRootProviderDemo client:load />
+</ComponentPreview>
+
+```svelte
+<script lang="ts">
+  import { useToggleGroup } from "@ark-ui/svelte/toggle-group";
+  import { ToggleGroupBase, ToggleGroupItem } from "@ark-preset/svelte";
+
+  const tg = useToggleGroup({ defaultValue: ["left"] });
+</script>
+
+<ToggleGroupBase.RootProvider value={tg}>
+  <ToggleGroupItem value="left"><AlignLeftIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="center"><AlignCenterIcon /></ToggleGroupItem>
+  <ToggleGroupItem value="right"><AlignRightIcon /></ToggleGroupItem>
+</ToggleGroupBase.RootProvider>
+```
