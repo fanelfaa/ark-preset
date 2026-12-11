@@ -1,0 +1,327 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add listbox -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/listbox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const listboxVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1",
+    content: "flex flex-col gap-0.5 rounded-md border border-border bg-background p-1 outline-none",
+    item: [
+      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none transition-colors",
+      "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "hover:bg-muted",
+      "data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground",
+      "data-[state=checked]:bg-primary/15 data-[state=checked]:text-primary data-[state=checked]:font-medium",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    ],
+    itemText: "flex-1 text-sm",
+    itemIndicator: "absolute right-2 flex size-4 items-center justify-center",
+  },
+  variants: {
+    orientation: {
+      vertical: {
+        root: "flex-col",
+        content: "flex-col",
+      },
+      horizontal: {
+        root: "flex-row",
+        content: "flex-row",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type ListboxVariants = VariantProps<typeof listboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/listbox/listbox-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { Listbox, type ListboxContentProps } from "@ark-ui/svelte/listbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+  import { listboxOrientationKey, type ListboxOrientationGetter } from "./listbox-context";
+
+  interface Props extends ListboxContentProps {
+    orientation?: ListboxVariants["orientation"];
+  }
+
+  let { ref = $bindable(null), orientation, class: className, children, ...rest }: Props = $props();
+
+  const ctxOrientation = getContext<ListboxOrientationGetter | undefined>(listboxOrientationKey);
+  const styles = listboxVariants();
+</script>
+
+<Listbox.Content
+  bind:ref
+  class={styles.content({
+    orientation: orientation ?? ctxOrientation?.(),
+    class: className as ClassValue,
+  })}
+  {...rest}
+>
+  {@render children?.()}
+</Listbox.Content>
+```
+
+`src/components/listbox/listbox-context.ts`:
+
+```ts
+import type { ListboxVariants } from "../recipes/listbox";
+
+export const listboxOrientationKey = Symbol("listbox-orientation");
+export type ListboxOrientationGetter = () => ListboxVariants["orientation"];
+```
+
+`src/components/listbox/listbox-item-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Listbox, type ListboxItemIndicatorProps } from "@ark-ui/svelte/listbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { listboxVariants } from "../recipes/listbox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ListboxItemIndicatorProps = $props();
+
+  const styles = listboxVariants();
+</script>
+
+<Listbox.ItemIndicator bind:ref class={styles.itemIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Listbox.ItemIndicator>
+```
+
+`src/components/listbox/listbox-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Listbox, type ListboxItemTextProps } from "@ark-ui/svelte/listbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { listboxVariants } from "../recipes/listbox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ListboxItemTextProps = $props();
+
+  const styles = listboxVariants();
+</script>
+
+<Listbox.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Listbox.ItemText>
+```
+
+`src/components/listbox/listbox-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { Listbox, type ListboxItemProps } from "@ark-ui/svelte/listbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+  import { listboxOrientationKey, type ListboxOrientationGetter } from "./listbox-context";
+
+  interface Props extends ListboxItemProps {
+    orientation?: ListboxVariants["orientation"];
+  }
+
+  let { ref = $bindable(null), orientation, class: className, children, ...rest }: Props = $props();
+
+  const ctxOrientation = getContext<ListboxOrientationGetter | undefined>(listboxOrientationKey);
+  const styles = listboxVariants();
+</script>
+
+<Listbox.Item
+  bind:ref
+  class={styles.item({
+    orientation: orientation ?? ctxOrientation?.(),
+    class: className as ClassValue,
+  })}
+  {...rest}
+>
+  {@render children?.()}
+</Listbox.Item>
+```
+
+`src/components/listbox/listbox-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ListboxItemProps } from "@ark-ui/svelte/listbox";
+  import { ListboxBase } from "./listbox.base";
+
+  let { ref = $bindable(null), children, ...rest }: ListboxItemProps = $props();
+</script>
+
+<ListboxBase.Item bind:ref {...rest}>
+  <ListboxBase.ItemText>{@render children?.()}</ListboxBase.ItemText>
+  <ListboxBase.ItemIndicator>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="size-4"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  </ListboxBase.ItemIndicator>
+</ListboxBase.Item>
+```
+
+`src/components/listbox/listbox-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem">
+  import { setContext } from "svelte";
+  import {
+    Listbox,
+    type CollectionItem,
+    type ListboxRootProviderProps,
+  } from "@ark-ui/svelte/listbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+  import { listboxOrientationKey, type ListboxOrientationGetter } from "./listbox-context";
+
+  let {
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: ListboxRootProviderProps<T> & {
+    orientation?: ListboxVariants["orientation"];
+  } = $props();
+
+  setContext<ListboxOrientationGetter>(listboxOrientationKey, () => orientation);
+
+  const styles = listboxVariants();
+</script>
+
+<Listbox.RootProvider
+  class={styles.root({ orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Listbox.RootProvider>
+```
+
+`src/components/listbox/listbox-root.base.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem">
+  import { setContext } from "svelte";
+  import { Listbox, type CollectionItem, type ListboxRootProps } from "@ark-ui/svelte/listbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { listboxVariants } from "../recipes/listbox";
+  import { listboxOrientationKey, type ListboxOrientationGetter } from "./listbox-context";
+
+  let {
+    value = $bindable(),
+    highlightedValue = $bindable(),
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: ListboxRootProps<T> = $props();
+
+  setContext<ListboxOrientationGetter>(listboxOrientationKey, () => orientation);
+
+  const styles = listboxVariants();
+</script>
+
+<Listbox.Root
+  bind:value
+  bind:highlightedValue
+  {orientation}
+  class={styles.root({ orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Listbox.Root>
+```
+
+`src/components/listbox/listbox.base.ts`:
+
+```ts
+import { Listbox } from "@ark-ui/svelte/listbox";
+import ListboxRoot from "./listbox-root.base.svelte";
+import ListboxRootProvider from "./listbox-root-provider.base.svelte";
+import ListboxContent from "./listbox-content.base.svelte";
+import ListboxItem from "./listbox-item.base.svelte";
+import ListboxItemText from "./listbox-item-text.base.svelte";
+import ListboxItemIndicator from "./listbox-item-indicator.base.svelte";
+
+export const ListboxBase = {
+  Root: ListboxRoot,
+  RootProvider: ListboxRootProvider,
+  Content: ListboxContent,
+  Item: ListboxItem,
+  ItemText: ListboxItemText,
+  ItemIndicator: ListboxItemIndicator,
+  Empty: Listbox.Empty,
+  ItemGroup: Listbox.ItemGroup,
+  ItemGroupLabel: Listbox.ItemGroupLabel,
+  ValueText: Listbox.ValueText,
+  Input: Listbox.Input,
+};
+```
+
+`src/components/listbox/listbox.svelte`:
+
+```svelte
+<script lang="ts" generics="T extends CollectionItem">
+  import type { CollectionItem, ListboxRootProps } from "@ark-ui/svelte/listbox";
+  import { ListboxBase } from "./listbox.base";
+
+  let {
+    value = $bindable(),
+    highlightedValue = $bindable(),
+    children,
+    ...rest
+  }: ListboxRootProps<T> = $props();
+</script>
+
+<ListboxBase.Root bind:value bind:highlightedValue {...rest}>
+  <ListboxBase.Content>{@render children?.()}</ListboxBase.Content>
+</ListboxBase.Root>
+```
+
+`src/components/listbox/index.ts`:
+
+```ts
+import { ListboxBase } from "./listbox.base";
+
+const ListboxContent = ListboxBase.Content;
+const ListboxEmpty = ListboxBase.Empty;
+const ListboxRootProvider = ListboxBase.RootProvider;
+
+export { default as Listbox } from "./listbox.svelte";
+export { default as ListboxItem } from "./listbox-item.svelte";
+export { ListboxContent, ListboxEmpty, ListboxRootProvider, ListboxBase };
+export { listboxVariants, type ListboxVariants } from "../recipes/listbox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
