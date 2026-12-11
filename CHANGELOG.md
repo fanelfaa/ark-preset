@@ -8,6 +8,7 @@
 
 ### Documentation
 
+- **quickstart**: Add Svelte install and CLI instructions
 - **vue**: Add TanStack Form integration page
 
 ### Chores
