@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import CardBasicDemo from "@svelte-demos/card-demo/CardBasicDemo.svelte";
+import CardBasicDemoCode from "@svelte-demos/card-demo/CardBasicDemo.svelte?code";
+import CardNotificationsDemo from "@svelte-demos/card-demo/CardNotificationsDemo.svelte";
+import CardNotificationsDemoCode from "@svelte-demos/card-demo/CardNotificationsDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={CardBasicDemoCode}>
+  <CardBasicDemo client:load />
+</ComponentPreview>
+
+### Notifications
+
+A card example displaying notification items.
+
+<ComponentPreview lang="svelte" code={CardNotificationsDemoCode}>
+  <CardNotificationsDemo client:load />
+</ComponentPreview>
