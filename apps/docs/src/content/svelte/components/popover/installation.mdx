@@ -1,0 +1,283 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add popover -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/popover.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const popoverVariants = tv({
+  slots: {
+    root: "relative inline-flex",
+    trigger: "inline-flex",
+    positioner: "fixed",
+    content:
+      "z-50 w-72 rounded-lg border border-border bg-popover p-4 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+    title: "text-lg font-semibold leading-none tracking-tight mb-1",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none",
+    arrow: "",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+    indicator: "h-4 w-4",
+  },
+});
+
+export type PopoverVariants = VariantProps<typeof popoverVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/popover/popover-arrow.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverArrowProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PopoverArrowProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.Arrow bind:ref class={styles.arrow({ class: className as ClassValue })} {...rest}>
+  {#if children}
+    {@render children()}
+  {:else}
+    <Popover.ArrowTip class={styles.arrowTip()} />
+  {/if}
+</Popover.Arrow>
+```
+
+`src/components/popover/popover-close-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverCloseTriggerProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PopoverCloseTriggerProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.CloseTrigger bind:ref class={styles.closeTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Popover.CloseTrigger>
+```
+
+`src/components/popover/popover-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverContentProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, style, children, ...rest }: PopoverContentProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.Content
+  bind:ref
+  class={styles.content({ class: className as ClassValue })}
+  style={`--arrow-size: 10px;${style ? ` ${style}` : ""}`}
+  {...rest}
+>
+  {@render children?.()}
+</Popover.Content>
+```
+
+`src/components/popover/popover-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { PopoverContentProps } from "@ark-ui/svelte/popover";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import { PopoverBase } from "./popover.base";
+
+  let { ref = $bindable(null), children, ...rest }: PopoverContentProps = $props();
+</script>
+
+<Portal>
+  <PopoverBase.Positioner>
+    <PopoverBase.Content bind:ref {...rest}>
+      <PopoverBase.Arrow />
+      {@render children?.()}
+      <PopoverBase.CloseTrigger aria-label="Close">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="size-4"
+        >
+          <path d="M18 6L6 18" />
+          <path d="M6 6l12 12" />
+        </svg>
+      </PopoverBase.CloseTrigger>
+    </PopoverBase.Content>
+  </PopoverBase.Positioner>
+</Portal>
+```
+
+`src/components/popover/popover-description.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverDescriptionProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PopoverDescriptionProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.Description bind:ref class={styles.description({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Popover.Description>
+```
+
+`src/components/popover/popover-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverIndicatorProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PopoverIndicatorProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Popover.Indicator>
+```
+
+`src/components/popover/popover-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverPositionerProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PopoverPositionerProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Popover.Positioner>
+```
+
+`src/components/popover/popover-title.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverTitleProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { popoverVariants } from "../recipes/popover";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PopoverTitleProps = $props();
+
+  const styles = popoverVariants();
+</script>
+
+<Popover.Title bind:ref class={styles.title({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Popover.Title>
+```
+
+`src/components/popover/popover-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Popover, type PopoverTriggerProps } from "@ark-ui/svelte/popover";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/popover";
+
+  interface Props extends PopoverTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Popover.Trigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Popover.Trigger>
+```
+
+`src/components/popover/popover.base.ts`:
+
+```ts
+import { Popover } from "@ark-ui/svelte/popover";
+import PopoverTrigger from "./popover-trigger.base.svelte";
+import PopoverContent from "./popover-content.base.svelte";
+import PopoverTitle from "./popover-title.base.svelte";
+import PopoverDescription from "./popover-description.base.svelte";
+import PopoverCloseTrigger from "./popover-close-trigger.base.svelte";
+import PopoverArrow from "./popover-arrow.base.svelte";
+import PopoverIndicator from "./popover-indicator.base.svelte";
+import PopoverPositioner from "./popover-positioner.base.svelte";
+
+export const PopoverBase = {
+  Root: Popover.Root,
+  RootProvider: Popover.RootProvider,
+  Trigger: PopoverTrigger,
+  Content: PopoverContent,
+  Title: PopoverTitle,
+  Description: PopoverDescription,
+  CloseTrigger: PopoverCloseTrigger,
+  Arrow: PopoverArrow,
+  Indicator: PopoverIndicator,
+  Positioner: PopoverPositioner,
+  Anchor: Popover.Anchor,
+  ArrowTip: Popover.ArrowTip,
+  Context: Popover.Context,
+};
+```
+
+`src/components/popover/index.ts`:
+
+```ts
+import { PopoverBase } from "./popover.base";
+
+const Popover = PopoverBase.Root;
+const PopoverTrigger = PopoverBase.Trigger;
+const PopoverTitle = PopoverBase.Title;
+const PopoverDescription = PopoverBase.Description;
+
+export { default as PopoverContent } from "./popover-content.svelte";
+export { Popover, PopoverTrigger, PopoverTitle, PopoverDescription, PopoverBase };
+export { popoverVariants, type PopoverVariants } from "../recipes/popover";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/svelte/components/button).
