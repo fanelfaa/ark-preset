@@ -1,0 +1,377 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add segment-group -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/segment-group.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const segmentGroupVariants = tv({
+  slots: {
+    root: "relative inline-flex items-center p-1 rounded-md bg-muted isolation-inline",
+    item: [
+      "relative z-10 inline-flex items-center justify-center gap-2 px-3 h-7 rounded-sm cursor-pointer select-none transition-colors duration-150 ease-out",
+      "data-[state=checked]:text-foreground data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    ],
+    itemText: "relative z-10 text-sm font-medium",
+    itemControl: "hidden",
+    indicator:
+      "absolute z-0 rounded-sm bg-background shadow-sm w-(--width) h-(--height) left-(--left) transition-[left,top,width,height] ease-out will-change-[left,top,width,height]",
+  },
+  variants: {
+    variant: {
+      solid: {
+        root: "bg-muted",
+        item: "text-muted-foreground data-[state=checked]:text-foreground",
+      },
+      outline: {
+        root: "bg-transparent border border-border",
+        item: "text-muted-foreground data-[state=checked]:text-foreground",
+        indicator: "border border-border shadow-none will-change-[left,top,width,height]",
+      },
+    },
+    orientation: {
+      horizontal: {
+        root: "flex-row",
+        item: "flex-1 justify-center",
+      },
+      vertical: {
+        root: "flex-col items-stretch h-auto",
+        item: "w-full justify-center",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "solid",
+    orientation: "horizontal",
+  },
+});
+
+export type SegmentGroupVariants = VariantProps<typeof segmentGroupVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/segment-group/segment-group-context.ts`:
+
+```ts
+import type { SegmentGroupVariants } from "../recipes/segment-group";
+
+export type SegmentGroupVariantContext = {
+  variant: SegmentGroupVariants["variant"];
+  orientation: SegmentGroupVariants["orientation"];
+};
+
+export const segmentGroupVariantKey = Symbol("segment-group-variant");
+```
+
+`src/components/segment-group/segment-group-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { SegmentGroup, type SegmentGroupIndicatorProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+  import { segmentGroupVariantKey, type SegmentGroupVariantContext } from "./segment-group-context";
+
+  interface Props extends SegmentGroupIndicatorProps {
+    variant?: SegmentGroupVariants["variant"];
+    orientation?: SegmentGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    variant,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  const ctx = getContext<(() => SegmentGroupVariantContext) | undefined>(segmentGroupVariantKey)?.();
+  const styles = segmentGroupVariants();
+</script>
+
+<SegmentGroup.Indicator
+  bind:ref
+  class={styles.indicator({
+    variant: variant ?? ctx?.variant,
+    orientation: orientation ?? ctx?.orientation,
+    class: className as ClassValue,
+  })}
+  {...rest}
+>
+  {@render children?.()}
+</SegmentGroup.Indicator>
+```
+
+`src/components/segment-group/segment-group-item-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { SegmentGroup, type SegmentGroupItemControlProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { segmentGroupVariants } from "../recipes/segment-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SegmentGroupItemControlProps = $props();
+
+  const styles = segmentGroupVariants();
+</script>
+
+<SegmentGroup.ItemControl bind:ref class={styles.itemControl({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</SegmentGroup.ItemControl>
+```
+
+`src/components/segment-group/segment-group-item-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { SegmentGroup, type SegmentGroupItemTextProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { segmentGroupVariants } from "../recipes/segment-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SegmentGroupItemTextProps = $props();
+
+  const styles = segmentGroupVariants();
+</script>
+
+<SegmentGroup.ItemText bind:ref class={styles.itemText({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</SegmentGroup.ItemText>
+```
+
+`src/components/segment-group/segment-group-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { SegmentGroup, type SegmentGroupItemProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+  import { segmentGroupVariantKey, type SegmentGroupVariantContext } from "./segment-group-context";
+
+  interface Props extends SegmentGroupItemProps {
+    variant?: SegmentGroupVariants["variant"];
+    orientation?: SegmentGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    variant,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  const ctx = getContext<(() => SegmentGroupVariantContext) | undefined>(segmentGroupVariantKey)?.();
+  const styles = segmentGroupVariants();
+</script>
+
+<SegmentGroup.Item
+  bind:ref
+  class={styles.item({
+    variant: variant ?? ctx?.variant,
+    orientation: orientation ?? ctx?.orientation,
+    class: className as ClassValue,
+  })}
+  {...rest}
+>
+  {@render children?.()}
+</SegmentGroup.Item>
+```
+
+`src/components/segment-group/segment-group-item.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SegmentGroupItemProps } from "@ark-ui/svelte/segment-group";
+  import type { SegmentGroupVariants } from "../recipes/segment-group";
+  import { SegmentGroupBase } from "./segment-group.base";
+
+  interface Props extends SegmentGroupItemProps {
+    variant?: SegmentGroupVariants["variant"];
+    orientation?: SegmentGroupVariants["orientation"];
+  }
+
+  let { ref = $bindable(null), children, ...rest }: Props = $props();
+</script>
+
+<SegmentGroupBase.Item bind:ref {...rest}>
+  <SegmentGroupBase.ItemText>{@render children?.()}</SegmentGroupBase.ItemText>
+  <SegmentGroupBase.ItemControl />
+  <SegmentGroupBase.ItemHiddenInput />
+</SegmentGroupBase.Item>
+```
+
+`src/components/segment-group/segment-group-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { SegmentGroup, type SegmentGroupLabelProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/segment-group";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SegmentGroupLabelProps = $props();
+</script>
+
+<SegmentGroup.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</SegmentGroup.Label>
+```
+
+`src/components/segment-group/segment-group-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { SegmentGroup, type SegmentGroupRootProviderProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+  import { segmentGroupVariantKey, type SegmentGroupVariantContext } from "./segment-group-context";
+
+  interface Props extends SegmentGroupRootProviderProps {
+    variant?: SegmentGroupVariants["variant"];
+    orientation?: SegmentGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    value,
+    variant,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  setContext<() => SegmentGroupVariantContext>(segmentGroupVariantKey, () => ({
+    variant,
+    orientation,
+  }));
+
+  const styles = segmentGroupVariants();
+</script>
+
+<SegmentGroup.RootProvider
+  bind:ref
+  {value}
+  class={styles.root({ variant, orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</SegmentGroup.RootProvider>
+```
+
+`src/components/segment-group/segment-group-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { SegmentGroup, type SegmentGroupRootProps } from "@ark-ui/svelte/segment-group";
+  import type { ClassValue } from "tailwind-variants";
+  import { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+  import { segmentGroupVariantKey, type SegmentGroupVariantContext } from "./segment-group-context";
+
+  interface Props extends SegmentGroupRootProps {
+    variant?: SegmentGroupVariants["variant"];
+    orientation?: SegmentGroupVariants["orientation"];
+  }
+
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    variant,
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  setContext<() => SegmentGroupVariantContext>(segmentGroupVariantKey, () => ({
+    variant,
+    orientation,
+  }));
+
+  const styles = segmentGroupVariants();
+</script>
+
+<SegmentGroup.Root
+  bind:ref
+  bind:value
+  {orientation}
+  class={styles.root({ variant, orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</SegmentGroup.Root>
+```
+
+`src/components/segment-group/segment-group.base.ts`:
+
+```ts
+import { SegmentGroup } from "@ark-ui/svelte/segment-group";
+import SegmentGroupRoot from "./segment-group-root.base.svelte";
+import SegmentGroupRootProvider from "./segment-group-root-provider.base.svelte";
+import SegmentGroupLabel from "./segment-group-label.base.svelte";
+import SegmentGroupItem from "./segment-group-item.base.svelte";
+import SegmentGroupItemText from "./segment-group-item-text.base.svelte";
+import SegmentGroupItemControl from "./segment-group-item-control.base.svelte";
+import SegmentGroupIndicator from "./segment-group-indicator.base.svelte";
+
+export const SegmentGroupBase = {
+  Root: SegmentGroupRoot,
+  RootProvider: SegmentGroupRootProvider,
+  Label: SegmentGroupLabel,
+  Item: SegmentGroupItem,
+  ItemText: SegmentGroupItemText,
+  ItemControl: SegmentGroupItemControl,
+  ItemHiddenInput: SegmentGroup.ItemHiddenInput,
+  Indicator: SegmentGroupIndicator,
+};
+```
+
+`src/components/segment-group/segment-group.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SegmentGroupRootProps } from "@ark-ui/svelte/segment-group";
+  import type { SegmentGroupVariants } from "../recipes/segment-group";
+  import { SegmentGroupBase } from "./segment-group.base";
+
+  interface Props extends SegmentGroupRootProps {
+    variant?: SegmentGroupVariants["variant"];
+    orientation?: SegmentGroupVariants["orientation"];
+  }
+
+  let { ref = $bindable(null), value = $bindable(), children, ...rest }: Props = $props();
+</script>
+
+<SegmentGroupBase.Root bind:ref bind:value {...rest}>
+  <SegmentGroupBase.Indicator />
+  {@render children?.()}
+</SegmentGroupBase.Root>
+```
+
+`src/components/segment-group/index.ts`:
+
+```ts
+export { default as SegmentGroup } from "./segment-group.svelte";
+export { default as SegmentGroupItem } from "./segment-group-item.svelte";
+export { SegmentGroupBase } from "./segment-group.base";
+export { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

@@ -1,0 +1,70 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SegmentGroupBasicDemo from '@svelte-demos/segment-group-demo/SegmentGroupBasicDemo.svelte';
+import SegmentGroupBasicDemoCode from '@svelte-demos/segment-group-demo/SegmentGroupBasicDemo.svelte?code';
+import SegmentGroupVerticalDemo from '@svelte-demos/segment-group-demo/SegmentGroupVerticalDemo.svelte';
+import SegmentGroupVerticalDemoCode from '@svelte-demos/segment-group-demo/SegmentGroupVerticalDemo.svelte?code';
+import SegmentGroupControlledDemo from '@svelte-demos/segment-group-demo/SegmentGroupControlledDemo.svelte';
+import SegmentGroupControlledDemoCode from '@svelte-demos/segment-group-demo/SegmentGroupControlledDemo.svelte?code';
+import SegmentGroupDisabledDemo from '@svelte-demos/segment-group-demo/SegmentGroupDisabledDemo.svelte';
+import SegmentGroupDisabledDemoCode from '@svelte-demos/segment-group-demo/SegmentGroupDisabledDemo.svelte?code';
+import SegmentGroupOutlineDemo from '@svelte-demos/segment-group-demo/SegmentGroupOutlineDemo.svelte';
+import SegmentGroupOutlineDemoCode from '@svelte-demos/segment-group-demo/SegmentGroupOutlineDemo.svelte?code';
+import SegmentGroupRootProviderDemo from '@svelte-demos/segment-group-demo/SegmentGroupRootProviderDemo.svelte';
+import SegmentGroupRootProviderDemoCode from '@svelte-demos/segment-group-demo/SegmentGroupRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={SegmentGroupBasicDemoCode}>
+  <SegmentGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Vertical
+
+Set the <code>orientation</code> prop to <code>"vertical"</code> for a vertical layout.
+
+<ComponentPreview lang="svelte" code={SegmentGroupVerticalDemoCode}>
+  <SegmentGroupVerticalDemo client:load />
+</ComponentPreview>
+
+### Controlled Value
+
+Use `bind:value` to control the selection state externally:
+
+<ComponentPreview lang="svelte" code={SegmentGroupControlledDemoCode}>
+  <SegmentGroupControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled Item
+
+Individual items can be disabled using the `disabled` prop:
+
+<ComponentPreview lang="svelte" code={SegmentGroupDisabledDemoCode}>
+  <SegmentGroupDisabledDemo client:load />
+</ComponentPreview>
+
+### Outline Variant
+
+Use `{`variant="outline"`}` for a bordered style:
+
+<ComponentPreview lang="svelte" code={SegmentGroupOutlineDemoCode}>
+  <SegmentGroupOutlineDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `SegmentGroupBase`:
+
+```ts
+import { SegmentGroupBase } from "@ark-preset/svelte";
+```
+
+### RootProvider Pattern
+
+For full control over the segment group machine, use `useSegmentGroup` with `SegmentGroupBase.RootProvider`. This allows reading the internal state (e.g., selected value) outside the root:
+
+<ComponentPreview lang="svelte" code={SegmentGroupRootProviderDemoCode}>
+  <SegmentGroupRootProviderDemo client:load />
+</ComponentPreview>
