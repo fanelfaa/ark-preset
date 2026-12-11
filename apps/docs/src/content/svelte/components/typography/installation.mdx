@@ -1,0 +1,247 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add typography -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/typography.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const typographyVariants = tv({
+  slots: {
+    h1: "scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
+    h2: "scroll-m-20 pb-2 text-3xl font-semibold tracking-tight transition-colors first:mt-0",
+    h3: "scroll-m-20 text-2xl font-semibold tracking-tight",
+    h4: "scroll-m-20 text-xl font-semibold tracking-tight",
+    h5: "scroll-m-20 text-lg font-semibold tracking-tight",
+    h6: "scroll-m-20 text-base font-semibold tracking-tight",
+    p: "leading-7",
+    lead: "text-xl text-muted-foreground",
+    large: "text-lg font-semibold",
+    small: "text-sm font-medium leading-none",
+    muted: "text-sm text-muted-foreground",
+    code: "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold",
+    blockquote: "mt-6 border-l-2 border-border pl-6 italic text-muted-foreground",
+    list: "my-6 ml-6 list-disc [&>li]:mt-2",
+  },
+});
+
+export type TypographyVariants = VariantProps<typeof typographyVariants>;
+```
+
+Create the component file at `src/components/typography/heading.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"h1">, PolymorphicProps<"h1"> {
+    level?: 1 | 2 | 3 | 4 | 5 | 6;
+  }
+
+  let { level = 1, class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+  const tag = $derived(`h${level}` as const);
+</script>
+
+<Ark as={tag as "h1"} class={styles[tag]({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/paragraph.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"p">, PolymorphicProps<"p"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="p" class={styles.p({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-blockquote.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"blockquote">, PolymorphicProps<"blockquote"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="blockquote" class={styles.blockquote({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-inline-code.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"code">, PolymorphicProps<"code"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="code" class={styles.code({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-large.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"div">, PolymorphicProps<"div"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="div" class={styles.large({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-lead.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"p">, PolymorphicProps<"p"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="p" class={styles.lead({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-list.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"ul">, PolymorphicProps<"ul"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="ul" class={styles.list({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-muted.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"p">, PolymorphicProps<"p"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="p" class={styles.muted({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/text-small.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { typographyVariants } from "../recipes/typography";
+
+  interface Props extends HTMLProps<"small">, PolymorphicProps<"small"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = typographyVariants();
+</script>
+
+<Ark as="small" class={styles.small({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/typography/index.ts`:
+
+```ts
+export { default as Heading } from "./heading.svelte";
+export { default as Paragraph } from "./paragraph.svelte";
+export { default as TextLead } from "./text-lead.svelte";
+export { default as TextLarge } from "./text-large.svelte";
+export { default as TextSmall } from "./text-small.svelte";
+export { default as TextMuted } from "./text-muted.svelte";
+export { default as TextInlineCode } from "./text-inline-code.svelte";
+export { default as TextBlockquote } from "./text-blockquote.svelte";
+export { default as TextList } from "./text-list.svelte";
+export { typographyVariants, type TypographyVariants } from "../recipes/typography";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
