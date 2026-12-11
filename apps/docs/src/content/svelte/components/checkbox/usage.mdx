@@ -1,0 +1,49 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import CheckboxRootProviderDemo from '@svelte-demos/checkbox-demo/CheckboxRootProviderDemo.svelte';
+import CheckboxRootProviderDemoCode from '@svelte-demos/checkbox-demo/CheckboxRootProviderDemo.svelte?code';
+import CheckboxDisabledDemo from '@svelte-demos/checkbox-demo/CheckboxDisabledDemo.svelte';
+import CheckboxDisabledDemoCode from '@svelte-demos/checkbox-demo/CheckboxDisabledDemo.svelte?code';
+import CheckboxIndeterminateDemo from '@svelte-demos/checkbox-demo/CheckboxIndeterminateDemo.svelte';
+import CheckboxIndeterminateDemoCode from '@svelte-demos/checkbox-demo/CheckboxIndeterminateDemo.svelte?code';
+import CheckboxBasicDemo from '@svelte-demos/checkbox-demo/CheckboxBasicDemo.svelte';
+import CheckboxBasicDemoCode from '@svelte-demos/checkbox-demo/CheckboxBasicDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={CheckboxBasicDemoCode}>
+  <CheckboxBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={CheckboxDisabledDemoCode}>
+  <CheckboxDisabledDemo client:load />
+</ComponentPreview>
+
+### Indeterminate
+
+Set the <code>checked</code> prop to <code>"indeterminate"</code> for an indeterminate state.
+
+<ComponentPreview lang="svelte" code={CheckboxIndeterminateDemoCode}>
+  <CheckboxIndeterminateDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `CheckboxRootProvider` when you need to access the checkbox state outside of the checkbox tree. This pattern uses the `useCheckbox` hook from Ark UI to create a shared context that both the checkbox and external elements can reference.
+
+<ComponentPreview lang="svelte" code={CheckboxRootProviderDemoCode}>
+  <CheckboxRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Checkbox` (Root)** — manages its own state internally. Use for simple, self-contained checkboxes.
+- **`CheckboxRootProvider`** — accepts a pre-created checkbox context via `useCheckbox`. Use when you need to read or control the checkbox state from outside the component tree.

@@ -1,0 +1,233 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add checkbox -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/checkbox.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const checkboxVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-2 data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+    control:
+      "peer size-4 shrink-0 rounded-sm border border-input ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=indeterminate]:border-primary",
+    indicator: "flex items-center justify-center text-current",
+  },
+});
+
+export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/checkbox/checkbox-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Checkbox, type CheckboxControlProps } from "@ark-ui/svelte/checkbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { checkboxVariants } from "../recipes/checkbox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CheckboxControlProps = $props();
+
+  const styles = checkboxVariants();
+</script>
+
+<Checkbox.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Checkbox.Control>
+```
+
+`src/components/checkbox/checkbox-control.svelte`:
+
+```svelte
+<script lang="ts">
+  import { CheckboxBase } from "./checkbox.base";
+</script>
+
+<CheckboxBase.Control>
+  <CheckboxBase.Indicator>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      class="size-3.5"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  </CheckboxBase.Indicator>
+  <CheckboxBase.Indicator indeterminate>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      class="size-3.5"
+    >
+      <path d="M5 12h14" />
+    </svg>
+  </CheckboxBase.Indicator>
+</CheckboxBase.Control>
+<CheckboxBase.HiddenInput />
+```
+
+`src/components/checkbox/checkbox-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Checkbox, type CheckboxIndicatorProps } from "@ark-ui/svelte/checkbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { checkboxVariants } from "../recipes/checkbox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CheckboxIndicatorProps = $props();
+
+  const styles = checkboxVariants();
+</script>
+
+<Checkbox.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Checkbox.Indicator>
+```
+
+`src/components/checkbox/checkbox-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Checkbox, type CheckboxLabelProps } from "@ark-ui/svelte/checkbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/checkbox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CheckboxLabelProps = $props();
+</script>
+
+<Checkbox.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Checkbox.Label>
+```
+
+`src/components/checkbox/checkbox-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Checkbox, type CheckboxRootProviderProps } from "@ark-ui/svelte/checkbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { checkboxVariants } from "../recipes/checkbox";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CheckboxRootProviderProps = $props();
+
+  const styles = checkboxVariants();
+</script>
+
+<Checkbox.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Checkbox.RootProvider>
+```
+
+`src/components/checkbox/checkbox-root-provider.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { CheckboxRootProviderProps } from "@ark-ui/svelte/checkbox";
+  import { CheckboxBase } from "./checkbox.base";
+  import CheckboxControl from "./checkbox-control.svelte";
+
+  let { ref = $bindable(null), children, ...rest }: CheckboxRootProviderProps = $props();
+</script>
+
+<CheckboxBase.RootProvider bind:ref {...rest}>
+  <CheckboxControl />
+  {@render children?.()}
+</CheckboxBase.RootProvider>
+```
+
+`src/components/checkbox/checkbox-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Checkbox, type CheckboxRootProps } from "@ark-ui/svelte/checkbox";
+  import type { ClassValue } from "tailwind-variants";
+  import { checkboxVariants } from "../recipes/checkbox";
+
+  let { ref = $bindable(null), checked = $bindable(), class: className, children, ...rest }: CheckboxRootProps = $props();
+
+  const styles = checkboxVariants();
+</script>
+
+<Checkbox.Root bind:ref bind:checked class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Checkbox.Root>
+```
+
+`src/components/checkbox/checkbox.base.ts`:
+
+```ts
+import { Checkbox } from "@ark-ui/svelte/checkbox";
+import CheckboxRoot from "./checkbox-root.base.svelte";
+import CheckboxRootProvider from "./checkbox-root-provider.base.svelte";
+import CheckboxControl from "./checkbox-control.base.svelte";
+import CheckboxLabel from "./checkbox-label.base.svelte";
+import CheckboxIndicator from "./checkbox-indicator.base.svelte";
+
+export const CheckboxBase = {
+  Root: CheckboxRoot,
+  RootProvider: CheckboxRootProvider,
+  Control: CheckboxControl,
+  Label: CheckboxLabel,
+  Indicator: CheckboxIndicator,
+  HiddenInput: Checkbox.HiddenInput,
+  Group: Checkbox.Group,
+  GroupProvider: Checkbox.GroupProvider,
+};
+```
+
+`src/components/checkbox/checkbox.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { CheckboxRootProps } from "@ark-ui/svelte/checkbox";
+  import { CheckboxBase } from "./checkbox.base";
+  import CheckboxControl from "./checkbox-control.svelte";
+
+  let { ref = $bindable(null), checked = $bindable(), children, ...rest }: CheckboxRootProps = $props();
+</script>
+
+<CheckboxBase.Root bind:ref bind:checked {...rest}>
+  <CheckboxControl />
+  {@render children?.()}
+</CheckboxBase.Root>
+```
+
+`src/components/checkbox/index.ts`:
+
+```ts
+import { CheckboxBase } from "./checkbox.base";
+
+const CheckboxLabel = CheckboxBase.Label;
+
+export { default as Checkbox } from "./checkbox.svelte";
+export { default as CheckboxRootProvider } from "./checkbox-root-provider.svelte";
+export { CheckboxLabel, CheckboxBase };
+export { checkboxVariants, type CheckboxVariants } from "../recipes/checkbox";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
