@@ -1,0 +1,65 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ComboboxBasicDemo from '@svelte-demos/combobox-demo/ComboboxBasicDemo.svelte';
+import ComboboxBasicDemoCode from '@svelte-demos/combobox-demo/ComboboxBasicDemo.svelte?code';
+import ComboboxErrorDemo from '@svelte-demos/combobox-demo/ComboboxErrorDemo.svelte';
+import ComboboxErrorDemoCode from '@svelte-demos/combobox-demo/ComboboxErrorDemo.svelte?code';
+import ComboboxRootProviderDemo from '@svelte-demos/combobox-demo/ComboboxRootProviderDemo.svelte';
+import ComboboxRootProviderDemoCode from '@svelte-demos/combobox-demo/ComboboxRootProviderDemo.svelte?code';
+import ComboboxClearableDemo from '@svelte-demos/combobox-demo/ComboboxClearableDemo.svelte';
+import ComboboxClearableDemoCode from '@svelte-demos/combobox-demo/ComboboxClearableDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+Client-side filtering.
+
+<ComponentPreview lang="svelte" code={ComboboxBasicDemoCode}>
+  <ComboboxBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `ComboboxInputTrigger` to enable it.
+
+<ComponentPreview lang="svelte" code={ComboboxClearableDemoCode}>
+  <ComboboxClearableDemo client:load />
+</ComponentPreview>
+
+### Error State
+
+Use the `error` prop on `Combobox` to show an error state. This will automatically highlight the input trigger with a destructive red border:
+
+<ComponentPreview lang="svelte" code={ComboboxErrorDemoCode}>
+  <ComboboxErrorDemo client:load />
+</ComponentPreview>
+
+### Composite Exports
+
+The `ComboboxInputTrigger`, `ComboboxContent`, and `ComboboxItem` components are composite exports from the barrel entry point that include inline SVG icons,. `ComboboxContent` renders the dropdown in a portal. Import them alongside `Combobox`:
+
+```ts
+import { Combobox, ComboboxLabel, ComboboxInputTrigger, ComboboxContent, ComboboxItem } from "~/components/ui";
+```
+
+## Advanced Usage
+
+When the composite `Combobox` does not provide enough control, import the raw primitive parts via `ComboboxBase`:
+
+```ts
+import { ComboboxBase } from "~/components/ui";
+```
+
+### Root Provider
+
+Use `ComboboxRootProvider` when you need to access the combobox state outside of the component tree. This pattern uses the `useCombobox` function from Ark UI to create a shared context that both the combobox and external elements can reference.
+
+<ComponentPreview lang="svelte" code={ComboboxRootProviderDemoCode}>
+  <ComboboxRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Combobox`** — manages its own state internally. Use for simple, self-contained comboboxes.
+- **`ComboboxRootProvider`** — accepts a pre-created combobox context via `useCombobox`. Use when you need to read or control the combobox state from outside the component tree.
