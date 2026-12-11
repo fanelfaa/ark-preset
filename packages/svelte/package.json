@@ -1,6 +1,6 @@
 {
   "name": "@ark-preset/svelte",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Svelte 5 component library — Ark UI primitives styled with tailwind-variants",
   "keywords": [
     "ark-ui",
