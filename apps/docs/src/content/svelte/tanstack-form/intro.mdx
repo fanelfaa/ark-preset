@@ -1,0 +1,24 @@
+import { DocsLink } from "../../../components/DocsLink";
+import ComponentPreview from "../../../components/ComponentPreview.astro";
+import TanstackFormDemo from "../demos/tanstack-form-demo/TanstackFormDemo.svelte";
+import TanstackFormDemoCode from "../demos/tanstack-form-demo/TanstackFormDemo.svelte?code";
+
+# TanStack Form
+
+Integrate Ark Preset components with [TanStack Form](https://tanstack.com/form/latest) for powerful, type-safe form state management in Svelte.
+
+<DocsLink href="https://tanstack.com/form/latest/docs/framework/svelte/overview" />
+
+TanStack Form provides a headless form library with first-class Svelte 5 support through `@tanstack/svelte-form`. Combined with Ark Preset's accessible form components, you get a complete form solution with proper styling, validation, and accessibility.
+
+<ComponentPreview lang="svelte" code={TanstackFormDemoCode}>
+  <TanstackFormDemo client:load />
+</ComponentPreview>
+
+## Key Features
+
+- **Type-safe form state** — Fully typed fields, values, and validation
+- **Schema validation** — Works with Zod, Valibot, ArkType, and Effect
+- **Granular subscriptions** — `form.Subscribe` re-renders only when the selected state changes
+- **Async validation** — Debounced and async validators built-in
+- **Custom field components** — Compose reusable field patterns with `createFormCreator`

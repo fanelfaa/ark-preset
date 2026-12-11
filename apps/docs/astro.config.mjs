@@ -32,7 +32,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss(), demoCodePlugin(), installationWatcherPlugin()],
     // Svelte packages ship `.svelte` files that Node cannot load; bundle them during SSR.
-    resolve: { noExternal: [/^@ark-ui\/svelte/, /^@ark-preset\/svelte/, /^@zag-js\/svelte/] },
+    resolve: { noExternal: [/^@ark-ui\/svelte/, /^@ark-preset\/svelte/, /^@zag-js\/svelte/, /^@tanstack\/svelte/] },
     optimizeDeps: {
       // Pre-bundle deps used by islands so hydration never hits a
       // mid-session re-optimization ("Outdated Optimize Dep" -> dead islands).

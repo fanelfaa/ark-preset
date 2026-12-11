@@ -77,6 +77,9 @@ importers:
       '@tanstack/solid-form':
         specifier: ^1.33.0
         version: 1.33.0(solid-js@1.9.13)
+      '@tanstack/svelte-form':
+        specifier: ^1.33.6
+        version: 1.33.6(svelte@5.60.2)
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -2209,6 +2212,16 @@ packages:
 
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
+
+  '@tanstack/svelte-form@1.33.6':
+    resolution: {integrity: sha512-9a4858suDKoo0H9UTJdxLAXypG3kA/+BM231am8YIxrDJ2lQ0U/fz4eHPjYr+mya5RdiFnEmV88m4xq4ThxdmQ==}
+    peerDependencies:
+      svelte: ^5.0.0
+
+  '@tanstack/svelte-store@0.12.4':
+    resolution: {integrity: sha512-WVEI3u8452msPICA6FNzs2hhcTG0XTZDdh9HvxCoIecR1aNMiYNIVKnb4SiGJWhRSK6Fv2kSn08/x1tBCuHa2w==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   '@testing-library/dom@10.4.1':
     resolution: {integrity: sha512-o4PXJQidqJl82ckFaXUeoAW+XysPLauYI43Abki5hABd853iMhitooc6znOnczgbTYmEP6U6/y1ZyKAIsvMKGg==}
@@ -7976,6 +7989,17 @@ snapshots:
   '@tanstack/store@0.11.0': {}
 
   '@tanstack/store@0.11.3': {}
+
+  '@tanstack/svelte-form@1.33.6(svelte@5.60.2)':
+    dependencies:
+      '@tanstack/form-core': 1.33.6
+      '@tanstack/svelte-store': 0.12.4(svelte@5.60.2)
+      svelte: 5.60.2
+
+  '@tanstack/svelte-store@0.12.4(svelte@5.60.2)':
+    dependencies:
+      '@tanstack/store': 0.11.3
+      svelte: 5.60.2
 
   '@testing-library/dom@10.4.1':
     dependencies:

@@ -37,6 +37,21 @@ test.describe("Svelte Docs Islands", () => {
     });
   }
 
+  test("Svelte TanStack Form page renders and submit validates", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+
+    const response = await page.goto("/svelte/integrations/form");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+    await page.getByRole("button", { name: "Submit" }).first().click();
+    await expect(page.getByText("You must accept the terms").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test("Svelte Dialog demo opens and closes interactively", async ({ page }) => {
     await page.goto("/svelte/components/dialog");
     await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
@@ -64,13 +79,13 @@ test.describe("Svelte Docs Islands", () => {
     await expect(trigger).toContainText("Solid.js");
   });
 
-  test("sidebar links Svelte components and hides the form integration", async ({ page }) => {
+  test("sidebar links Svelte components and the form integration", async ({ page }) => {
     await page.goto("/svelte/components/button");
     await page.waitForTimeout(500);
 
     const sidebar = page.locator('[data-testid="docs-sidebar"]');
     await expect(sidebar.locator('a[href="/svelte/components/select"]')).toBeVisible();
     await expect(sidebar.locator('a[href="/svelte/components/accordion"]')).toBeVisible();
-    await expect(sidebar.locator('a[href="/svelte/integrations/form"]')).toHaveCount(0);
+    await expect(sidebar.locator('a[href="/svelte/integrations/form"]')).toBeVisible();
   });
 });
