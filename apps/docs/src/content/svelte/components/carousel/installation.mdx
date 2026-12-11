@@ -1,0 +1,303 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add carousel -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/carousel.ts`:
+
+```ts
+import { tv } from "tailwind-variants";
+
+export const carouselVariants = tv({
+  slots: {
+    root: "flex flex-col relative w-full",
+    control: "flex items-center justify-between gap-2",
+    itemGroup: "flex flex-1 overflow-hidden rounded-lg",
+    item: "flex-0 flex-shrink-0 min-w-0",
+    prevTrigger:
+      "inline-flex items-center justify-center size-9 cursor-pointer rounded-md border border-input bg-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+    nextTrigger:
+      "inline-flex items-center justify-center size-9 cursor-pointer rounded-md border border-input bg-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+    indicatorGroup: "flex justify-center gap-2",
+    indicator:
+      "size-2.5 rounded-full bg-muted data-[current]:bg-foreground cursor-pointer transition-colors",
+    autoplayTrigger:
+      "inline-flex items-center justify-center size-8 rounded-full bg-background/80 transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 hover:bg-accent",
+    progressText: "text-sm font-medium font-variant-numeric tabular-nums",
+  },
+});
+
+export type CarouselVariants = ReturnType<typeof carouselVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/carousel/carousel-autoplay-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselAutoplayTriggerProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselAutoplayTriggerProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.AutoplayTrigger bind:ref class={styles.autoplayTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.AutoplayTrigger>
+```
+
+`src/components/carousel/carousel-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselControlProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselControlProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.Control>
+```
+
+`src/components/carousel/carousel-indicator-group.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselIndicatorGroupProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselIndicatorGroupProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.IndicatorGroup bind:ref class={styles.indicatorGroup({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.IndicatorGroup>
+```
+
+`src/components/carousel/carousel-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselIndicatorProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselIndicatorProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.Indicator>
+```
+
+`src/components/carousel/carousel-item-group.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselItemGroupProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselItemGroupProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.ItemGroup bind:ref class={styles.itemGroup({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.ItemGroup>
+```
+
+`src/components/carousel/carousel-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselItemProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselItemProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.Item bind:ref class={styles.item({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.Item>
+```
+
+`src/components/carousel/carousel-next-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselNextTriggerProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselNextTriggerProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.NextTrigger bind:ref class={styles.nextTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.NextTrigger>
+```
+
+`src/components/carousel/carousel-prev-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselPrevTriggerProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselPrevTriggerProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.PrevTrigger bind:ref class={styles.prevTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.PrevTrigger>
+```
+
+`src/components/carousel/carousel-progress-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselProgressTextProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselProgressTextProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.ProgressText bind:ref class={styles.progressText({ class: className as ClassValue })} {...rest} {children} />
+```
+
+`src/components/carousel/carousel-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselRootProviderProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CarouselRootProviderProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.RootProvider>
+```
+
+`src/components/carousel/carousel-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Carousel, type CarouselRootProps } from "@ark-ui/svelte/carousel";
+  import type { ClassValue } from "tailwind-variants";
+  import { carouselVariants } from "../recipes/carousel";
+
+  let { ref = $bindable(null), page = $bindable(), class: className, children, ...rest }: CarouselRootProps = $props();
+
+  const styles = carouselVariants();
+</script>
+
+<Carousel.Root bind:ref bind:page class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Carousel.Root>
+```
+
+`src/components/carousel/carousel.base.ts`:
+
+```ts
+import { Carousel } from "@ark-ui/svelte/carousel";
+import CarouselRoot from "./carousel-root.base.svelte";
+import CarouselRootProvider from "./carousel-root-provider.base.svelte";
+import CarouselControl from "./carousel-control.base.svelte";
+import CarouselItemGroup from "./carousel-item-group.base.svelte";
+import CarouselItem from "./carousel-item.base.svelte";
+import CarouselPrevTrigger from "./carousel-prev-trigger.base.svelte";
+import CarouselNextTrigger from "./carousel-next-trigger.base.svelte";
+import CarouselIndicatorGroup from "./carousel-indicator-group.base.svelte";
+import CarouselIndicator from "./carousel-indicator.base.svelte";
+import CarouselAutoplayTrigger from "./carousel-autoplay-trigger.base.svelte";
+import CarouselProgressText from "./carousel-progress-text.base.svelte";
+
+export const CarouselBase = {
+  Root: CarouselRoot,
+  RootProvider: CarouselRootProvider,
+  Control: CarouselControl,
+  ItemGroup: CarouselItemGroup,
+  Item: CarouselItem,
+  PrevTrigger: CarouselPrevTrigger,
+  NextTrigger: CarouselNextTrigger,
+  IndicatorGroup: CarouselIndicatorGroup,
+  Indicator: CarouselIndicator,
+  AutoplayTrigger: CarouselAutoplayTrigger,
+  ProgressText: CarouselProgressText,
+  AutoplayIndicator: Carousel.AutoplayIndicator,
+};
+```
+
+`src/components/carousel/index.ts`:
+
+```ts
+import { CarouselBase } from "./carousel.base";
+
+const Carousel = CarouselBase.Root;
+const CarouselControl = CarouselBase.Control;
+const CarouselItemGroup = CarouselBase.ItemGroup;
+const CarouselItem = CarouselBase.Item;
+const CarouselPrevTrigger = CarouselBase.PrevTrigger;
+const CarouselNextTrigger = CarouselBase.NextTrigger;
+const CarouselIndicatorGroup = CarouselBase.IndicatorGroup;
+const CarouselIndicator = CarouselBase.Indicator;
+const CarouselAutoplayTrigger = CarouselBase.AutoplayTrigger;
+const CarouselProgressText = CarouselBase.ProgressText;
+
+export {
+  Carousel,
+  CarouselControl,
+  CarouselItemGroup,
+  CarouselItem,
+  CarouselPrevTrigger,
+  CarouselNextTrigger,
+  CarouselIndicatorGroup,
+  CarouselIndicator,
+  CarouselAutoplayTrigger,
+  CarouselProgressText,
+  CarouselBase,
+};
+
+export { carouselVariants, type CarouselVariants } from "../recipes/carousel";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
