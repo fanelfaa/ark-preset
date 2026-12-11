@@ -5,6 +5,7 @@ dependsOn:
   - react
   - solid
   - vue
+  - svelte
 
 tasks:
   typecheck:

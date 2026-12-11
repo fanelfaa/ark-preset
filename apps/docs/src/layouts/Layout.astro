@@ -17,10 +17,11 @@ const {
   isHome = false,
 } = Astro.props;
 
-const [solidEntries, reactEntries, vueEntries] = await Promise.all([
+const [solidEntries, reactEntries, vueEntries, svelteEntries] = await Promise.all([
   getCollection('solid'),
   getCollection('react'),
   getCollection('vue'),
+  getCollection('svelte'),
 ]);
 
 const extractComponentIds = (entries: Array<{ id: string }>) =>
@@ -32,6 +33,7 @@ const availableByFramework: Record<string, string[]> = {
   solid: extractComponentIds(solidEntries),
   react: extractComponentIds(reactEntries),
   vue: extractComponentIds(vueEntries),
+  svelte: extractComponentIds(svelteEntries),
 };
 
 const availableComponents = availableByFramework[currentFramework] ?? availableByFramework.solid;

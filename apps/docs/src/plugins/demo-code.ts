@@ -31,8 +31,11 @@ export function rewriteDemoSource(source: string): string {
   // Strip per-file React JSX pragma needed for dual-framework docs tsconfig
   out = out.replace(/^\/\*\*\s*@jsxImportSource\s+[^*]+\*\/\s*\n?/gm, "");
 
-  // `@ark-preset/solid`, `@ark-preset/react` or `@ark-preset/vue` → `~/components/ui`
-  out = out.replace(/from\s+["']@ark-preset\/(solid|react|vue)["']/g, `from "~/components/ui"`);
+  // `@ark-preset/solid`, `@ark-preset/react`, `@ark-preset/vue` or `@ark-preset/svelte` → `~/components/ui`
+  out = out.replace(
+    /from\s+["']@ark-preset\/(solid|react|vue|svelte)["']/g,
+    `from "~/components/ui"`,
+  );
 
   // `@ark-preset/core` → `~/components/ui/recipes`
   out = out.replace(/from\s+["']@ark-preset\/core["']/g, `from "~/components/ui/recipes"`);
@@ -52,11 +55,12 @@ export function demoCodePlugin(): Plugin {
         ...options,
         skipSelf: true,
       });
-      return resolved ? `${VIRTUAL_PREFIX}${resolved.id}` : null;
+      // The `.js` suffix keeps vite-plugin-svelte (which matches `.svelte` ids) from compiling it.
+      return resolved ? `${VIRTUAL_PREFIX}${resolved.id}.js` : null;
     },
     load(id) {
       if (!id.startsWith(VIRTUAL_PREFIX)) return null;
-      const filePath = id.slice(VIRTUAL_PREFIX.length);
+      const filePath = id.slice(VIRTUAL_PREFIX.length, -".js".length);
       try {
         const source = readFileSync(filePath, "utf-8");
         // Re-extract on demo file changes in dev

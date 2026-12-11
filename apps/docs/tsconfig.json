@@ -9,6 +9,7 @@
       "@demos/*": ["./src/content/solid/demos/*"],
       "@react-demos/*": ["./src/content/react/demos/*"],
       "@vue-demos/*": ["./src/content/vue/demos/*"],
+      "@svelte-demos/*": ["./src/content/svelte/demos/*"],
       "~/*": ["./src/*"]
     }
   }

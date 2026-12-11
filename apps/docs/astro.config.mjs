@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import solidJs from "@astrojs/solid-js";
 import vue from "@astrojs/vue";
+import svelte from "@astrojs/svelte";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import { rehypeCustomCodeBlock } from "./src/plugins/rehype-custom-code-block.mjs";
@@ -25,10 +26,13 @@ export default defineConfig({
       include: ["**/src/content/react/**", "**/packages/react/**"],
     }),
     vue(),
+    svelte(),
     mdx(),
   ],
   vite: {
     plugins: [tailwindcss(), demoCodePlugin(), installationWatcherPlugin()],
+    // Svelte packages ship `.svelte` files that Node cannot load; bundle them during SSR.
+    resolve: { noExternal: [/^@ark-ui\/svelte/, /^@ark-preset\/svelte/, /^@zag-js\/svelte/] },
     optimizeDeps: {
       // Pre-bundle deps used by islands so hydration never hits a
       // mid-session re-optimization ("Outdated Optimize Dep" -> dead islands).
