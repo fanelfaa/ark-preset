@@ -1,0 +1,68 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ButtonBasicDemo from '@svelte-demos/button-demo/ButtonBasicDemo.svelte';
+import ButtonBasicDemoCode from '@svelte-demos/button-demo/ButtonBasicDemo.svelte?code';
+import ButtonVariantsDemo from '@svelte-demos/button-demo/ButtonVariantsDemo.svelte';
+import ButtonVariantsDemoCode from '@svelte-demos/button-demo/ButtonVariantsDemo.svelte?code';
+import ButtonSizesDemo from '@svelte-demos/button-demo/ButtonSizesDemo.svelte';
+import ButtonSizesDemoCode from '@svelte-demos/button-demo/ButtonSizesDemo.svelte?code';
+import ButtonDisabledDemo from '@svelte-demos/button-demo/ButtonDisabledDemo.svelte';
+import ButtonDisabledDemoCode from '@svelte-demos/button-demo/ButtonDisabledDemo.svelte?code';
+import ButtonIconsDemo from '@svelte-demos/button-demo/ButtonIconsDemo.svelte';
+import ButtonIconsDemoCode from '@svelte-demos/button-demo/ButtonIconsDemo.svelte?code';
+import ButtonSpinnerDemo from '@svelte-demos/button-demo/ButtonSpinnerDemo.svelte';
+import ButtonSpinnerDemoCode from '@svelte-demos/button-demo/ButtonSpinnerDemo.svelte?code';
+import ButtonLinkDemo from '@svelte-demos/button-demo/ButtonLinkDemo.svelte';
+import ButtonLinkDemoCode from '@svelte-demos/button-demo/ButtonLinkDemo.svelte?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={ButtonBasicDemoCode}>
+  <ButtonBasicDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the <code>variant</code> prop to change the visual style.
+
+<ComponentPreview lang="svelte" code={ButtonVariantsDemoCode}>
+  <ButtonVariantsDemo client:load />
+</ComponentPreview>
+
+### Sizes
+
+Use the <code>size</code> prop to change the button size.
+
+<ComponentPreview lang="svelte" code={ButtonSizesDemoCode}>
+  <ButtonSizesDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the <code>disabled</code> attribute to disable interaction.
+
+<ComponentPreview lang="svelte" code={ButtonDisabledDemoCode}>
+  <ButtonDisabledDemo client:load />
+</ComponentPreview>
+
+### With Icon
+
+<ComponentPreview lang="svelte" code={ButtonIconsDemoCode}>
+  <ButtonIconsDemo client:load />
+</ComponentPreview>
+
+### Spinner
+
+<ComponentPreview lang="svelte" code={ButtonSpinnerDemoCode}>
+  <ButtonSpinnerDemo client:load />
+</ComponentPreview>
+
+### Link
+
+Use the <code>buttonVariants</code> helper to render a link that looks like a button.
+
+<ComponentPreview lang="svelte" code={ButtonLinkDemoCode}>
+  <ButtonLinkDemo client:load />
+</ComponentPreview>
+
