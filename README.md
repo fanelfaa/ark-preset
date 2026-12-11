@@ -3,7 +3,7 @@
 Pre-styled Ark UI components. Recipe-first, framework-optional.
 
 **Supported:** Solid.js, React 19+  
-**Planned:** Vue, Svelte — anything [Ark UI](https://ark-ui.com) supports.
+**Planned:** anything [Ark UI](https://ark-ui.com) supports.
 
 Heavily inspired by [shadcn/ui](https://ui.shadcn.com) and [solid-ui](https://www.solid-ui.com).
 
@@ -30,13 +30,14 @@ You can use just the recipes to style your own Ark UI components, or take the fu
 
 ## Packages
 
-| Package             | What                                                                                               |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| `@ark-preset/core`  | Tailwind-variants recipes — one per component. Pure styling, no framework deps.                    |
-| `@ark-preset/solid` | Solid.js wrappers around `@ark-ui/solid`. Delegates to Ark UI, applies recipe styles.              |
-| `@ark-preset/react` | React 19+ wrappers around `@ark-ui/react`. Same recipes, same two-level structure.                 |
-| `@ark-preset/vue`   | Vue 3.5+ single-file components around `@ark-ui/vue` (46 components, same set as Solid and React). |
-| `@ark-preset/cli`   | CLI to generate components into your project.                                                      |
+| Package              | What                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| `@ark-preset/core`   | Tailwind-variants recipes — one per component. Pure styling, no framework deps.                    |
+| `@ark-preset/solid`  | Solid.js wrappers around `@ark-ui/solid`. Delegates to Ark UI, applies recipe styles.              |
+| `@ark-preset/react`  | React 19+ wrappers around `@ark-ui/react`. Same recipes, same two-level structure.                 |
+| `@ark-preset/vue`    | Vue 3.5+ single-file components around `@ark-ui/vue` (46 components, same set as Solid and React). |
+| `@ark-preset/svelte` | Svelte 5 components around `@ark-ui/svelte` (46 components, same set as Solid, React and Vue).     |
+| `@ark-preset/cli`    | CLI to generate components into your project.                                                      |
 
 ### `@ark-preset/core` — recipes
 
@@ -154,6 +155,18 @@ import { Button } from "@ark-preset/vue";
 </template>
 ```
 
+### `@ark-preset/svelte` — Svelte wrappers
+
+46 components, the same set as the other packages, written as Svelte 5 components on `@ark-ui/svelte`. Requires Svelte 5 and Vite. SvelteKit is not tested yet.
+
+```svelte
+<script lang="ts">
+  import { Button } from "@ark-preset/svelte";
+</script>
+
+<Button variant="outline" size="md">Click me</Button>
+```
+
 ### `@ark-preset/cli` — CLI
 
 Generates UI components (Solid or React) into your project. Reads a pre-built manifest and copies component source files to the specified output directory.
@@ -165,6 +178,7 @@ npx @ark-preset/cli add card -o ./src/components/ui
 # Pick the framework (auto-detected from package.json, defaults to solid)
 npx @ark-preset/cli add button -f react
 npx @ark-preset/cli add button -f vue
+npx @ark-preset/cli add button -f svelte
 ```
 
 #### MCP Server
@@ -210,6 +224,7 @@ moon run core:build
 moon run solid:build
 moon run react:build
 moon run vue:build
+moon run svelte:build
 moon run cli:build
 
 # Development (watch mode)
@@ -246,6 +261,7 @@ Uses [Moonrepo](https://moonrepo.dev) for task orchestration — `moon run` hand
 │   │   └── vite.config.ts
 │   ├── react/         # 46 React components (same layout as solid)
 │   ├── vue/           # 46 Vue 3.5+ SFC components (one .vue per part)
+│   ├── svelte/        # 46 Svelte 5 components (one .svelte per part)
 │   └── cli/           # Component generation CLI
 │       └── src/
 │           ├── commands/     # add command
@@ -263,6 +279,6 @@ Separating styling (recipes) from framework wrappers means:
 
 - **You can use the recipes without Solid.js** — drop them into any Ark UI framework
 - **Framework packages are thin** — just wiring + minimal composition
-- **Solid and React already share the recipes**; future Vue/Svelte packages only need to write wrappers, not restyle everything
+- **All four framework packages share the recipes**; new framework packages only need to write wrappers, not restyle everything
 
-Solid and React wrappers share the same `@ark-preset/core` recipes, and Vue and Svelte will too. One styling source of truth, multiple framework targets.
+Solid, React, Vue and Svelte wrappers share the same `@ark-preset/core` recipes. One styling source of truth, multiple framework targets.

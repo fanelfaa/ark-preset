@@ -6,12 +6,12 @@ The release and publish processes are automated via GitHub Actions, but the vers
 ## 1. Version Bumping
 
 Do not use `npm version` at the project root since the root `package.json` is set to version `0.0.0` and private.
-Instead, bump the versions in the individual package directories: `packages/core`, `packages/solid`, `packages/react`, `packages/vue`, and `packages/cli`.
+Instead, bump the versions in the individual package directories: `packages/core`, `packages/solid`, `packages/react`, `packages/vue`, `packages/svelte`, and `packages/cli`.
 
 You can bump the version uniformly across all packages (e.g. `patch`, `minor`, `major`) by running:
 
 ```bash
-for dir in packages/core packages/solid packages/react packages/vue packages/cli; do (cd $dir && npm version patch --no-git-tag-version); done
+for dir in packages/core packages/solid packages/react packages/vue packages/svelte packages/cli; do (cd $dir && npm version patch --no-git-tag-version); done
 ```
 
 _Note: The `--no-git-tag-version` is crucial so npm doesn't attempt to commit and tag in each subdirectory._
