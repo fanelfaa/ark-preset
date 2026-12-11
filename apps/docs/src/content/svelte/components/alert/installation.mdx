@@ -1,0 +1,142 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add alert -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/alert.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const alertVariants = tv({
+  slots: {
+    root: "relative w-full rounded-lg border border-border p-2.5 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-2.5 [&>svg]:top-2.5 [&>svg]:text-foreground [&>svg~*]:pl-7",
+    title: "mb-1 font-medium leading-none tracking-tight",
+    description: "text-sm text-muted-foreground [&_p]:leading-relaxed",
+    action: "",
+  },
+  variants: {
+    variant: {
+      default: {
+        root: "bg-background text-foreground",
+      },
+      destructive: {
+        root: "border-destructive text-destructive dark:border-destructive [&>svg]:text-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+export type AlertVariants = VariantProps<typeof alertVariants>;
+```
+
+Create the component file at `src/components/alert/alert-action.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { alertVariants } from "../recipes/alert";
+
+  type Props = HTMLProps<"div"> & PolymorphicProps<"div">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = alertVariants();
+</script>
+
+<Ark as="div" class={styles.action({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/alert/alert-description.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { alertVariants } from "../recipes/alert";
+
+  type Props = HTMLProps<"div"> & PolymorphicProps<"div">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = alertVariants();
+</script>
+
+<Ark as="div" class={styles.description({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/alert/alert-title.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { alertVariants } from "../recipes/alert";
+
+  type Props = HTMLProps<"h5"> & PolymorphicProps<"h5">;
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = alertVariants();
+</script>
+
+<Ark as="h5" class={styles.title({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/alert/alert.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { alertVariants, type AlertVariants } from "../recipes/alert";
+
+  interface Props extends HTMLProps<"div">, PolymorphicProps<"div"> {
+    variant?: AlertVariants["variant"];
+  }
+
+  let { variant, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Ark
+  as="div"
+  role="alert"
+  class={alertVariants({ variant }).root({ class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/alert/index.ts`:
+
+```ts
+export { default as Alert } from "./alert.svelte";
+export { default as AlertTitle } from "./alert-title.svelte";
+export { default as AlertDescription } from "./alert-description.svelte";
+export { default as AlertAction } from "./alert-action.svelte";
+export { alertVariants, type AlertVariants } from "../recipes/alert";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
