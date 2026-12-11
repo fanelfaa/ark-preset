@@ -1,0 +1,77 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import SelectBasicDemo from '@svelte-demos/select-demo/SelectBasicDemo.svelte';
+import SelectBasicDemoCode from '@svelte-demos/select-demo/SelectBasicDemo.svelte?code';
+import SelectClearableDemo from '@svelte-demos/select-demo/SelectClearableDemo.svelte';
+import SelectClearableDemoCode from '@svelte-demos/select-demo/SelectClearableDemo.svelte?code';
+import SelectMultipleDemo from '@svelte-demos/select-demo/SelectMultipleDemo.svelte';
+import SelectMultipleDemoCode from '@svelte-demos/select-demo/SelectMultipleDemo.svelte?code';
+import SelectSearchableDemo from '@svelte-demos/select-demo/SelectSearchableDemo.svelte';
+import SelectSearchableDemoCode from '@svelte-demos/select-demo/SelectSearchableDemo.svelte?code';
+
+import SelectRootProviderDemo from '@svelte-demos/select-demo/SelectRootProviderDemo.svelte';
+import SelectRootProviderDemoCode from '@svelte-demos/select-demo/SelectRootProviderDemo.svelte?code';
+import SelectErrorDemo from '@svelte-demos/select-demo/SelectErrorDemo.svelte';
+import SelectErrorDemoCode from '@svelte-demos/select-demo/SelectErrorDemo.svelte?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={SelectBasicDemoCode}>
+  <SelectBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `SelectTrigger` to enable it.
+
+<ComponentPreview lang="svelte" code={SelectClearableDemoCode}>
+  <SelectClearableDemo client:load />
+</ComponentPreview>
+
+### Multiple Selection
+
+Use the `multiple` prop to allow selecting multiple options. Pass `clearable` to `SelectTrigger` to show a clear button that deselects everything.
+
+<ComponentPreview lang="svelte" code={SelectMultipleDemoCode}>
+  <SelectMultipleDemo client:load />
+</ComponentPreview>
+
+### Searchable Selection
+
+Use the `searchable` prop to enable a search input inside the dropdown. Use the `onSearch` callback to filter the collection as the user types.
+
+<ComponentPreview lang="svelte" code={SelectSearchableDemoCode}>
+  <SelectSearchableDemo client:load />
+</ComponentPreview>
+
+The `searchable` prop works with both single and `multiple` selection modes.
+
+### Composite Exports
+
+`SelectTrigger`, `SelectContent`, and `SelectItem` are composite wrappers that include inline SVG icons and render the dropdown in a portal. `SelectItem` wraps plain text in `SelectBase.ItemText` and passes richer content through untouched.
+
+## Advanced Usage
+
+When the composite `Select` does not provide enough control, use the raw parts via `SelectBase` (for example `SelectBase.Root`, `SelectBase.Content`, `SelectBase.Item`).
+
+### Root Provider
+
+Use `SelectRootProvider` when you need to access the select state outside of the component tree. This pattern uses the `useSelect` function from Ark UI to create a shared context that both the select and external elements can reference.
+
+<ComponentPreview lang="svelte" code={SelectRootProviderDemoCode}>
+  <SelectRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Select`** — manages its own state internally. Use for simple, self-contained selects.
+- **`SelectRootProvider`** — accepts a pre-created select context via `useSelect`. Use when you need to read or control the select state from outside the component tree.
+
+### Error State
+
+Use the `error` prop to show an error state:
+
+<ComponentPreview lang="svelte" code={SelectErrorDemoCode}>
+  <SelectErrorDemo client:load />
+</ComponentPreview>
