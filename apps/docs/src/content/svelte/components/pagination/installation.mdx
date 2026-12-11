@@ -1,0 +1,335 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add pagination -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/pagination.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const paginationVariants = tv({
+  slots: {
+    root: "mx-auto flex w-full justify-center",
+    trigger:
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 min-w-8",
+    item: [
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground",
+      "h-8 min-w-8",
+      "data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary data-[selected]:hover:text-primary-foreground",
+    ],
+    ellipsis: "flex h-8 min-w-8 items-center justify-center text-sm",
+  },
+  variants: {
+    size: {
+      sm: {
+        item: "h-7 min-w-7",
+        ellipsis: "h-7 min-w-7",
+      },
+      md: {
+        item: "h-8 min-w-8",
+        ellipsis: "h-8 min-w-8",
+      },
+      lg: {
+        item: "h-9 min-w-9",
+        ellipsis: "h-9 min-w-9",
+      },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export type PaginationVariants = VariantProps<typeof paginationVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/pagination/pagination-context.ts`:
+
+```ts
+import type { PaginationVariants } from "../recipes/pagination";
+
+export const paginationSizeKey = Symbol("pagination-size");
+export type PaginationSizeContext = () => PaginationVariants["size"];
+```
+
+`src/components/pagination/pagination-ellipsis.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { Pagination, type PaginationEllipsisProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+  import { paginationSizeKey, type PaginationSizeContext } from "./pagination-context";
+
+  interface Props extends PaginationEllipsisProps {
+    size?: PaginationVariants["size"];
+  }
+
+  let { ref = $bindable(null), size, class: className, children, ...rest }: Props = $props();
+
+  const ctxSize = getContext<PaginationSizeContext | undefined>(paginationSizeKey);
+  const styles = paginationVariants();
+</script>
+
+<Pagination.Ellipsis
+  bind:ref
+  class={styles.ellipsis({ size: size ?? ctxSize?.(), class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Pagination.Ellipsis>
+```
+
+`src/components/pagination/pagination-first-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Pagination, type PaginationFirstTriggerProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants } from "../recipes/pagination";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PaginationFirstTriggerProps = $props();
+
+  const styles = paginationVariants();
+</script>
+
+<Pagination.FirstTrigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Pagination.FirstTrigger>
+```
+
+`src/components/pagination/pagination-item.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { getContext } from "svelte";
+  import { Pagination, type PaginationItemProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+  import { paginationSizeKey, type PaginationSizeContext } from "./pagination-context";
+
+  interface Props extends PaginationItemProps {
+    size?: PaginationVariants["size"];
+  }
+
+  let { ref = $bindable(null), size, class: className, children, ...rest }: Props = $props();
+
+  const ctxSize = getContext<PaginationSizeContext | undefined>(paginationSizeKey);
+  const styles = paginationVariants();
+</script>
+
+<Pagination.Item
+  bind:ref
+  class={styles.item({ size: size ?? ctxSize?.(), class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Pagination.Item>
+```
+
+`src/components/pagination/pagination-last-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Pagination, type PaginationLastTriggerProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants } from "../recipes/pagination";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PaginationLastTriggerProps = $props();
+
+  const styles = paginationVariants();
+</script>
+
+<Pagination.LastTrigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Pagination.LastTrigger>
+```
+
+`src/components/pagination/pagination-next-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Pagination, type PaginationNextTriggerProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants } from "../recipes/pagination";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PaginationNextTriggerProps = $props();
+
+  const styles = paginationVariants();
+</script>
+
+<Pagination.NextTrigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Pagination.NextTrigger>
+```
+
+`src/components/pagination/pagination-page-list.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Pagination } from "@ark-ui/svelte/pagination";
+  import { PaginationBase } from "./pagination.base";
+</script>
+
+<Pagination.Context>
+  {#snippet render(pagination)}
+    {#each pagination().pages as page, index (page.type === "page" ? page.value : `ellipsis-${index}`)}
+      {#if page.type === "page"}
+        <PaginationBase.Item type="page" value={page.value}>{page.value}</PaginationBase.Item>
+      {:else}
+        <PaginationBase.Ellipsis {index}>...</PaginationBase.Ellipsis>
+      {/if}
+    {/each}
+  {/snippet}
+</Pagination.Context>
+```
+
+`src/components/pagination/pagination-prev-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Pagination, type PaginationPrevTriggerProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants } from "../recipes/pagination";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: PaginationPrevTriggerProps = $props();
+
+  const styles = paginationVariants();
+</script>
+
+<Pagination.PrevTrigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Pagination.PrevTrigger>
+```
+
+`src/components/pagination/pagination-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { Pagination, type PaginationRootProviderProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+  import { paginationSizeKey } from "./pagination-context";
+
+  interface Props extends PaginationRootProviderProps {
+    size?: PaginationVariants["size"];
+  }
+
+  let { ref = $bindable(null), size, class: className, children, ...rest }: Props = $props();
+
+  setContext(paginationSizeKey, () => size);
+
+  const styles = paginationVariants();
+</script>
+
+<Pagination.RootProvider bind:ref class={styles.root({ size, class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Pagination.RootProvider>
+```
+
+`src/components/pagination/pagination-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { setContext } from "svelte";
+  import { Pagination, type PaginationRootProps } from "@ark-ui/svelte/pagination";
+  import type { ClassValue } from "tailwind-variants";
+  import { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+  import { paginationSizeKey } from "./pagination-context";
+
+  interface Props extends PaginationRootProps {
+    size?: PaginationVariants["size"];
+  }
+
+  let {
+    ref = $bindable(null),
+    page = $bindable(),
+    pageSize = $bindable(),
+    size,
+    class: className,
+    children,
+    ...rest
+  }: Props = $props();
+
+  setContext(paginationSizeKey, () => size);
+
+  const styles = paginationVariants();
+</script>
+
+<Pagination.Root
+  bind:ref
+  bind:page
+  bind:pageSize
+  class={styles.root({ size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Pagination.Root>
+```
+
+`src/components/pagination/pagination.base.ts`:
+
+```ts
+import PaginationRoot from "./pagination-root.base.svelte";
+import PaginationRootProvider from "./pagination-root-provider.base.svelte";
+import PaginationEllipsis from "./pagination-ellipsis.base.svelte";
+import PaginationFirstTrigger from "./pagination-first-trigger.base.svelte";
+import PaginationItem from "./pagination-item.base.svelte";
+import PaginationLastTrigger from "./pagination-last-trigger.base.svelte";
+import PaginationNextTrigger from "./pagination-next-trigger.base.svelte";
+import PaginationPrevTrigger from "./pagination-prev-trigger.base.svelte";
+
+export const PaginationBase = {
+  Root: PaginationRoot,
+  RootProvider: PaginationRootProvider,
+  Ellipsis: PaginationEllipsis,
+  FirstTrigger: PaginationFirstTrigger,
+  Item: PaginationItem,
+  LastTrigger: PaginationLastTrigger,
+  NextTrigger: PaginationNextTrigger,
+  PrevTrigger: PaginationPrevTrigger,
+};
+```
+
+`src/components/pagination/index.ts`:
+
+```ts
+import { PaginationBase } from "./pagination.base";
+
+const Pagination = PaginationBase.Root;
+const PaginationRoot = PaginationBase.Root;
+const PaginationItem = PaginationBase.Item;
+const PaginationPrevTrigger = PaginationBase.PrevTrigger;
+const PaginationNextTrigger = PaginationBase.NextTrigger;
+const PaginationFirstTrigger = PaginationBase.FirstTrigger;
+const PaginationLastTrigger = PaginationBase.LastTrigger;
+const PaginationEllipsis = PaginationBase.Ellipsis;
+
+export { default as PaginationPageList } from "./pagination-page-list.svelte";
+export {
+  Pagination,
+  PaginationRoot,
+  PaginationItem,
+  PaginationPrevTrigger,
+  PaginationNextTrigger,
+  PaginationFirstTrigger,
+  PaginationLastTrigger,
+  PaginationEllipsis,
+  PaginationBase,
+};
+export { paginationVariants, type PaginationVariants } from "../recipes/pagination";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

@@ -1,0 +1,35 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import PaginationControlledDemo from "@svelte-demos/pagination-demo/PaginationControlledDemo.svelte";
+import PaginationControlledDemoCode from "@svelte-demos/pagination-demo/PaginationControlledDemo.svelte?code";
+import PaginationRootProviderDemo from "@svelte-demos/pagination-demo/PaginationRootProviderDemo.svelte";
+import PaginationRootProviderDemoCode from "@svelte-demos/pagination-demo/PaginationRootProviderDemo.svelte?code";
+import PaginationSizeDemo from "@svelte-demos/pagination-demo/PaginationSizeDemo.svelte";
+import PaginationSizeDemoCode from "@svelte-demos/pagination-demo/PaginationSizeDemo.svelte?code";
+
+## Usage
+
+### Controlled Page
+
+Use `bind:page` to control the current page externally.
+
+<ComponentPreview lang="svelte" code={PaginationControlledDemoCode}>
+  <PaginationControlledDemo client:load />
+</ComponentPreview>
+
+### Size Variants
+
+Use the `size` prop to control button dimensions — `sm` (h-7 min-w-7), `md` (h-8 min-w-8), `lg` (h-9 min-w-9).
+
+<ComponentPreview lang="svelte" code={PaginationSizeDemoCode}>
+  <PaginationSizeDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### RootProvider Pattern
+
+For full control over the pagination machine state, use the `usePagination` function with `PaginationBase.RootProvider`.
+
+<ComponentPreview lang="svelte" code={PaginationRootProviderDemoCode}>
+  <PaginationRootProviderDemo client:load />
+</ComponentPreview>
