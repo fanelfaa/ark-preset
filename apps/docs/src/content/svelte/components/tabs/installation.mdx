@@ -1,0 +1,195 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add tabs -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/tabs.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tabsVariants = tv({
+  slots: {
+    root: "w-full",
+    list: "relative inline-flex h-8 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
+    trigger:
+      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-0.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-selected:bg-background data-selected:text-foreground data-selected:shadow-sm",
+    content:
+      "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+    indicator:
+      "absolute bottom-0 left-0 z-10 h-0.5 bg-foreground transition-[left,top,width,height] duration-200",
+  },
+});
+
+export type TabsVariants = VariantProps<typeof tabsVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/tabs/tabs-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tabs, type TabContentProps } from "@ark-ui/svelte/tabs";
+  import type { ClassValue } from "tailwind-variants";
+  import { tabsVariants } from "../recipes/tabs";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TabContentProps = $props();
+
+  const styles = tabsVariants();
+</script>
+
+<Tabs.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tabs.Content>
+```
+
+`src/components/tabs/tabs-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tabs, type TabIndicatorProps } from "@ark-ui/svelte/tabs";
+  import type { ClassValue } from "tailwind-variants";
+  import { tabsVariants } from "../recipes/tabs";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TabIndicatorProps = $props();
+
+  const styles = tabsVariants();
+</script>
+
+<Tabs.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tabs.Indicator>
+```
+
+`src/components/tabs/tabs-list.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tabs, type TabListProps } from "@ark-ui/svelte/tabs";
+  import type { ClassValue } from "tailwind-variants";
+  import { tabsVariants } from "../recipes/tabs";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TabListProps = $props();
+
+  const styles = tabsVariants();
+</script>
+
+<Tabs.List bind:ref class={styles.list({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tabs.List>
+```
+
+`src/components/tabs/tabs-list.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { TabListProps } from "@ark-ui/svelte/tabs";
+  import TabsIndicator from "./tabs-indicator.base.svelte";
+  import TabsList from "./tabs-list.base.svelte";
+
+  let { ref = $bindable(null), children, ...rest }: TabListProps = $props();
+</script>
+
+<TabsList bind:ref {...rest}>
+  <TabsIndicator />
+  {@render children?.()}
+</TabsList>
+```
+
+`src/components/tabs/tabs-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tabs, type TabsRootProviderProps } from "@ark-ui/svelte/tabs";
+  import type { ClassValue } from "tailwind-variants";
+  import { tabsVariants } from "../recipes/tabs";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TabsRootProviderProps = $props();
+
+  const styles = tabsVariants();
+</script>
+
+<Tabs.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tabs.RootProvider>
+```
+
+`src/components/tabs/tabs-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tabs, type TabsRootProps } from "@ark-ui/svelte/tabs";
+  import type { ClassValue } from "tailwind-variants";
+  import { tabsVariants } from "../recipes/tabs";
+
+  let { ref = $bindable(null), value = $bindable(), class: className, children, ...rest }: TabsRootProps = $props();
+
+  const styles = tabsVariants();
+</script>
+
+<Tabs.Root bind:ref bind:value class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tabs.Root>
+```
+
+`src/components/tabs/tabs-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tabs, type TabTriggerProps } from "@ark-ui/svelte/tabs";
+  import type { ClassValue } from "tailwind-variants";
+  import { tabsVariants } from "../recipes/tabs";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TabTriggerProps = $props();
+
+  const styles = tabsVariants();
+</script>
+
+<Tabs.Trigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tabs.Trigger>
+```
+
+`src/components/tabs/tabs.base.ts`:
+
+```ts
+import TabsRoot from "./tabs-root.base.svelte";
+import TabsRootProvider from "./tabs-root-provider.base.svelte";
+import TabsList from "./tabs-list.base.svelte";
+import TabsTrigger from "./tabs-trigger.base.svelte";
+import TabsContent from "./tabs-content.base.svelte";
+import TabsIndicator from "./tabs-indicator.base.svelte";
+
+export const TabsBase = {
+  Root: TabsRoot,
+  RootProvider: TabsRootProvider,
+  List: TabsList,
+  Trigger: TabsTrigger,
+  Content: TabsContent,
+  Indicator: TabsIndicator,
+};
+```
+
+`src/components/tabs/index.ts`:
+
+```ts
+import { TabsBase } from "./tabs.base";
+
+const Tabs = TabsBase.Root;
+const TabsTrigger = TabsBase.Trigger;
+const TabsContent = TabsBase.Content;
+
+export { default as TabsList } from "./tabs-list.svelte";
+export { Tabs, TabsContent, TabsTrigger, TabsBase };
+export { tabsVariants, type TabsVariants } from "../recipes/tabs";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
