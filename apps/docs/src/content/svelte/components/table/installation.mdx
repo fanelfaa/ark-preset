@@ -1,0 +1,193 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add table -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/table.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tableVariants = tv({
+  slots: {
+    table: "w-full caption-bottom text-sm",
+    header: "[&_tr]:border-b",
+    body: "[&_tr:last-child]:border-0",
+    row: "border-b border-muted transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+    head: "h-10 px-2 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+    cell: "p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+    caption: "mt-4 text-sm text-muted-foreground",
+  },
+});
+
+export type TableVariants = VariantProps<typeof tableVariants>;
+```
+
+Create the component file at `src/components/table/table-body.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"tbody">, PolymorphicProps<"tbody"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="tbody" class={styles.body({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/table-caption.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"caption">, PolymorphicProps<"caption"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="caption" class={styles.caption({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/table-cell.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"td">, PolymorphicProps<"td"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="td" class={styles.cell({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/table-head.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"th">, PolymorphicProps<"th"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="th" class={styles.head({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/table-header.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"thead">, PolymorphicProps<"thead"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="thead" class={styles.header({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/table-row.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"tr">, PolymorphicProps<"tr"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="tr" class={styles.row({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/table.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { tableVariants } from "../recipes/table";
+
+  interface Props extends HTMLProps<"table">, PolymorphicProps<"table"> {}
+
+  let { class: className, children, ...rest }: Props = $props();
+
+  const styles = tableVariants();
+</script>
+
+<Ark as="table" class={styles.table({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Ark>
+```
+
+Create the component file at `src/components/table/index.ts`:
+
+```ts
+export { default as Table } from "./table.svelte";
+export { default as TableHeader } from "./table-header.svelte";
+export { default as TableBody } from "./table-body.svelte";
+export { default as TableRow } from "./table-row.svelte";
+export { default as TableHead } from "./table-head.svelte";
+export { default as TableCell } from "./table-cell.svelte";
+export { default as TableCaption } from "./table-caption.svelte";
+export { tableVariants, type TableVariants } from "../recipes/table";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
