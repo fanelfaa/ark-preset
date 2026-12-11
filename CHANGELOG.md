@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 (2026-12-11)
+
+### Features
+
+- **svelte**: First npm release of `@ark-preset/svelte` (Svelte 5, 46 components), versioned in lockstep with core, solid, react, vue and cli
+
+### Documentation
+
+- **vue**: Add TanStack Form integration page
+
+### Chores
+
+- **packages**: Update homepage URL to the Netlify docs site
+
+---
+
 ## 0.2.0 (2026-12-08)
 
 ### Features
