@@ -1,0 +1,42 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import BadgeBasicDemo from '@svelte-demos/badge-demo/BadgeBasicDemo.svelte';
+import BadgeBasicDemoCode from '@svelte-demos/badge-demo/BadgeBasicDemo.svelte?code';
+import BadgeVariantsDemo from '@svelte-demos/badge-demo/BadgeVariantsDemo.svelte';
+import BadgeVariantsDemoCode from '@svelte-demos/badge-demo/BadgeVariantsDemo.svelte?code';
+import BadgeCustomSizeDemo from '@svelte-demos/badge-demo/BadgeCustomSizeDemo.svelte';
+import BadgeCustomSizeDemoCode from '@svelte-demos/badge-demo/BadgeCustomSizeDemo.svelte?code';
+import BadgeLinkDemo from '@svelte-demos/badge-demo/BadgeLinkDemo.svelte';
+import BadgeLinkDemoCode from '@svelte-demos/badge-demo/BadgeLinkDemo.svelte?code';
+
+## Usage
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={BadgeBasicDemoCode}>
+  <BadgeBasicDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the `variant` prop to change the visual style.
+
+<ComponentPreview lang="svelte" code={BadgeVariantsDemoCode}>
+  <BadgeVariantsDemo client:load />
+</ComponentPreview>
+
+### Custom Size
+
+You can override styles using the `class` attribute.
+
+<ComponentPreview lang="svelte" code={BadgeCustomSizeDemoCode}>
+  <BadgeCustomSizeDemo client:load />
+</ComponentPreview>
+
+### Link
+
+Use the `asChild` snippet to render a different element, like a link, with the badge styling.
+
+<ComponentPreview lang="svelte" code={BadgeLinkDemoCode}>
+  <BadgeLinkDemo client:load />
+</ComponentPreview>
+
