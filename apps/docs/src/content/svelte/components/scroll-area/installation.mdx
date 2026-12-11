@@ -1,0 +1,228 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add scroll-area -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/scroll-area.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const scrollAreaVariants = tv({
+  slots: {
+    root: "relative flex flex-col",
+    viewport:
+      "flex-1 min-h-0 w-full rounded-[inherit] overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:size-0",
+    scrollbar:
+      "flex select-none touch-none transition-colors group [&[data-orientation=vertical]:not([data-overflow-y])]:hidden [&[data-orientation=horizontal]:not([data-overflow-x])]:hidden",
+    thumb:
+      "relative flex-1 rounded-full bg-border transition-colors duration-150 group-hover:bg-muted-foreground/40 data-[dragging]:bg-muted-foreground/50",
+    corner: "bg-background",
+  },
+  variants: {
+    orientation: {
+      vertical: {
+        scrollbar: "w-2.5 border-l border-l-transparent p-px",
+        thumb: "",
+      },
+      horizontal: {
+        scrollbar: "flex-col h-2.5 border-t border-t-transparent p-px",
+        thumb: "",
+      },
+    },
+  },
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
+
+export type ScrollAreaVariants = VariantProps<typeof scrollAreaVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/scroll-area/scroll-area-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ScrollArea, type ScrollAreaContentProps } from "@ark-ui/svelte/scroll-area";
+
+  let { ref = $bindable(null), children, ...rest }: ScrollAreaContentProps = $props();
+</script>
+
+<ScrollArea.Content bind:ref {...rest}>
+  {@render children?.()}
+</ScrollArea.Content>
+```
+
+`src/components/scroll-area/scroll-area-corner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ScrollArea, type ScrollAreaCornerProps } from "@ark-ui/svelte/scroll-area";
+  import type { ClassValue } from "tailwind-variants";
+  import { scrollAreaVariants } from "../recipes/scroll-area";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ScrollAreaCornerProps = $props();
+
+  const styles = scrollAreaVariants();
+</script>
+
+<ScrollArea.Corner bind:ref class={styles.corner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ScrollArea.Corner>
+```
+
+`src/components/scroll-area/scroll-area-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ScrollArea, type ScrollAreaRootProps } from "@ark-ui/svelte/scroll-area";
+  import type { ClassValue } from "tailwind-variants";
+  import { scrollAreaVariants } from "../recipes/scroll-area";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ScrollAreaRootProps = $props();
+
+  const styles = scrollAreaVariants();
+</script>
+
+<ScrollArea.Root bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ScrollArea.Root>
+```
+
+`src/components/scroll-area/scroll-area-scrollbar.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ScrollArea, type ScrollAreaScrollbarProps } from "@ark-ui/svelte/scroll-area";
+  import type { ClassValue } from "tailwind-variants";
+  import { scrollAreaVariants } from "../recipes/scroll-area";
+
+  let {
+    ref = $bindable(null),
+    orientation,
+    class: className,
+    children,
+    ...rest
+  }: ScrollAreaScrollbarProps = $props();
+
+  const styles = scrollAreaVariants();
+</script>
+
+<ScrollArea.Scrollbar
+  bind:ref
+  {orientation}
+  class={styles.scrollbar({ orientation, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</ScrollArea.Scrollbar>
+```
+
+`src/components/scroll-area/scroll-area-thumb.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ScrollArea, type ScrollAreaThumbProps } from "@ark-ui/svelte/scroll-area";
+  import type { ClassValue } from "tailwind-variants";
+  import { scrollAreaVariants } from "../recipes/scroll-area";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ScrollAreaThumbProps = $props();
+
+  const styles = scrollAreaVariants();
+</script>
+
+<ScrollArea.Thumb bind:ref class={styles.thumb({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ScrollArea.Thumb>
+```
+
+`src/components/scroll-area/scroll-area-viewport.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ScrollArea, type ScrollAreaViewportProps } from "@ark-ui/svelte/scroll-area";
+  import type { ClassValue } from "tailwind-variants";
+  import { scrollAreaVariants } from "../recipes/scroll-area";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ScrollAreaViewportProps = $props();
+
+  const styles = scrollAreaVariants();
+</script>
+
+<ScrollArea.Viewport bind:ref class={styles.viewport({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ScrollArea.Viewport>
+```
+
+`src/components/scroll-area/scroll-area.base.ts`:
+
+```ts
+import { ScrollArea } from "@ark-ui/svelte/scroll-area";
+import ScrollAreaRoot from "./scroll-area-root.base.svelte";
+import ScrollAreaViewport from "./scroll-area-viewport.base.svelte";
+import ScrollAreaContent from "./scroll-area-content.base.svelte";
+import ScrollAreaScrollbar from "./scroll-area-scrollbar.base.svelte";
+import ScrollAreaThumb from "./scroll-area-thumb.base.svelte";
+import ScrollAreaCorner from "./scroll-area-corner.base.svelte";
+
+export const ScrollAreaBase = {
+  Root: ScrollAreaRoot,
+  RootProvider: ScrollArea.RootProvider,
+  Viewport: ScrollAreaViewport,
+  Content: ScrollAreaContent,
+  Scrollbar: ScrollAreaScrollbar,
+  Thumb: ScrollAreaThumb,
+  Corner: ScrollAreaCorner,
+};
+```
+
+`src/components/scroll-area/scroll-area.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ScrollAreaRootProps } from "@ark-ui/svelte/scroll-area";
+  import { ScrollAreaBase } from "./scroll-area.base";
+
+  interface Props extends ScrollAreaRootProps {
+    orientation?: "vertical" | "horizontal" | "both";
+  }
+
+  let { ref = $bindable(null), orientation = "vertical", children, ...rest }: Props = $props();
+</script>
+
+<ScrollAreaBase.Root bind:ref {...rest}>
+  <ScrollAreaBase.Viewport>
+    <ScrollAreaBase.Content>{@render children?.()}</ScrollAreaBase.Content>
+  </ScrollAreaBase.Viewport>
+  {#if orientation === "vertical" || orientation === "both"}
+    <ScrollAreaBase.Scrollbar orientation="vertical">
+      <ScrollAreaBase.Thumb />
+    </ScrollAreaBase.Scrollbar>
+  {/if}
+  {#if orientation === "horizontal" || orientation === "both"}
+    <ScrollAreaBase.Scrollbar orientation="horizontal">
+      <ScrollAreaBase.Thumb />
+    </ScrollAreaBase.Scrollbar>
+  {/if}
+  <ScrollAreaBase.Corner />
+</ScrollAreaBase.Root>
+```
+
+`src/components/scroll-area/index.ts`:
+
+```ts
+export { default as ScrollArea } from "./scroll-area.svelte";
+export { ScrollAreaBase } from "./scroll-area.base";
+export { scrollAreaVariants, type ScrollAreaVariants } from "../recipes/scroll-area";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
