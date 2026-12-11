@@ -1,0 +1,14 @@
+import { DocsLink } from '../../../../components/DocsLink';
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import ColorPickerBasicDemo from '@svelte-demos/color-picker-demo/ColorPickerBasicDemo.svelte';
+import ColorPickerBasicDemoCode from '@svelte-demos/color-picker-demo/ColorPickerBasicDemo.svelte?code';
+
+# Color Picker
+
+A color selection component that allows users to pick a color using a saturation/brightness area, channel sliders, and preset swatches.
+
+<DocsLink href="https://ark-ui.com/docs/components/color-picker" />
+
+<ComponentPreview lang="svelte" code={ColorPickerBasicDemoCode}>
+  <ColorPickerBasicDemo  client:load />
+</ComponentPreview>

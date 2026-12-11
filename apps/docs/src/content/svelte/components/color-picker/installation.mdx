@@ -1,0 +1,625 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add color-picker -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/color-picker.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const colorPickerVariants = tv({
+  slots: {
+    root: "flex flex-col gap-1.5",
+    control: [
+      "flex items-center gap-2 h-9 rounded-md border border-input bg-background px-2.5 py-1.5 text-base md:text-sm ring-offset-background transition-colors",
+      "has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-1",
+      "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+    ],
+    trigger: [
+      "inline-flex items-center justify-center rounded-md border border-input transition-colors shrink-0",
+      "focus-visible:outline-none",
+      "disabled:cursor-not-allowed disabled:opacity-50",
+    ],
+    content: [
+      "z-50 w-64 flex flex-col gap-3 rounded-lg border bg-popover p-4 shadow-md outline-none",
+      "data-[state=open]:animate-in data-[state=closed]:animate-out",
+    ],
+    area: "relative h-40 w-full overflow-hidden rounded-md",
+    areaThumb:
+      "absolute -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 border-white shadow-md",
+    channelSlider: "relative h-3 w-full rounded-full",
+    channelSliderTrack: "h-full w-full rounded-full",
+    channelSliderThumb:
+      "absolute -translate-x-1/2 -translate-y-1/2 h-3 w-3 rounded-full border-2 border-white shadow-md top-1/2",
+    channelSliderLabel: "text-xs text-muted-foreground",
+    channelInput: [
+      "flex-1 bg-transparent p-0 text-base md:text-sm ring-offset-background transition-colors w-full focus-visible:outline-none",
+      "disabled:cursor-not-allowed disabled:opacity-50",
+    ],
+    valueSwatch: "h-full w-full overflow-hidden rounded-[inherit]",
+    eyeDropperTrigger: [
+      "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors",
+      "hover:bg-accent hover:text-accent-foreground h-7 w-7",
+    ],
+    swatchGroup: "flex flex-wrap gap-1",
+    swatch: "h-6 w-6 overflow-hidden rounded-md border cursor-pointer",
+    areaBackground: "h-full w-full rounded-[inherit]",
+    transparencyGrid: "h-full w-full rounded-[inherit]",
+    view: "flex flex-col gap-3",
+    valueText: "text-xs text-muted-foreground",
+    swatchIndicator: "absolute inset-0 flex items-center justify-center",
+  },
+  variants: {
+    size: {
+      sm: { trigger: "h-5 w-5" },
+      md: { trigger: "h-6 w-6" },
+      lg: { trigger: "h-7 w-7" },
+    },
+    inline: {
+      true: { root: "relative" },
+    },
+  },
+  defaultVariants: {
+    size: "md",
+  },
+});
+
+export type ColorPickerVariants = VariantProps<typeof colorPickerVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/color-picker/color-picker-area-background.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerAreaBackgroundProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerAreaBackgroundProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.AreaBackground bind:ref class={styles.areaBackground({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.AreaBackground>
+```
+
+`src/components/color-picker/color-picker-area-thumb.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerAreaThumbProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerAreaThumbProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.AreaThumb bind:ref class={styles.areaThumb({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.AreaThumb>
+```
+
+`src/components/color-picker/color-picker-area.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerAreaProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerAreaProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.Area bind:ref class={styles.area({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Area>
+```
+
+`src/components/color-picker/color-picker-channel-input.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerChannelInputProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerChannelInputProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.ChannelInput bind:ref class={styles.channelInput({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.ChannelInput>
+```
+
+`src/components/color-picker/color-picker-channel-slider-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerChannelSliderLabelProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerChannelSliderLabelProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.ChannelSliderLabel bind:ref class={styles.channelSliderLabel({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.ChannelSliderLabel>
+```
+
+`src/components/color-picker/color-picker-channel-slider-thumb.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerChannelSliderThumbProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerChannelSliderThumbProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.ChannelSliderThumb bind:ref class={styles.channelSliderThumb({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.ChannelSliderThumb>
+```
+
+`src/components/color-picker/color-picker-channel-slider-track.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerChannelSliderTrackProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerChannelSliderTrackProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.ChannelSliderTrack bind:ref class={styles.channelSliderTrack({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.ChannelSliderTrack>
+```
+
+`src/components/color-picker/color-picker-channel-slider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerChannelSliderProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerChannelSliderProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.ChannelSlider bind:ref class={styles.channelSlider({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.ChannelSlider>
+```
+
+`src/components/color-picker/color-picker-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerContentProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerContentProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Content>
+```
+
+`src/components/color-picker/color-picker-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerControlProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerControlProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Control>
+```
+
+`src/components/color-picker/color-picker-eye-dropper-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerEyeDropperTriggerProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerEyeDropperTriggerProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.EyeDropperTrigger bind:ref class={styles.eyeDropperTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.EyeDropperTrigger>
+```
+
+`src/components/color-picker/color-picker-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerLabelProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerLabelProps = $props();
+</script>
+
+<ColorPicker.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Label>
+```
+
+`src/components/color-picker/color-picker-picker-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { Snippet } from "svelte";
+  import { parseColor } from "@ark-ui/svelte/color-picker";
+  import { ColorPickerBase } from "./color-picker.base";
+
+  let { presets, children }: { presets?: string[]; children?: Snippet } = $props();
+
+  const presetColors = $derived(presets?.map((c) => parseColor(c)));
+</script>
+
+<ColorPickerBase.Content>
+  <ColorPickerBase.Area>
+    <ColorPickerBase.AreaBackground />
+    <ColorPickerBase.AreaThumb />
+  </ColorPickerBase.Area>
+  <ColorPickerBase.ChannelSlider channel="hue">
+    <ColorPickerBase.ChannelSliderTrack />
+    <ColorPickerBase.ChannelSliderThumb />
+  </ColorPickerBase.ChannelSlider>
+  <ColorPickerBase.ChannelInput channel="hex" />
+  {#if presetColors && presetColors.length > 0}
+    <ColorPickerBase.SwatchGroup>
+      {#each presetColors as color, i (i)}
+        <ColorPickerBase.SwatchTrigger value={color}>
+          <ColorPickerBase.Swatch value={color}>
+            <ColorPickerBase.SwatchIndicator>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4"
+              >
+                <path d="M20 6L9 17l-5-5" />
+                <title>Check</title>
+              </svg>
+            </ColorPickerBase.SwatchIndicator>
+          </ColorPickerBase.Swatch>
+        </ColorPickerBase.SwatchTrigger>
+      {/each}
+    </ColorPickerBase.SwatchGroup>
+  {/if}
+  {@render children?.()}
+</ColorPickerBase.Content>
+```
+
+`src/components/color-picker/color-picker-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerRootProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), open = $bindable(), value = $bindable(), format = $bindable(), class: className, children, ...rest }: ColorPickerRootProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.Root bind:ref bind:open bind:value bind:format class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Root>
+```
+
+`src/components/color-picker/color-picker-swatch-group.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerSwatchGroupProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerSwatchGroupProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.SwatchGroup bind:ref class={styles.swatchGroup({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.SwatchGroup>
+```
+
+`src/components/color-picker/color-picker-swatch-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerSwatchIndicatorProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerSwatchIndicatorProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.SwatchIndicator bind:ref class={styles.swatchIndicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.SwatchIndicator>
+```
+
+`src/components/color-picker/color-picker-swatch-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerSwatchTriggerProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerSwatchTriggerProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.SwatchTrigger bind:ref class={styles.swatch({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.SwatchTrigger>
+```
+
+`src/components/color-picker/color-picker-swatch.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerSwatchProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerSwatchProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.Swatch bind:ref class={styles.swatch({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Swatch>
+```
+
+`src/components/color-picker/color-picker-transparency-grid.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerTransparencyGridProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerTransparencyGridProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.TransparencyGrid bind:ref class={styles.transparencyGrid({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.TransparencyGrid>
+```
+
+`src/components/color-picker/color-picker-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerTriggerProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerTriggerProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.Trigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.Trigger>
+```
+
+`src/components/color-picker/color-picker-value-swatch.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerValueSwatchProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerValueSwatchProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.ValueSwatch bind:ref class={styles.valueSwatch({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.ValueSwatch>
+```
+
+`src/components/color-picker/color-picker-view.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ColorPicker, type ColorPickerViewProps } from "@ark-ui/svelte/color-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { colorPickerVariants } from "../recipes/color-picker";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: ColorPickerViewProps = $props();
+
+  const styles = colorPickerVariants();
+</script>
+
+<ColorPicker.View bind:ref class={styles.view({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</ColorPicker.View>
+```
+
+`src/components/color-picker/color-picker.base.ts`:
+
+```ts
+import { ColorPicker } from "@ark-ui/svelte/color-picker";
+import ColorPickerRoot from "./color-picker-root.base.svelte";
+import ColorPickerLabel from "./color-picker-label.base.svelte";
+import ColorPickerControl from "./color-picker-control.base.svelte";
+import ColorPickerTrigger from "./color-picker-trigger.base.svelte";
+import ColorPickerContent from "./color-picker-content.base.svelte";
+import ColorPickerArea from "./color-picker-area.base.svelte";
+import ColorPickerAreaBackground from "./color-picker-area-background.base.svelte";
+import ColorPickerAreaThumb from "./color-picker-area-thumb.base.svelte";
+import ColorPickerChannelSlider from "./color-picker-channel-slider.base.svelte";
+import ColorPickerChannelSliderTrack from "./color-picker-channel-slider-track.base.svelte";
+import ColorPickerChannelSliderThumb from "./color-picker-channel-slider-thumb.base.svelte";
+import ColorPickerChannelSliderLabel from "./color-picker-channel-slider-label.base.svelte";
+import ColorPickerChannelInput from "./color-picker-channel-input.base.svelte";
+import ColorPickerValueSwatch from "./color-picker-value-swatch.base.svelte";
+import ColorPickerEyeDropperTrigger from "./color-picker-eye-dropper-trigger.base.svelte";
+import ColorPickerSwatchGroup from "./color-picker-swatch-group.base.svelte";
+import ColorPickerSwatch from "./color-picker-swatch.base.svelte";
+import ColorPickerSwatchIndicator from "./color-picker-swatch-indicator.base.svelte";
+import ColorPickerSwatchTrigger from "./color-picker-swatch-trigger.base.svelte";
+import ColorPickerTransparencyGrid from "./color-picker-transparency-grid.base.svelte";
+import ColorPickerView from "./color-picker-view.base.svelte";
+
+export const ColorPickerBase = {
+  Root: ColorPickerRoot,
+  Label: ColorPickerLabel,
+  Control: ColorPickerControl,
+  Trigger: ColorPickerTrigger,
+  Content: ColorPickerContent,
+  Area: ColorPickerArea,
+  AreaBackground: ColorPickerAreaBackground,
+  AreaThumb: ColorPickerAreaThumb,
+  ChannelSlider: ColorPickerChannelSlider,
+  ChannelSliderTrack: ColorPickerChannelSliderTrack,
+  ChannelSliderThumb: ColorPickerChannelSliderThumb,
+  ChannelSliderLabel: ColorPickerChannelSliderLabel,
+  ChannelInput: ColorPickerChannelInput,
+  ValueSwatch: ColorPickerValueSwatch,
+  EyeDropperTrigger: ColorPickerEyeDropperTrigger,
+  SwatchGroup: ColorPickerSwatchGroup,
+  Swatch: ColorPickerSwatch,
+  SwatchIndicator: ColorPickerSwatchIndicator,
+  SwatchTrigger: ColorPickerSwatchTrigger,
+  TransparencyGrid: ColorPickerTransparencyGrid,
+  View: ColorPickerView,
+  RootProvider: ColorPicker.RootProvider,
+  HiddenInput: ColorPicker.HiddenInput,
+  Positioner: ColorPicker.Positioner,
+  ChannelSliderValueText: ColorPicker.ChannelSliderValueText,
+  ValueText: ColorPicker.ValueText,
+  Context: ColorPicker.Context,
+};
+```
+
+`src/components/color-picker/color-picker.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Portal } from "@ark-ui/svelte/portal";
+  import type { ColorPickerRootProps } from "@ark-ui/svelte/color-picker";
+  import { ColorPickerBase } from "./color-picker.base";
+  import ColorPickerPickerContent from "./color-picker-picker-content.svelte";
+
+  interface Props extends ColorPickerRootProps {
+    label?: string;
+    presets?: string[];
+    inline?: boolean;
+  }
+
+  let {
+    ref = $bindable(null),
+    open = $bindable(),
+    value = $bindable(),
+    format = $bindable(),
+    label,
+    presets,
+    inline,
+    children,
+    ...rest
+  }: Props = $props();
+</script>
+
+<ColorPickerBase.Root bind:ref bind:open bind:value bind:format {...rest}>
+  {#if label}
+    <ColorPickerBase.Label>{label}</ColorPickerBase.Label>
+  {/if}
+  <ColorPickerBase.Control>
+    <ColorPickerBase.ChannelInput channel="hex" />
+    <ColorPickerBase.Trigger>
+      <ColorPickerBase.TransparencyGrid />
+      <ColorPickerBase.ValueSwatch />
+    </ColorPickerBase.Trigger>
+  </ColorPickerBase.Control>
+  {#if inline}
+    <ColorPickerPickerContent {presets}>{@render children?.()}</ColorPickerPickerContent>
+  {:else}
+    <Portal>
+      <ColorPickerBase.Positioner>
+        <ColorPickerPickerContent {presets}>{@render children?.()}</ColorPickerPickerContent>
+      </ColorPickerBase.Positioner>
+    </Portal>
+  {/if}
+  <ColorPickerBase.HiddenInput />
+</ColorPickerBase.Root>
+```
+
+`src/components/color-picker/index.ts`:
+
+```ts
+export { default as ColorPicker } from "./color-picker.svelte";
+export { ColorPickerBase } from "./color-picker.base";
+export { colorPickerVariants, type ColorPickerVariants } from "../recipes/color-picker";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
