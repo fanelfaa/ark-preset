@@ -1,0 +1,303 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add number-input -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/number-input.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const numberInputVariants = tv({
+  slots: {
+    root: "inline-flex flex-col gap-2",
+    control:
+      "inline-flex items-center rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    input:
+      "flex h-8 w-20 flex-1 appearance-none text-start text-base md:text-sm font-medium px-2 focus-visible:outline-none",
+    incrementTrigger:
+      "flex items-center justify-center h-4 w-6 rounded-r-md text-sm hover:bg-accent not-disabled:cursor-pointer disabled:opacity-50",
+    decrementTrigger:
+      "flex items-center justify-center h-4 w-6 rounded-r-md text-sm hover:bg-accent not-disabled:cursor-pointer disabled:opacity-50",
+    triggerGroup: "flex flex-col items-center",
+    scrubber: "flex h-1 w-0 grow bg-transparent",
+    valueText: "text-base md:text-sm font-mono text-foreground",
+  },
+  variants: {
+    disabled: {
+      true: {
+        control: "opacity-50 pointer-events-none",
+        input: "opacity-50",
+        incrementTrigger: "opacity-50",
+        decrementTrigger: "opacity-50",
+      },
+    },
+    invalid: {
+      true: {
+        control: "border-destructive focus-within:ring-destructive",
+        input: "text-destructive",
+        incrementTrigger: "text-destructive",
+        decrementTrigger: "text-destructive",
+      },
+    },
+  },
+  defaultVariants: {
+    disabled: false,
+    invalid: false,
+  },
+});
+
+export type NumberInputVariants = VariantProps<typeof numberInputVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/number-input/number-input-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputControlProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputControlProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.Control>
+```
+
+`src/components/number-input/number-input-decrement-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputDecrementTriggerProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputDecrementTriggerProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.DecrementTrigger bind:ref class={styles.decrementTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.DecrementTrigger>
+```
+
+`src/components/number-input/number-input-increment-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputIncrementTriggerProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputIncrementTriggerProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.IncrementTrigger bind:ref class={styles.incrementTrigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.IncrementTrigger>
+```
+
+`src/components/number-input/number-input-input.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputInputProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputInputProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.Input bind:ref class={styles.input({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.Input>
+```
+
+`src/components/number-input/number-input-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputLabelProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputLabelProps = $props();
+</script>
+
+<NumberInput.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.Label>
+```
+
+`src/components/number-input/number-input-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputRootProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), value = $bindable(), class: className, children, ...rest }: NumberInputRootProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.Root bind:ref bind:value class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.Root>
+```
+
+`src/components/number-input/number-input-scrubber.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputScrubberProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputScrubberProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.Scrubber bind:ref class={styles.scrubber({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</NumberInput.Scrubber>
+```
+
+`src/components/number-input/number-input-trigger-group.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { HTMLProps } from "@ark-ui/svelte";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { class: className, children, ...rest }: HTMLProps<"div"> = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<div class={styles.triggerGroup({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</div>
+```
+
+`src/components/number-input/number-input-value-text.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { NumberInput, type NumberInputValueTextProps } from "@ark-ui/svelte/number-input";
+  import type { ClassValue } from "tailwind-variants";
+  import { numberInputVariants } from "../recipes/number-input";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: NumberInputValueTextProps = $props();
+
+  const styles = numberInputVariants();
+</script>
+
+<NumberInput.ValueText bind:ref class={styles.valueText({ class: className as ClassValue })} {...rest} {children} />
+```
+
+`src/components/number-input/number-input.base.ts`:
+
+```ts
+import { NumberInput } from "@ark-ui/svelte/number-input";
+import NumberInputRoot from "./number-input-root.base.svelte";
+import NumberInputLabel from "./number-input-label.base.svelte";
+import NumberInputControl from "./number-input-control.base.svelte";
+import NumberInputInput from "./number-input-input.base.svelte";
+import NumberInputIncrementTrigger from "./number-input-increment-trigger.base.svelte";
+import NumberInputDecrementTrigger from "./number-input-decrement-trigger.base.svelte";
+import NumberInputScrubber from "./number-input-scrubber.base.svelte";
+import NumberInputValueText from "./number-input-value-text.base.svelte";
+import NumberInputTriggerGroup from "./number-input-trigger-group.base.svelte";
+
+export const NumberInputBase = {
+  Root: NumberInputRoot,
+  Label: NumberInputLabel,
+  Control: NumberInputControl,
+  Input: NumberInputInput,
+  IncrementTrigger: NumberInputIncrementTrigger,
+  DecrementTrigger: NumberInputDecrementTrigger,
+  Scrubber: NumberInputScrubber,
+  ValueText: NumberInputValueText,
+  RootProvider: NumberInput.RootProvider,
+  TriggerGroup: NumberInputTriggerGroup,
+};
+```
+
+`src/components/number-input/number-input.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { NumberInputRootProps } from "@ark-ui/svelte/number-input";
+  import { NumberInputBase } from "./number-input.base";
+
+  interface Props extends NumberInputRootProps {
+    label?: string;
+    error?: boolean;
+  }
+
+  let { ref = $bindable(null), value = $bindable(), label, error, children, ...rest }: Props = $props();
+</script>
+
+<NumberInputBase.Root bind:ref bind:value invalid={error} {...rest}>
+  {#if label}
+    <NumberInputBase.Label>{label}</NumberInputBase.Label>
+  {/if}
+  <NumberInputBase.Control>
+    <NumberInputBase.Input />
+    <NumberInputBase.TriggerGroup>
+      <NumberInputBase.IncrementTrigger>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </NumberInputBase.IncrementTrigger>
+      <NumberInputBase.DecrementTrigger>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </NumberInputBase.DecrementTrigger>
+    </NumberInputBase.TriggerGroup>
+  </NumberInputBase.Control>
+  <NumberInputBase.Scrubber>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="12" r="1" />
+      <circle cx="15" cy="12" r="1" />
+      <circle cx="9" cy="5" r="1" />
+      <circle cx="15" cy="5" r="1" />
+      <circle cx="9" cy="19" r="1" />
+      <circle cx="15" cy="19" r="1" />
+    </svg>
+  </NumberInputBase.Scrubber>
+</NumberInputBase.Root>
+```
+
+`src/components/number-input/index.ts`:
+
+```ts
+export { default as NumberInput } from "./number-input.svelte";
+export { NumberInputBase } from "./number-input.base";
+export { numberInputVariants, type NumberInputVariants } from "../recipes/number-input";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
