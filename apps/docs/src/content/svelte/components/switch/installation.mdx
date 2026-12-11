@@ -1,0 +1,203 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add switch -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/switch.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const switchVariants = tv({
+  slots: {
+    root: "inline-flex items-center gap-2 data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+    control:
+      "inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
+    thumb:
+      "pointer-events-none block size-4 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0",
+  },
+});
+
+export type SwitchVariants = VariantProps<typeof switchVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/switch/switch-control.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Switch, type SwitchControlProps } from "@ark-ui/svelte/switch";
+  import type { ClassValue } from "tailwind-variants";
+  import { switchVariants } from "../recipes/switch";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SwitchControlProps = $props();
+
+  const styles = switchVariants();
+</script>
+
+<Switch.Control bind:ref class={styles.control({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Switch.Control>
+```
+
+`src/components/switch/switch-control.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Switch } from "@ark-ui/svelte/switch";
+  import SwitchControl from "./switch-control.base.svelte";
+  import SwitchThumb from "./switch-thumb.base.svelte";
+</script>
+
+<SwitchControl>
+  <SwitchThumb />
+</SwitchControl>
+<Switch.HiddenInput />
+```
+
+`src/components/switch/switch-label.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Switch, type SwitchLabelProps } from "@ark-ui/svelte/switch";
+  import type { ClassValue } from "tailwind-variants";
+  import { labelVariants } from "../recipes/switch";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SwitchLabelProps = $props();
+</script>
+
+<Switch.Label bind:ref class={labelVariants({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Switch.Label>
+```
+
+`src/components/switch/switch-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Switch, type SwitchRootProviderProps } from "@ark-ui/svelte/switch";
+  import type { ClassValue } from "tailwind-variants";
+  import { switchVariants } from "../recipes/switch";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SwitchRootProviderProps = $props();
+
+  const styles = switchVariants();
+</script>
+
+<Switch.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Switch.RootProvider>
+```
+
+`src/components/switch/switch-root-provider.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SwitchRootProviderProps } from "@ark-ui/svelte/switch";
+  import SwitchRootProvider from "./switch-root-provider.base.svelte";
+  import SwitchControl from "./switch-control.svelte";
+
+  let { ref = $bindable(null), children, ...rest }: SwitchRootProviderProps = $props();
+</script>
+
+<SwitchRootProvider bind:ref {...rest}>
+  <SwitchControl />
+  {@render children?.()}
+</SwitchRootProvider>
+```
+
+`src/components/switch/switch-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Switch, type SwitchRootProps } from "@ark-ui/svelte/switch";
+  import type { ClassValue } from "tailwind-variants";
+  import { switchVariants } from "../recipes/switch";
+
+  let { ref = $bindable(null), checked = $bindable(), class: className, children, ...rest }: SwitchRootProps = $props();
+
+  const styles = switchVariants();
+</script>
+
+<Switch.Root bind:ref bind:checked class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Switch.Root>
+```
+
+`src/components/switch/switch-thumb.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Switch, type SwitchThumbProps } from "@ark-ui/svelte/switch";
+  import type { ClassValue } from "tailwind-variants";
+  import { switchVariants } from "../recipes/switch";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: SwitchThumbProps = $props();
+
+  const styles = switchVariants();
+</script>
+
+<Switch.Thumb bind:ref class={styles.thumb({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Switch.Thumb>
+```
+
+`src/components/switch/switch.base.ts`:
+
+```ts
+import { Switch } from "@ark-ui/svelte/switch";
+import SwitchRoot from "./switch-root.base.svelte";
+import SwitchRootProvider from "./switch-root-provider.base.svelte";
+import SwitchControl from "./switch-control.base.svelte";
+import SwitchThumb from "./switch-thumb.base.svelte";
+import SwitchLabel from "./switch-label.base.svelte";
+
+export const SwitchBase = {
+  Root: SwitchRoot,
+  RootProvider: SwitchRootProvider,
+  Control: SwitchControl,
+  Thumb: SwitchThumb,
+  Label: SwitchLabel,
+  HiddenInput: Switch.HiddenInput,
+};
+```
+
+`src/components/switch/switch.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { SwitchRootProps } from "@ark-ui/svelte/switch";
+  import SwitchRoot from "./switch-root.base.svelte";
+  import SwitchControl from "./switch-control.svelte";
+
+  let { ref = $bindable(null), checked = $bindable(), children, ...rest }: SwitchRootProps = $props();
+</script>
+
+<SwitchRoot bind:ref bind:checked {...rest}>
+  <SwitchControl />
+  {@render children?.()}
+</SwitchRoot>
+```
+
+`src/components/switch/index.ts`:
+
+```ts
+import { SwitchBase } from "./switch.base";
+
+const SwitchLabel = SwitchBase.Label;
+
+export { default as Switch } from "./switch.svelte";
+export { default as SwitchRootProvider } from "./switch-root-provider.svelte";
+export { SwitchLabel, SwitchBase };
+export { switchVariants, type SwitchVariants } from "../recipes/switch";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
