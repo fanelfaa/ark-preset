@@ -1,0 +1,207 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add tooltip -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/tooltip.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const tooltipVariants = tv({
+  slots: {
+    root: "inline-flex",
+    trigger:
+      "inline-flex items-center justify-center gap-2 rounded-md border border-input bg-transparent px-4 py-2 text-sm font-medium text-foreground ring-offset-background transition-colors hover:bg-accent max-sm:select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    positioner: "z-50",
+    content:
+      "z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-xs text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+    arrow: "",
+    arrowTip: "h-2 w-2 border-t border-l border-border bg-popover",
+  },
+});
+
+export type TooltipVariants = VariantProps<typeof tooltipVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/tooltip/tooltip-arrow-tip.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tooltip, type TooltipArrowTipProps } from "@ark-ui/svelte/tooltip";
+  import type { ClassValue } from "tailwind-variants";
+  import { tooltipVariants } from "../recipes/tooltip";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TooltipArrowTipProps = $props();
+
+  const styles = tooltipVariants();
+</script>
+
+<Tooltip.ArrowTip bind:ref class={styles.arrowTip({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tooltip.ArrowTip>
+```
+
+`src/components/tooltip/tooltip-arrow.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tooltip, type TooltipArrowProps } from "@ark-ui/svelte/tooltip";
+  import type { ClassValue } from "tailwind-variants";
+  import { tooltipVariants } from "../recipes/tooltip";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TooltipArrowProps = $props();
+
+  const styles = tooltipVariants();
+</script>
+
+<Tooltip.Arrow bind:ref class={styles.arrow({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tooltip.Arrow>
+```
+
+`src/components/tooltip/tooltip-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tooltip, type TooltipContentProps } from "@ark-ui/svelte/tooltip";
+  import type { ClassValue } from "tailwind-variants";
+  import { tooltipVariants } from "../recipes/tooltip";
+
+  let {
+    ref = $bindable(null),
+    class: className,
+    style,
+    children,
+    ...rest
+  }: TooltipContentProps = $props();
+
+  const styles = tooltipVariants();
+</script>
+
+<Tooltip.Content
+  bind:ref
+  class={styles.content({ class: className as ClassValue })}
+  style={`--arrow-size: 10px;${style ? ` ${style}` : ""}`}
+  {...rest}
+>
+  {@render children?.()}
+</Tooltip.Content>
+```
+
+`src/components/tooltip/tooltip-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { TooltipContentProps } from "@ark-ui/svelte/tooltip";
+  import { TooltipBase } from "./tooltip.base";
+
+  interface Props extends TooltipContentProps {
+    /** When true, renders an arrow pointing to the trigger element */
+    useArrow?: boolean;
+  }
+
+  let { ref = $bindable(null), useArrow = false, children, ...rest }: Props = $props();
+</script>
+
+<TooltipBase.Positioner>
+  <TooltipBase.Content bind:ref {...rest}>
+    {#if useArrow}
+      <TooltipBase.Arrow>
+        <TooltipBase.ArrowTip />
+      </TooltipBase.Arrow>
+    {/if}
+    {@render children?.()}
+  </TooltipBase.Content>
+</TooltipBase.Positioner>
+```
+
+`src/components/tooltip/tooltip-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tooltip, type TooltipPositionerProps } from "@ark-ui/svelte/tooltip";
+  import type { ClassValue } from "tailwind-variants";
+  import { tooltipVariants } from "../recipes/tooltip";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: TooltipPositionerProps = $props();
+
+  const styles = tooltipVariants();
+</script>
+
+<Tooltip.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Tooltip.Positioner>
+```
+
+`src/components/tooltip/tooltip-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Tooltip, type TooltipTriggerProps } from "@ark-ui/svelte/tooltip";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/tooltip";
+
+  interface Props extends TooltipTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Tooltip.Trigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Tooltip.Trigger>
+```
+
+`src/components/tooltip/tooltip.base.ts`:
+
+```ts
+import { Tooltip } from "@ark-ui/svelte/tooltip";
+import TooltipTrigger from "./tooltip-trigger.base.svelte";
+import TooltipPositioner from "./tooltip-positioner.base.svelte";
+import TooltipContent from "./tooltip-content.base.svelte";
+import TooltipArrow from "./tooltip-arrow.base.svelte";
+import TooltipArrowTip from "./tooltip-arrow-tip.base.svelte";
+
+export const TooltipBase = {
+  Root: Tooltip.Root,
+  RootProvider: Tooltip.RootProvider,
+  Trigger: TooltipTrigger,
+  Positioner: TooltipPositioner,
+  Content: TooltipContent,
+  Arrow: TooltipArrow,
+  ArrowTip: TooltipArrowTip,
+};
+```
+
+`src/components/tooltip/index.ts`:
+
+```ts
+import { TooltipBase } from "./tooltip.base";
+
+const Tooltip = TooltipBase.Root;
+const TooltipTrigger = TooltipBase.Trigger;
+
+export { default as TooltipContent } from "./tooltip-content.svelte";
+export { Tooltip, TooltipTrigger, TooltipBase };
+export { tooltipVariants, type TooltipVariants } from "../recipes/tooltip";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/svelte/components/button).

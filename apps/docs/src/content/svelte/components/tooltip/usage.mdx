@@ -1,0 +1,51 @@
+
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import TooltipBasicDemo from "@svelte-demos/tooltip-demo/TooltipBasicDemo.svelte";
+import TooltipBasicDemoCode from "@svelte-demos/tooltip-demo/TooltipBasicDemo.svelte?code";
+import TooltipArrowDemo from "@svelte-demos/tooltip-demo/TooltipArrowDemo.svelte";
+import TooltipArrowDemoCode from "@svelte-demos/tooltip-demo/TooltipArrowDemo.svelte?code";
+import TooltipManualArrowDemo from "@svelte-demos/tooltip-demo/TooltipManualArrowDemo.svelte";
+import TooltipManualArrowDemoCode from "@svelte-demos/tooltip-demo/TooltipManualArrowDemo.svelte?code";
+import TooltipControlledDemo from "@svelte-demos/tooltip-demo/TooltipControlledDemo.svelte";
+import TooltipControlledDemoCode from "@svelte-demos/tooltip-demo/TooltipControlledDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={TooltipBasicDemoCode}>
+  <TooltipBasicDemo client:load />
+</ComponentPreview>
+
+### With Arrow
+
+Add an arrow pointing to the trigger element.
+
+<ComponentPreview lang="svelte" code={TooltipArrowDemoCode}>
+  <TooltipArrowDemo client:load />
+</ComponentPreview>
+
+### Controlled Open State
+
+Use `bind:open` to control the tooltip visibility externally:
+
+<ComponentPreview lang="svelte" code={TooltipControlledDemoCode}>
+  <TooltipControlledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite `Tooltip` doesn't provide enough control, import the raw primitive parts via `TooltipBase`:
+
+```ts
+import { TooltipBase } from "@ark-preset/svelte";
+```
+
+### Manual Arrow Composition
+
+For custom arrow styling or positioning, compose the parts manually using `TooltipBase`:
+
+<ComponentPreview lang="svelte" code={TooltipManualArrowDemoCode}>
+  <TooltipManualArrowDemo client:load />
+</ComponentPreview>
