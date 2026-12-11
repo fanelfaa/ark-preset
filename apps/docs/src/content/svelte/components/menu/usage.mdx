@@ -1,0 +1,36 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import MenuBasicDemo from "@svelte-demos/menu-demo/MenuBasicDemo.svelte";
+import MenuBasicDemoCode from "@svelte-demos/menu-demo/MenuBasicDemo.svelte?code";
+import MenuNestedDemo from "@svelte-demos/menu-demo/MenuNestedDemo.svelte";
+import MenuNestedDemoCode from "@svelte-demos/menu-demo/MenuNestedDemo.svelte?code";
+import MenuSeparatorDemo from "@svelte-demos/menu-demo/MenuSeparatorDemo.svelte";
+import MenuSeparatorDemoCode from "@svelte-demos/menu-demo/MenuSeparatorDemo.svelte?code";
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--accent`, `--border`, `--popover`, etc.) or override the utility classes to match your design system.
+
+## Usage
+
+
+### Basic Usage
+
+A basic dropdown menu with actionable items.
+
+<ComponentPreview lang="svelte" code={MenuBasicDemoCode}>
+  <MenuBasicDemo client:load />
+</ComponentPreview>
+
+### Nested Submenus
+
+Nest menus within submenus using `NestedMenuContent` and `MenuTriggerItem`.
+
+<ComponentPreview lang="svelte" code={MenuNestedDemoCode}>
+  <MenuNestedDemo client:load />
+</ComponentPreview>
+
+### With Separator
+
+Use `MenuSeparator` to group related items within the menu.
+
+<ComponentPreview lang="svelte" code={MenuSeparatorDemoCode}>
+  <MenuSeparatorDemo client:load />
+</ComponentPreview>
