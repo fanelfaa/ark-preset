@@ -1,0 +1,76 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import DatePickerBasicDemo from '@svelte-demos/date-picker-demo/DatePickerBasicDemo.svelte';
+import DatePickerBasicDemoCode from '@svelte-demos/date-picker-demo/DatePickerBasicDemo.svelte?code';
+import DatePickerRangeDemo from '@svelte-demos/date-picker-demo/DatePickerRangeDemo.svelte';
+import DatePickerRangeDemoCode from '@svelte-demos/date-picker-demo/DatePickerRangeDemo.svelte?code';
+import DatePickerMultipleDemo from '@svelte-demos/date-picker-demo/DatePickerMultipleDemo.svelte';
+import DatePickerMultipleDemoCode from '@svelte-demos/date-picker-demo/DatePickerMultipleDemo.svelte?code';
+import DatePickerControlledDemo from '@svelte-demos/date-picker-demo/DatePickerControlledDemo.svelte';
+import DatePickerControlledDemoCode from '@svelte-demos/date-picker-demo/DatePickerControlledDemo.svelte?code';
+import DatePickerClearableDemo from '@svelte-demos/date-picker-demo/DatePickerClearableDemo.svelte';
+import DatePickerClearableDemoCode from '@svelte-demos/date-picker-demo/DatePickerClearableDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={DatePickerBasicDemoCode}>
+  <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+### Clearable
+
+The clear button is off by default. Pass `clearable` to `DatePicker` to enable it. It works in single, range and multiple modes.
+
+<ComponentPreview lang="svelte" code={DatePickerClearableDemoCode}>
+  <DatePickerClearableDemo client:load />
+</ComponentPreview>
+
+### Selection Modes
+
+The date picker supports three selection modes via the `selectionMode` prop:
+
+#### Single (default)
+
+Select one date at a time. This is the default mode.
+
+<ComponentPreview lang="svelte" code={DatePickerBasicDemoCode}>
+  <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+#### Range
+
+Select a start and end date. The control renders two inputs — one for each end of the range.
+
+<ComponentPreview lang="svelte" code={DatePickerRangeDemoCode}>
+  <DatePickerRangeDemo client:load />
+</ComponentPreview>
+
+#### Multiple
+
+Select multiple individual dates. The control renders selected dates as removable chips.
+
+<ComponentPreview lang="svelte" code={DatePickerMultipleDemoCode}>
+  <DatePickerMultipleDemo client:load />
+</ComponentPreview>
+
+Use `maxSelectedDates` to limit the number of selections in multiple mode:
+
+```svelte
+<DatePicker
+  selectionMode="multiple"
+  maxSelectedDates={3}
+  label="Up to 3 dates"
+/>
+```
+
+> **Note:** `closeOnSelect` is automatically ignored when `selectionMode` is `"multiple"` (Ark UI behavior).
+
+### Controlled
+
+Control the selected date programmatically using `bind:value`.
+
+<ComponentPreview lang="svelte" code={DatePickerControlledDemoCode}>
+  <DatePickerControlledDemo client:load />
+</ComponentPreview>

@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { DatePicker, type DatePickerTableRowProps } from "@ark-ui/svelte/date-picker";
+  import type { ClassValue } from "tailwind-variants";
+  import { datePickerVariants } from "@ark-preset/core";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DatePickerTableRowProps = $props();
+
+  const styles = datePickerVariants();
+</script>
+
+<DatePicker.TableRow bind:ref class={styles.tableRow({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</DatePicker.TableRow>
