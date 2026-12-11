@@ -50,6 +50,7 @@ export default defineConfig({
         "@ark-ui/react",
         "vue",
         "@ark-ui/vue",
+        "@tanstack/vue-form",
       ],
     },
   },

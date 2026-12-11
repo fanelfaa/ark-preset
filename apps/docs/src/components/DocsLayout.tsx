@@ -69,9 +69,7 @@ export const DocsLayout: Component<DocsLayoutProps> = (props) => {
       return;
     }
     if (/^\/(?:solid|react|vue|svelte)\/integrations\/form\/?$/.test(window.location.pathname)) {
-      // The TanStack Form integration page does not exist for Vue.
-      window.location.href =
-        next === "vue" ? `/${next}/components/button` : `/${next}/integrations/form`;
+      window.location.href = `/${next}/integrations/form`;
       return;
     }
     const slug = window.location.pathname.match(
@@ -204,9 +202,6 @@ export function SidebarNav(props: {
 }) {
   const allowedSet = () => (props.availableComponents ? new Set(props.availableComponents) : null);
 
-  // The TanStack Form integration page does not exist for Vue.
-  const hasFormIntegration = () => props.currentFramework !== "vue";
-
   const filteredNav = () => {
     const allowed = allowedSet();
     if (!allowed) return sidebarNav;
@@ -214,7 +209,6 @@ export function SidebarNav(props: {
       .map((cat) => ({
         ...cat,
         links: cat.links.filter((link) => {
-          if (link.href.startsWith("/docs/integrations/")) return hasFormIntegration();
           if (!link.href.startsWith("/docs/components/")) return true;
           const slug = link.href.split("/").pop() ?? "";
           return allowed.has(slug);
