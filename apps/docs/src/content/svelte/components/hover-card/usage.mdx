@@ -1,0 +1,72 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import HoverCardBasicDemo from "@svelte-demos/hover-card-demo/HoverCardBasicDemo.svelte";
+import HoverCardBasicDemoCode from "@svelte-demos/hover-card-demo/HoverCardBasicDemo.svelte?code";
+import HoverCardControlledDemo from "@svelte-demos/hover-card-demo/HoverCardControlledDemo.svelte";
+import HoverCardControlledDemoCode from "@svelte-demos/hover-card-demo/HoverCardControlledDemo.svelte?code";
+import HoverCardDelayDemo from "@svelte-demos/hover-card-demo/HoverCardDelayDemo.svelte";
+import HoverCardDelayDemoCode from "@svelte-demos/hover-card-demo/HoverCardDelayDemo.svelte?code";
+import HoverCardPositioningDemo from "@svelte-demos/hover-card-demo/HoverCardPositioningDemo.svelte";
+import HoverCardPositioningDemoCode from "@svelte-demos/hover-card-demo/HoverCardPositioningDemo.svelte?code";
+import HoverCardRootProviderDemo from "@svelte-demos/hover-card-demo/HoverCardRootProviderDemo.svelte";
+import HoverCardRootProviderDemoCode from "@svelte-demos/hover-card-demo/HoverCardRootProviderDemo.svelte?code";
+import HoverCardArrowDemo from "@svelte-demos/hover-card-demo/HoverCardArrowDemo.svelte";
+import HoverCardArrowDemoCode from "@svelte-demos/hover-card-demo/HoverCardArrowDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+A basic hover card that displays preview content on hover.
+
+<ComponentPreview lang="svelte" code={HoverCardBasicDemoCode}>
+  <HoverCardBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Open State
+
+Use `bind:open` to control the hover card visibility externally.
+
+<ComponentPreview lang="svelte" code={HoverCardControlledDemoCode}>
+  <HoverCardControlledDemo client:load />
+</ComponentPreview>
+
+### Custom Delay
+
+Adjust the hover open and close delays using `openDelay` and `closeDelay`.
+
+<ComponentPreview lang="svelte" code={HoverCardDelayDemoCode}>
+  <HoverCardDelayDemo client:load />
+</ComponentPreview>
+
+### Custom Positioning
+
+Position the hover card at different sides using the `positioning` prop.
+
+<ComponentPreview lang="svelte" code={HoverCardPositioningDemoCode}>
+  <HoverCardPositioningDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite `HoverCard` does not provide enough control, import the raw primitive parts via `HoverCardBase`:
+
+```ts
+import { HoverCardBase } from "@ark-preset/svelte";
+```
+
+### Root Provider
+
+For machine-controlled usage with `useHoverCard` and `HoverCardBase.RootProvider`.
+
+<ComponentPreview lang="svelte" code={HoverCardRootProviderDemoCode}>
+  <HoverCardRootProviderDemo client:load />
+</ComponentPreview>
+
+### Custom Arrow
+
+For custom arrow styling or positioning, compose the parts manually using `HoverCardBase`.
+
+<ComponentPreview lang="svelte" code={HoverCardArrowDemoCode}>
+  <HoverCardArrowDemo client:load />
+</ComponentPreview>
