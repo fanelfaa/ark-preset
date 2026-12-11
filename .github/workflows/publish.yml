@@ -35,6 +35,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Dependents type-check against core's dist, so build it even when
+      # core@<version> is already on npm and its publish step is skipped.
+      - name: Build @ark-preset/core
+        run: pnpm --filter @ark-preset/core build
+
       # ── Publish ────────────────────────────────────────────────
       #
       # Build is handled by prepublishOnly in each package.json.
