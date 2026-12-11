@@ -1,0 +1,187 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add collapsible -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/collapsible.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const collapsibleVariants = tv({
+  slots: {
+    root: "w-full",
+    trigger:
+      "flex items-center justify-between gap-3 w-full p-2.5 text-sm font-medium border border-neutral-200 rounded-lg bg-transparent cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed",
+    content:
+      "overflow-hidden data-[state=open]:animate-accordion-expand data-[state=closed]:animate-accordion-collapse duration-500",
+    indicator: "size-4 shrink-0 transition-transform duration-200 data-[state=open]:rotate-90",
+  },
+});
+
+export type CollapsibleVariants = VariantProps<typeof collapsibleVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/collapsible/collapsible-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Collapsible, type CollapsibleContentProps } from "@ark-ui/svelte/collapsible";
+  import type { ClassValue } from "tailwind-variants";
+  import { collapsibleVariants } from "../recipes/collapsible";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CollapsibleContentProps = $props();
+
+  const styles = collapsibleVariants();
+</script>
+
+<Collapsible.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Collapsible.Content>
+```
+
+`src/components/collapsible/collapsible-indicator.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Collapsible, type CollapsibleIndicatorProps } from "@ark-ui/svelte/collapsible";
+  import type { ClassValue } from "tailwind-variants";
+  import { collapsibleVariants } from "../recipes/collapsible";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CollapsibleIndicatorProps = $props();
+
+  const styles = collapsibleVariants();
+</script>
+
+<Collapsible.Indicator bind:ref class={styles.indicator({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Collapsible.Indicator>
+```
+
+`src/components/collapsible/collapsible-indicator.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { CollapsibleIndicatorProps } from "@ark-ui/svelte/collapsible";
+  import { CollapsibleBase } from "./collapsible.base";
+
+  let { ref = $bindable(null), children, ...rest }: CollapsibleIndicatorProps = $props();
+</script>
+
+<CollapsibleBase.Indicator bind:ref {...rest}>
+  {#if children}
+    {@render children()}
+  {:else}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  {/if}
+</CollapsibleBase.Indicator>
+```
+
+`src/components/collapsible/collapsible-root-provider.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Collapsible, type CollapsibleRootProviderProps } from "@ark-ui/svelte/collapsible";
+  import type { ClassValue } from "tailwind-variants";
+  import { collapsibleVariants } from "../recipes/collapsible";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CollapsibleRootProviderProps = $props();
+
+  const styles = collapsibleVariants();
+</script>
+
+<Collapsible.RootProvider bind:ref class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Collapsible.RootProvider>
+```
+
+`src/components/collapsible/collapsible-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Collapsible, type CollapsibleRootProps } from "@ark-ui/svelte/collapsible";
+  import type { ClassValue } from "tailwind-variants";
+  import { collapsibleVariants } from "../recipes/collapsible";
+
+  let { ref = $bindable(null), open = $bindable(), class: className, children, ...rest }: CollapsibleRootProps = $props();
+
+  const styles = collapsibleVariants();
+</script>
+
+<Collapsible.Root bind:ref bind:open class={styles.root({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Collapsible.Root>
+```
+
+`src/components/collapsible/collapsible-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Collapsible, type CollapsibleTriggerProps } from "@ark-ui/svelte/collapsible";
+  import type { ClassValue } from "tailwind-variants";
+  import { collapsibleVariants } from "../recipes/collapsible";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: CollapsibleTriggerProps = $props();
+
+  const styles = collapsibleVariants();
+</script>
+
+<Collapsible.Trigger bind:ref class={styles.trigger({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Collapsible.Trigger>
+```
+
+`src/components/collapsible/collapsible.base.ts`:
+
+```ts
+import CollapsibleRoot from "./collapsible-root.base.svelte";
+import CollapsibleRootProvider from "./collapsible-root-provider.base.svelte";
+import CollapsibleTrigger from "./collapsible-trigger.base.svelte";
+import CollapsibleContent from "./collapsible-content.base.svelte";
+import CollapsibleIndicator from "./collapsible-indicator.base.svelte";
+
+export const CollapsibleBase = {
+  Root: CollapsibleRoot,
+  RootProvider: CollapsibleRootProvider,
+  Trigger: CollapsibleTrigger,
+  Content: CollapsibleContent,
+  Indicator: CollapsibleIndicator,
+};
+```
+
+`src/components/collapsible/index.ts`:
+
+```ts
+import { CollapsibleBase } from "./collapsible.base";
+
+const Collapsible = CollapsibleBase.Root;
+const CollapsibleTrigger = CollapsibleBase.Trigger;
+const CollapsibleContent = CollapsibleBase.Content;
+
+export { default as CollapsibleIndicator } from "./collapsible-indicator.svelte";
+export { Collapsible, CollapsibleTrigger, CollapsibleContent, CollapsibleBase };
+export { collapsibleVariants, type CollapsibleVariants } from "../recipes/collapsible";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
