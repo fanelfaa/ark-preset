@@ -1,0 +1,40 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import ToastBasicDemo from "@svelte-demos/toast-demo/ToastBasicDemo.svelte";
+import ToastBasicDemoCode from "@svelte-demos/toast-demo/ToastBasicDemo.svelte?code";
+import ToastActionDemo from "@svelte-demos/toast-demo/ToastActionDemo.svelte";
+import ToastActionDemoCode from "@svelte-demos/toast-demo/ToastActionDemo.svelte?code";
+import ToastVariantsDemo from "@svelte-demos/toast-demo/ToastVariantsDemo.svelte";
+import ToastVariantsDemoCode from "@svelte-demos/toast-demo/ToastVariantsDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={ToastBasicDemoCode}>
+  <ToastBasicDemo client:load />
+</ComponentPreview>
+
+### With Action
+
+Add an action button to the toast using the <code>action</code> property.
+
+<ComponentPreview lang="svelte" code={ToastActionDemoCode}>
+  <ToastActionDemo client:load />
+</ComponentPreview>
+
+### Variants
+
+Use the `type` property to change the visual style.
+
+<ComponentPreview lang="svelte" code={ToastVariantsDemoCode}>
+  <ToastVariantsDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `ToastBase`:
+
+```ts
+import { ToastBase } from "@ark-preset/svelte";
+```
