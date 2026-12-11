@@ -1,0 +1,72 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AccordionBasicDemo from "@svelte-demos/accordion-demo/AccordionBasicDemo.svelte";
+import AccordionBasicDemoCode from "@svelte-demos/accordion-demo/AccordionBasicDemo.svelte?code";
+import AccordionMultipleItemsDemo from "@svelte-demos/accordion-demo/AccordionMultipleItemsDemo.svelte";
+import AccordionMultipleItemsDemoCode from "@svelte-demos/accordion-demo/AccordionMultipleItemsDemo.svelte?code";
+import AccordionMultipleDemo from "@svelte-demos/accordion-demo/AccordionMultipleDemo.svelte";
+import AccordionMultipleDemoCode from "@svelte-demos/accordion-demo/AccordionMultipleDemo.svelte?code";
+import AccordionControlledDemo from "@svelte-demos/accordion-demo/AccordionControlledDemo.svelte";
+import AccordionControlledDemoCode from "@svelte-demos/accordion-demo/AccordionControlledDemo.svelte?code";
+import AccordionRootProviderDemo from "@svelte-demos/accordion-demo/AccordionRootProviderDemo.svelte";
+import AccordionRootProviderDemoCode from "@svelte-demos/accordion-demo/AccordionRootProviderDemo.svelte?code";
+import AccordionDisabledDemo from "@svelte-demos/accordion-demo/AccordionDisabledDemo.svelte";
+import AccordionDisabledDemoCode from "@svelte-demos/accordion-demo/AccordionDisabledDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={AccordionBasicDemoCode}>
+  <AccordionBasicDemo client:load />
+</ComponentPreview>
+
+### Multiple Items
+
+An accordion with multiple collapsible items.
+
+<ComponentPreview lang="svelte" code={AccordionMultipleItemsDemoCode}>
+  <AccordionMultipleItemsDemo client:load />
+</ComponentPreview>
+
+### Multiple
+
+Use the `multiple` prop to allow more than one item to be expanded at the same time.
+
+<ComponentPreview lang="svelte" code={AccordionMultipleDemoCode}>
+  <AccordionMultipleDemo client:load />
+</ComponentPreview>
+
+### Controlled
+
+Control the expanded state programmatically using `bind:value`.
+
+<ComponentPreview lang="svelte" code={AccordionControlledDemoCode}>
+  <AccordionControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Disable individual items or the entire accordion.
+
+<ComponentPreview lang="svelte" code={AccordionDisabledDemoCode}>
+  <AccordionDisabledDemo client:load />
+</ComponentPreview>
+
+To disable all items at once, pass `disabled` to the `{"<Accordion>"}` root.
+
+## Advanced Usage
+
+### Root Provider
+
+Use `AccordionRootProvider` when you need to access the accordion state outside of the accordion tree. This pattern uses the `useAccordion` function from Ark UI (it returns a getter, so call `accordion()` to read the state) to create a shared context that both the accordion and external elements can reference.
+
+<ComponentPreview lang="svelte" code={AccordionRootProviderDemoCode}>
+  <AccordionRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`Accordion` (Root)** — manages its own state internally. Use for simple, self-contained accordions.
+- **`AccordionRootProvider`** — accepts a pre-created accordion context via `useAccordion`. Use when you need to read or control the accordion state from outside the component tree.
+
