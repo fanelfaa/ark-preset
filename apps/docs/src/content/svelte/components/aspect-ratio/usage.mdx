@@ -1,0 +1,22 @@
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AspectRatioBasicDemo from "@svelte-demos/aspect-ratio-demo/AspectRatioBasicDemo.svelte";
+import AspectRatioBasicDemoCode from "@svelte-demos/aspect-ratio-demo/AspectRatioBasicDemo.svelte?code";
+import AspectRatioSquareDemo from "@svelte-demos/aspect-ratio-demo/AspectRatioSquareDemo.svelte";
+import AspectRatioSquareDemoCode from "@svelte-demos/aspect-ratio-demo/AspectRatioSquareDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={AspectRatioBasicDemoCode}>
+  <AspectRatioBasicDemo client:load />
+</ComponentPreview>
+
+### Square
+
+Use a 1:1 aspect ratio to display square content.
+
+<ComponentPreview lang="svelte" code={AspectRatioSquareDemoCode}>
+  <AspectRatioSquareDemo client:load />
+</ComponentPreview>
