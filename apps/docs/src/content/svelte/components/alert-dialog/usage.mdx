@@ -1,0 +1,31 @@
+
+import ComponentPreview from "../../../../components/ComponentPreview.astro";
+import AlertDialogBasicDemo from "@svelte-demos/alert-dialog-demo/AlertDialogBasicDemo.svelte";
+import AlertDialogBasicDemoCode from "@svelte-demos/alert-dialog-demo/AlertDialogBasicDemo.svelte?code";
+import AlertDialogDeleteDemo from "@svelte-demos/alert-dialog-demo/AlertDialogDeleteDemo.svelte";
+import AlertDialogDeleteDemoCode from "@svelte-demos/alert-dialog-demo/AlertDialogDeleteDemo.svelte?code";
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={AlertDialogBasicDemoCode}>
+  <AlertDialogBasicDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+### Root Provider
+
+Use `AlertDialogBase.RootProvider` when you need to control the dialog state from outside its component tree. This pattern uses the `useDialog` composable from Ark UI and is useful for utility dialogs like delete confirmations that can be triggered from any element.
+
+<ComponentPreview lang="svelte" code={AlertDialogDeleteDemoCode}>
+  <AlertDialogDeleteDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`AlertDialog`** — manages its own state internally. Use for simple, self-contained usage.
+- **`AlertDialogBase.RootProvider`** — accepts a pre-created context via `useDialog`. Use when you need to read or control the dialog state from outside the component tree. Ideal for reusable utility dialogs.
+

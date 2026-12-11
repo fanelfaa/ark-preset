@@ -1,0 +1,345 @@
+## Installation
+
+### CLI
+
+Run the following command to add the component to your project:
+
+```bash
+npx @ark-preset/cli@latest add alert-dialog -f svelte
+```
+
+### Manual
+
+Create the recipe file at `src/components/recipes/alert-dialog.ts`:
+
+```ts
+import { tv, type VariantProps } from "tailwind-variants";
+
+export const alertDialogVariants = tv({
+  slots: {
+    backdrop:
+      "fixed inset-0 z-50 bg-background/10 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    positioner: "fixed inset-0 z-50 flex items-center justify-center",
+    content:
+      "relative z-50 grid w-full max-w-lg gap-4 border border-border bg-background p-4 shadow-lg rounded-2xl mx-2 sm:mx-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=open]:duration-300 data-[state=closed]:duration-200",
+    header: "flex flex-col space-y-1.5 text-center sm:text-left",
+    footer:
+      "flex flex-col-reverse sm:flex-row sm:justify-end gap-2 bg-muted/50 p-4 -mx-4 -mb-4 rounded-b-2xl border-t border-border",
+    title: "text-lg font-semibold tracking-tight",
+    description: "text-sm text-muted-foreground",
+    closeTrigger:
+      "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 p-1",
+  },
+});
+
+export type AlertDialogVariants = VariantProps<typeof alertDialogVariants>;
+```
+
+Create the component directory and files.
+
+`src/components/alert-dialog/alert-dialog-action.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { ClassValue } from "tailwind-variants";
+  import { Ark } from "@ark-ui/svelte/factory";
+  import type { HTMLProps, PolymorphicProps } from "@ark-ui/svelte";
+  import { buttonVariants, type ButtonVariants } from "../recipes/alert-dialog";
+
+  interface Props extends HTMLProps<"button">, PolymorphicProps<"button"> {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Ark
+  as="button"
+  type="button"
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Ark>
+```
+
+`src/components/alert-dialog/alert-dialog-backdrop.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogBackdropProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogBackdropProps = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<Dialog.Backdrop bind:ref class={styles.backdrop({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Backdrop>
+```
+
+`src/components/alert-dialog/alert-dialog-close-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogCloseTriggerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/alert-dialog";
+
+  interface Props extends DialogCloseTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Dialog.CloseTrigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Dialog.CloseTrigger>
+```
+
+`src/components/alert-dialog/alert-dialog-content.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogContentProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogContentProps = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<Dialog.Content bind:ref class={styles.content({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Content>
+```
+
+`src/components/alert-dialog/alert-dialog-content.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { DialogContentProps } from "@ark-ui/svelte/dialog";
+  import { Portal } from "@ark-ui/svelte/portal";
+  import { AlertDialogBase } from "./alert-dialog.base";
+
+  let { ref = $bindable(null), children, ...rest }: DialogContentProps = $props();
+</script>
+
+<Portal>
+  <AlertDialogBase.Backdrop />
+  <AlertDialogBase.Positioner>
+    <AlertDialogBase.Content bind:ref {...rest}>
+      {@render children?.()}
+    </AlertDialogBase.Content>
+  </AlertDialogBase.Positioner>
+</Portal>
+```
+
+`src/components/alert-dialog/alert-dialog-description.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogDescriptionProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogDescriptionProps = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<Dialog.Description bind:ref class={styles.description({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Description>
+```
+
+`src/components/alert-dialog/alert-dialog-footer.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { HTMLProps } from "@ark-ui/svelte";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { class: className, children, ...rest }: HTMLProps<"div"> = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<div class={styles.footer({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</div>
+```
+
+`src/components/alert-dialog/alert-dialog-header.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import type { HTMLProps } from "@ark-ui/svelte";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { class: className, children, ...rest }: HTMLProps<"div"> = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<div class={styles.header({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</div>
+```
+
+`src/components/alert-dialog/alert-dialog-positioner.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogPositionerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogPositionerProps = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<Dialog.Positioner bind:ref class={styles.positioner({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Positioner>
+```
+
+`src/components/alert-dialog/alert-dialog-root.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogRootProps } from "@ark-ui/svelte/dialog";
+
+  let { open = $bindable(), children, ...rest }: DialogRootProps = $props();
+</script>
+
+<Dialog.Root role="alertdialog" bind:open {...rest}>
+  {@render children?.()}
+</Dialog.Root>
+```
+
+`src/components/alert-dialog/alert-dialog-title.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogTitleProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { alertDialogVariants } from "../recipes/alert-dialog";
+
+  let { ref = $bindable(null), class: className, children, ...rest }: DialogTitleProps = $props();
+
+  const styles = alertDialogVariants();
+</script>
+
+<Dialog.Title bind:ref class={styles.title({ class: className as ClassValue })} {...rest}>
+  {@render children?.()}
+</Dialog.Title>
+```
+
+`src/components/alert-dialog/alert-dialog-trigger.base.svelte`:
+
+```svelte
+<script lang="ts">
+  import { Dialog, type DialogTriggerProps } from "@ark-ui/svelte/dialog";
+  import type { ClassValue } from "tailwind-variants";
+  import { buttonVariants, type ButtonVariants } from "../recipes/alert-dialog";
+
+  interface Props extends DialogTriggerProps {
+    variant?: ButtonVariants["variant"];
+    size?: ButtonVariants["size"];
+  }
+
+  let { ref = $bindable(null), variant, size, class: className, children, ...rest }: Props = $props();
+</script>
+
+<Dialog.Trigger
+  bind:ref
+  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  {...rest}
+>
+  {@render children?.()}
+</Dialog.Trigger>
+```
+
+`src/components/alert-dialog/alert-dialog.base.ts`:
+
+```ts
+import { Dialog } from "@ark-ui/svelte/dialog";
+import AlertDialogRoot from "./alert-dialog-root.base.svelte";
+import AlertDialogTrigger from "./alert-dialog-trigger.base.svelte";
+import AlertDialogBackdrop from "./alert-dialog-backdrop.base.svelte";
+import AlertDialogPositioner from "./alert-dialog-positioner.base.svelte";
+import AlertDialogContent from "./alert-dialog-content.base.svelte";
+import AlertDialogCloseTrigger from "./alert-dialog-close-trigger.base.svelte";
+import AlertDialogTitle from "./alert-dialog-title.base.svelte";
+import AlertDialogDescription from "./alert-dialog-description.base.svelte";
+import AlertDialogHeader from "./alert-dialog-header.base.svelte";
+import AlertDialogFooter from "./alert-dialog-footer.base.svelte";
+import AlertDialogAction from "./alert-dialog-action.base.svelte";
+
+export const AlertDialogBase = {
+  Root: AlertDialogRoot,
+  RootProvider: Dialog.RootProvider,
+  Trigger: AlertDialogTrigger,
+  Backdrop: AlertDialogBackdrop,
+  Positioner: AlertDialogPositioner,
+  Content: AlertDialogContent,
+  CloseTrigger: AlertDialogCloseTrigger,
+  UnstyledCloseTrigger: Dialog.CloseTrigger,
+  Title: AlertDialogTitle,
+  Description: AlertDialogDescription,
+  Header: AlertDialogHeader,
+  Footer: AlertDialogFooter,
+  Cancel: AlertDialogCloseTrigger,
+  Action: AlertDialogAction,
+};
+```
+
+`src/components/alert-dialog/index.ts`:
+
+```ts
+import { AlertDialogBase } from "./alert-dialog.base";
+
+const AlertDialog = AlertDialogBase.Root;
+const AlertDialogTrigger = AlertDialogBase.Trigger;
+const AlertDialogHeader = AlertDialogBase.Header;
+const AlertDialogTitle = AlertDialogBase.Title;
+const AlertDialogDescription = AlertDialogBase.Description;
+const AlertDialogFooter = AlertDialogBase.Footer;
+const AlertDialogCancel = AlertDialogBase.Cancel;
+const AlertDialogAction = AlertDialogBase.Action;
+const AlertDialogUnstyledCloseTrigger = AlertDialogBase.UnstyledCloseTrigger;
+
+export { default as AlertDialogContent } from "./alert-dialog-content.svelte";
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+  AlertDialogUnstyledCloseTrigger,
+  AlertDialogBase,
+};
+export { alertDialogVariants, type AlertDialogVariants } from "../recipes/alert-dialog";
+```
+
+> **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
+
+> **Dependencies:** This component imports shared recipes or sub-components from other packages. Make sure the following are also installed: [button](/svelte/components/button).
