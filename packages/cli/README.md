@@ -23,10 +23,10 @@ npx @ark-preset/cli add button -f vue
 
 ## Options
 
-| Option                   | Description                            | Default               |
-| ------------------------ | -------------------------------------- | --------------------- |
-| `-o, --output <path>`    | Output directory                       | `./src/components/ui` |
-| `-f, --framework <type>` | Framework: `solid` \| `react` \| `vue` | `solid`               |
+| Option                   | Description                                        | Default               |
+| ------------------------ | -------------------------------------------------- | --------------------- |
+| `-o, --output <path>`    | Output directory                                   | `./src/components/ui` |
+| `-f, --framework <type>` | Framework: `solid` \| `react` \| `vue` \| `svelte` | `solid`               |
 
 ## Output Structure
 

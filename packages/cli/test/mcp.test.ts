@@ -70,6 +70,7 @@ describe("MCP server multi-framework support", () => {
     ["solid", { "solid-js": "1" }, "button/index.tsx"],
     ["react", { react: "19" }, "button/index.tsx"],
     ["vue", { vue: "3" }, "button/button.vue"],
+    ["svelte", { svelte: "5" }, "button/button.svelte"],
   ])("auto-detects %s when framework is omitted", async (_fw, deps, file) => {
     await fs.writeJson(path.join(tmpDir, "package.json"), { dependencies: deps });
     const outDir = path.join(tmpDir, "src", "components", "ui");
@@ -81,7 +82,7 @@ describe("MCP server multi-framework support", () => {
     expect(await fs.pathExists(path.join(outDir, file))).toBe(true);
   });
 
-  it.each(["solid", "react", "vue"])(
+  it.each(["solid", "react", "vue", "svelte"])(
     "usage examples for %s contain no MDX leftovers",
     async (fw) => {
       const res = await client.callTool({
