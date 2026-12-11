@@ -1,0 +1,55 @@
+import ComponentPreview from '../../../../components/ComponentPreview.astro';
+import RadioGroupBasicDemo from '@svelte-demos/radio-group-demo/RadioGroupBasicDemo.svelte';
+import RadioGroupBasicDemoCode from '@svelte-demos/radio-group-demo/RadioGroupBasicDemo.svelte?code';
+import RadioGroupControlledDemo from '@svelte-demos/radio-group-demo/RadioGroupControlledDemo.svelte';
+import RadioGroupControlledDemoCode from '@svelte-demos/radio-group-demo/RadioGroupControlledDemo.svelte?code';
+import RadioGroupDisabledDemo from '@svelte-demos/radio-group-demo/RadioGroupDisabledDemo.svelte';
+import RadioGroupDisabledDemoCode from '@svelte-demos/radio-group-demo/RadioGroupDisabledDemo.svelte?code';
+import RadioGroupRootProviderDemo from '@svelte-demos/radio-group-demo/RadioGroupRootProviderDemo.svelte';
+import RadioGroupRootProviderDemoCode from '@svelte-demos/radio-group-demo/RadioGroupRootProviderDemo.svelte?code';
+
+## Usage
+
+
+### Basic Usage
+
+<ComponentPreview lang="svelte" code={RadioGroupBasicDemoCode}>
+  <RadioGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Controlled Value
+
+Use `bind:value` to control the selection state externally:
+
+<ComponentPreview lang="svelte" code={RadioGroupControlledDemoCode}>
+  <RadioGroupControlledDemo client:load />
+</ComponentPreview>
+
+### Disabled Item
+
+Individual items can be disabled using the `disabled` prop:
+
+<ComponentPreview lang="svelte" code={RadioGroupDisabledDemoCode}>
+  <RadioGroupDisabledDemo client:load />
+</ComponentPreview>
+
+## Advanced Usage
+
+When the composite component does not provide enough control, import the raw primitive parts via `RadioGroupBase`:
+
+```ts
+import { RadioGroupBase } from "~/components/ui";
+```
+
+### Root Provider
+
+Use `RadioGroupBase.RootProvider` when you need to access the radio group state outside of the component tree. This pattern uses the `useRadioGroup` function from Ark UI to create a shared context that both the radio group and external elements can reference.
+
+<ComponentPreview lang="svelte" code={RadioGroupRootProviderDemoCode}>
+  <RadioGroupRootProviderDemo client:load />
+</ComponentPreview>
+
+The key difference:
+
+- **`RadioGroup` (Root)** — manages its own state internally. Use for simple, self-contained radio groups.
+- **`RadioGroupBase.RootProvider`** — accepts a pre-created radio group context via `useRadioGroup`. Use when you need to read or control the radio group state from outside the component tree.
