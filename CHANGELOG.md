@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 (2026-12-13)
+
+### Chores
+
+- **packages**: Update homepage URL to the Cloudflare Pages docs site (`ark-preset.pages.dev`)
+- **docs**: Move docs hosting from Netlify to Cloudflare Pages
+
+---
+
 ## 0.3.0 (2026-12-11)
 
 ### Features
