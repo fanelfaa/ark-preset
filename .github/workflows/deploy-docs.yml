@@ -1,0 +1,13 @@
+name: Deploy docs
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Cloudflare Pages builds from its own settings; the hook only starts the build
+      - run: curl --fail-with-body -X POST "${{ secrets.CF_DEPLOY_HOOK }}"
