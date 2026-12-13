@@ -1,5 +1,5 @@
 {
   "name": "ark-preset",
   "compatibility_date": "2026-12-13",
-  "assets": { "directory": "apps/docs/dist" }
+  "pages_build_output_dir": "apps/docs/dist"
 }
