@@ -1,5 +1,5 @@
 const EXPAND_BTN_CLASS =
-  "expand-btn absolute bottom-3 right-3 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-white/30 bg-transparent text-white hover:bg-white/10 h-8 px-2.5 text-sm";
+  "expand-btn absolute bottom-3 left-1/2 -translate-x-1/2 sm:left-auto sm:right-3 sm:translate-x-0 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-white/30 bg-transparent text-white hover:bg-white/10 h-8 px-2.5 text-sm";
 
 // Up to this height a block is shown in full, without button (collapsed height is in styles.css).
 const VIEW_CODE_SHOW_ALL = 140;
@@ -70,8 +70,9 @@ class CustomCodeBlock extends HTMLElement {
         return;
       }
       const fade = document.createElement("div");
-      fade.className = "fade-overlay pointer-events-none absolute bottom-0 left-0 right-0 h-16";
-      fade.style.background = `linear-gradient(to top, ${getComputedStyle(pre).backgroundColor}, transparent)`;
+      fade.className = "fade-overlay pointer-events-none absolute inset-0";
+      const bg = getComputedStyle(pre).backgroundColor;
+      fade.style.background = `linear-gradient(to top, ${bg} 20%, color-mix(in srgb, ${bg} 45%, transparent))`;
       const btn = document.createElement("button");
       btn.className = EXPAND_BTN_CLASS;
       btn.textContent = "View Code";
