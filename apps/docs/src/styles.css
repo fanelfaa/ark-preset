@@ -102,3 +102,9 @@ custom-code-block.expanded pre {
   width: 100%;
   overflow-x: auto;
 }
+
+/* Typography plugin adds backticks around inline code; drop them. */
+.prose code::before,
+.prose code::after {
+  content: none;
+}

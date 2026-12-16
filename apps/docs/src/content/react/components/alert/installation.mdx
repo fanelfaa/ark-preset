@@ -1,6 +1,10 @@
 ## Installation
 
-### CLI
+import InstallTabs from "../../../../components/InstallTabs.tsx";
+
+<InstallTabs client:load>
+
+<div slot="cli">
 
 Run the following command to add the component to your project:
 
@@ -8,7 +12,9 @@ Run the following command to add the component to your project:
 npx @ark-preset/cli@latest add alert -f react
 ```
 
-### Manual
+</div>
+
+<div slot="manual">
 
 Create the recipe file at `src/components/recipes/alert.ts`:
 
@@ -74,5 +80,9 @@ function AlertAction({ className, ...props }: AlertActionProps) {
 
 export { Alert, AlertTitle, AlertDescription, AlertAction, alertVariants, type AlertVariants };
 ```
+
+</div>
+
+</InstallTabs>
 
 > **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

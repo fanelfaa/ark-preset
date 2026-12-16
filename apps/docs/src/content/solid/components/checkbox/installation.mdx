@@ -1,6 +1,10 @@
 ## Installation
 
-### CLI
+import InstallTabs from "../../../../components/InstallTabs.tsx";
+
+<InstallTabs client:load>
+
+<div slot="cli">
 
 Run the following command to add the component to your project:
 
@@ -8,7 +12,9 @@ Run the following command to add the component to your project:
 npx @ark-preset/cli@latest add checkbox
 ```
 
-### Manual
+</div>
+
+<div slot="manual">
 
 Create the recipe file at `src/components/recipes/checkbox.ts`:
 
@@ -152,5 +158,9 @@ export { Checkbox, CheckboxRootProvider, CheckboxLabel, CheckboxBase };
 
 export { checkboxVariants, type CheckboxVariants } from "../recipes/checkbox";
 ```
+
+</div>
+
+</InstallTabs>
 
 > **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.

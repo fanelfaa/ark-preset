@@ -1,6 +1,10 @@
 ## Installation
 
-### CLI
+import InstallTabs from "../../../../components/InstallTabs.tsx";
+
+<InstallTabs client:load>
+
+<div slot="cli">
 
 Run the following command to add the component to your project:
 
@@ -8,7 +12,9 @@ Run the following command to add the component to your project:
 npx @ark-preset/cli@latest add segment-group -f svelte
 ```
 
-### Manual
+</div>
+
+<div slot="manual">
 
 Create the recipe file at `src/components/recipes/segment-group.ts`:
 
@@ -373,5 +379,9 @@ export { default as SegmentGroupItem } from "./segment-group-item.svelte";
 export { SegmentGroupBase } from "./segment-group.base";
 export { segmentGroupVariants, type SegmentGroupVariants } from "../recipes/segment-group";
 ```
+
+</div>
+
+</InstallTabs>
 
 > **Note:** Make sure your project has the Tailwind CSS theme variables set up (`--background`, `--foreground`, `--ring`, `--border`, etc.) or override the utility classes to match your design system.
