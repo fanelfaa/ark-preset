@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2 (2026-12-16)
+
+### Features
+
+- **docs**: Show installation as CLI and Manual tabs with a sliding indicator
+- **docs**: Show code blocks collapsed with a View Code button and a scrollable view
+
+---
+
 ## 0.3.1 (2026-12-13)
 
 ### Chores
