@@ -57,7 +57,7 @@ class CustomCodeBlock extends HTMLElement {
     this.appendChild(copyBtn);
 
     // Check if expandable
-    requestAnimationFrame(() => {
+    const setupExpand = () => {
       // scrollHeight gives the total height of the content.
       // If it's less than or equal to 200, we don't need to expand.
       if (pre.scrollHeight > 200) {
@@ -101,6 +101,17 @@ class CustomCodeBlock extends HTMLElement {
         // It's small, so we don't need max-height constraint
         this.classList.add("expanded"); // effectively removes max-height from pre
       }
+    };
+
+    requestAnimationFrame(() => {
+      if (pre.scrollHeight > 0) return setupExpand();
+      // Hidden (e.g. inactive tab): height is 0, so wait until it becomes visible.
+      const ro = new ResizeObserver(() => {
+        if (pre.scrollHeight === 0) return;
+        ro.disconnect();
+        setupExpand();
+      });
+      ro.observe(pre);
     });
   }
 }

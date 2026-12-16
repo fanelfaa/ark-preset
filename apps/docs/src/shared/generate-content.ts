@@ -138,7 +138,9 @@ export function generateInstallationContent(
   const sections: string[] = [];
 
   sections.push("## Installation\n");
-  sections.push("### CLI\n");
+  sections.push('import InstallTabs from "../../../../components/InstallTabs.tsx";\n');
+  sections.push("<InstallTabs client:load>\n");
+  sections.push('<div slot="cli">\n');
   sections.push("Run the following command to add the component to your project:\n");
   sections.push("```bash");
   sections.push(
@@ -148,7 +150,9 @@ export function generateInstallationContent(
   );
   sections.push("```\n");
 
-  sections.push("### Manual\n");
+  sections.push("</div>\n");
+  sections.push('<div slot="manual">\n');
+
   sections.push(`Create the recipe file at \`src/components/recipes/${component}.ts\`:\n`);
   sections.push("```ts");
   sections.push(recipeContent.trimEnd());
@@ -182,6 +186,9 @@ export function generateInstallationContent(
       sections.push("```\n");
     }
   }
+
+  sections.push("</div>\n");
+  sections.push("</InstallTabs>\n");
 
   sections.push(
     "> **Note:** Make sure your project has the Tailwind CSS theme variables set up " +
