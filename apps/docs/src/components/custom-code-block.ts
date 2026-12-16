@@ -70,9 +70,9 @@ class CustomCodeBlock extends HTMLElement {
         return;
       }
       const fade = document.createElement("div");
-      fade.className = "fade-overlay pointer-events-none absolute inset-0";
+      fade.className = "fade-overlay pointer-events-none absolute inset-x-0 bottom-0 h-14";
       const bg = getComputedStyle(pre).backgroundColor;
-      fade.style.background = `linear-gradient(to top, ${bg} 20%, color-mix(in srgb, ${bg} 45%, transparent))`;
+      fade.style.background = `linear-gradient(to top, ${bg}, transparent)`;
       const btn = document.createElement("button");
       btn.className = EXPAND_BTN_CLASS;
       btn.textContent = "View Code";
