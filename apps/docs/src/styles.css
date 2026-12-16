@@ -77,7 +77,7 @@ custom-code-block {
 custom-code-block pre {
   margin: 0;
   padding: 1rem;
-  max-height: 200px;
+  max-height: 100px; /* collapsed; JS adds .expanded on click or when the code is short */
   overflow-y: hidden;
   overflow-x: hidden;
   white-space: pre-wrap !important;
@@ -87,8 +87,8 @@ custom-code-block pre {
     padding-bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 custom-code-block.expanded pre {
-  /* max-height is now handled explicitly via inline styles in JS for animation */
-  overflow: hidden;
+  max-height: 400px;
+  overflow: auto;
 }
 
 .custom-code-block-preview custom-code-block {

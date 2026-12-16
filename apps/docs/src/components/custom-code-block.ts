@@ -1,3 +1,9 @@
+const EXPAND_BTN_CLASS =
+  "expand-btn absolute bottom-3 right-3 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-white/30 bg-transparent text-white hover:bg-white/10 h-8 px-2.5 text-sm";
+
+// Up to this height a block is shown in full, without button (collapsed height is in styles.css).
+const VIEW_CODE_SHOW_ALL = 140;
+
 class CustomCodeBlock extends HTMLElement {
   constructor() {
     super();
@@ -56,51 +62,25 @@ class CustomCodeBlock extends HTMLElement {
 
     this.appendChild(copyBtn);
 
-    // Check if expandable
+    // shadcn style: short preview + "View Code" button. One way: after click the block
+    // becomes a scrollable view (max-height in CSS) and the button is gone.
     const setupExpand = () => {
-      // scrollHeight gives the total height of the content.
-      // If it's less than or equal to 200, we don't need to expand.
-      if (pre.scrollHeight > 200) {
-        // Fade overlay
-        const fade = document.createElement("div");
-        fade.className =
-          "fade-overlay pointer-events-none absolute bottom-0 left-0 right-0 h-14 bg-background/10 backdrop-blur-[2px] transition-opacity duration-300";
-        this.appendChild(fade);
-
-        // Expand button (matches Button variant="outline" size="sm")
-        const expandBtn = document.createElement("button");
-        expandBtn.className =
-          "expand-btn absolute bottom-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5 active:duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-2.5 text-sm";
-        expandBtn.textContent = "Show more";
-
-        let isExpanded = false;
-
-        // Set initial explicit maxHeight for CSS transition
-        pre.style.maxHeight = "200px";
-
-        expandBtn.addEventListener("click", () => {
-          isExpanded = !isExpanded;
-          if (isExpanded) {
-            this.classList.add("expanded");
-            fade.style.opacity = "0";
-            expandBtn.textContent = "Show less";
-            pre.style.paddingBottom = "52px";
-            // Set explicit px value so CSS can animate it smoothly
-            pre.style.maxHeight = pre.scrollHeight + 52 + "px";
-          } else {
-            this.classList.remove("expanded");
-            fade.style.opacity = "1";
-            expandBtn.textContent = "Show more";
-            pre.style.paddingBottom = "1rem";
-            pre.style.maxHeight = "200px";
-          }
-        });
-
-        this.appendChild(expandBtn);
-      } else {
-        // It's small, so we don't need max-height constraint
-        this.classList.add("expanded"); // effectively removes max-height from pre
+      if (pre.scrollHeight <= VIEW_CODE_SHOW_ALL) {
+        this.classList.add("expanded");
+        return;
       }
+      const fade = document.createElement("div");
+      fade.className = "fade-overlay pointer-events-none absolute bottom-0 left-0 right-0 h-16";
+      fade.style.background = `linear-gradient(to top, ${getComputedStyle(pre).backgroundColor}, transparent)`;
+      const btn = document.createElement("button");
+      btn.className = EXPAND_BTN_CLASS;
+      btn.textContent = "View Code";
+      btn.addEventListener("click", () => {
+        this.classList.add("expanded");
+        fade.remove();
+        btn.remove();
+      });
+      this.append(fade, btn);
     };
 
     requestAnimationFrame(() => {

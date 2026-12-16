@@ -10,22 +10,22 @@ test.describe("Custom Code Block", () => {
     expect(count).toBeGreaterThan(0);
   });
 
-  test("long codeblock should have expand button and toggle height", async ({ page }) => {
-    // Wait for custom elements to register
+  test("long code should open as scrollable view via View Code button", async ({ page }) => {
     await page.waitForFunction(() => customElements.get("custom-code-block") !== undefined);
 
-    // Find the first code block that has an expand button (only long ones have it)
-    const expandBtn = page.locator("custom-code-block .expand-btn").first();
-    await expect(expandBtn).toBeVisible();
-    await expect(expandBtn).toHaveText("Show more");
+    const btns = page.locator("custom-code-block .expand-btn");
+    const before = await btns.count();
+    expect(before).toBeGreaterThan(0);
+    await expect(btns.first()).toHaveText("View Code");
+    // The block is the button's parent; keep a handle because the locator moves on after removal.
+    const block = await btns.first().evaluateHandle((b) => b.parentElement!);
+    const pre = (await block.asElement()!.$("pre"))!;
+    expect((await pre.boundingBox())!.height).toBeLessThanOrEqual(101);
 
-    // Click expand
-    await expandBtn.click();
-    await expect(expandBtn).toHaveText("Show less");
-
-    // Click again to collapse
-    await expandBtn.click();
-    await expect(expandBtn).toHaveText("Show more");
+    await btns.first().click();
+    await expect(btns).toHaveCount(before - 1);
+    expect(await pre.evaluate((e) => getComputedStyle(e).overflowY)).toBe("auto");
+    expect((await pre.boundingBox())!.height).toBeLessThanOrEqual(401);
   });
 
   test("copy button should copy code to clipboard", async ({ page, context }) => {
