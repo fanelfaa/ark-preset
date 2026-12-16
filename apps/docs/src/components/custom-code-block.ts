@@ -80,6 +80,7 @@ class CustomCodeBlock extends HTMLElement {
         this.classList.add("expanded");
         fade.remove();
         btn.remove();
+        pre.focus(); // keep keyboard focus; pre is a scroll region (tabindex=0 from Shiki)
       });
       this.append(fade, btn);
     };

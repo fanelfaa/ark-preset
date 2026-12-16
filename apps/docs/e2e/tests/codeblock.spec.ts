@@ -26,6 +26,33 @@ test.describe("Custom Code Block", () => {
     await expect(btns).toHaveCount(before - 1);
     expect(await pre.evaluate((e) => getComputedStyle(e).overflowY)).toBe("auto");
     expect((await pre.boundingBox())!.height).toBeLessThanOrEqual(401);
+    expect(await pre.evaluate((e) => e === document.activeElement)).toBe(true);
+  });
+
+  test("long block in the hidden Manual tab gets a View Code button", async ({ page }) => {
+    await page.goto("/solid/components/dialog");
+    await page.waitForFunction(() => customElements.get("custom-code-block") !== undefined);
+
+    // Retry the click: the tabs island may not be hydrated yet.
+    const manualTab = page.getByRole("tab", { name: "Manual" });
+    await expect(async () => {
+      await manualTab.click();
+      await expect(manualTab).toHaveAttribute("aria-selected", "true", { timeout: 1000 });
+    }).toPass();
+
+    await expect(
+      page.locator("custom-code-block .expand-btn").locator("visible=true").first(),
+    ).toHaveText("View Code");
+  });
+
+  test("short code block has no View Code button", async ({ page }) => {
+    await page.goto("/solid/components/dialog");
+    await page.waitForFunction(() => customElements.get("custom-code-block") !== undefined);
+
+    // The CLI install command is one line, so it is shown in full.
+    const cli = page.locator("custom-code-block", { hasText: "npx @ark-preset/cli" }).first();
+    await expect(cli).toHaveClass(/expanded/);
+    await expect(cli.locator(".expand-btn")).toHaveCount(0);
   });
 
   test("copy button should copy code to clipboard", async ({ page, context }) => {

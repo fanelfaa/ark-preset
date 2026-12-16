@@ -8,7 +8,7 @@ The docs site is an **Astro app** with Solid.js islands for interactive componen
 - Pages are Astro routes in `src/pages/`
 - Interactive components (DocsLayout, ThemeToggle, demos) are Solid.js islands with `client:load`
 - Syntax highlighting via Shiki with dual-theme (controlled by `html.dark` class)
-- Code blocks rendered as `<custom-code-block>` web component (copy + expand/collapse, no FOUC)
+- Code blocks rendered as `<custom-code-block>` web component (copy + collapsed preview with View Code button, scrollable after open, no FOUC)
 
 ## Development
 
