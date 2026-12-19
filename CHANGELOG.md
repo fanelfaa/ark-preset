@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3.3 (2026-12-20)
+
+### Features
+
+- **docs**: Replace the default Astro favicon with the AP monogram
+- **docs**: Add Google Search Console verification meta tag
+
+### Fixes
+
+- **cli**: Read `--version` from `package.json` (it printed a stale `0.1.2`)
+- **docs**: Shorten the fade behind the View Code button
+
+### Docs
+
+- **cli**: Document global install for lower MCP memory use
+
+### Chores
+
+- **docs**: Allow manual docs deploy
+
+---
+
 ## 0.3.2 (2026-12-16)
 
 ### Features
