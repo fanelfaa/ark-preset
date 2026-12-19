@@ -1,10 +1,14 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { Command } from "commander";
+
+// ../package.json resolves from both src/ and dist/
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 const program = new Command()
   .name("ark-preset")
   .description("Add UI components to your Solid.js, React or Vue project")
-  .version("0.1.2");
+  .version(version);
 
 program
   .command("add")
