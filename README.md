@@ -204,6 +204,27 @@ Configure in your MCP client:
 }
 ```
 
+**Lower memory:** `npx` keeps an extra `npm exec` process alive (about 100 MB) next to the server.
+Install the CLI globally and run the binary directly to avoid it:
+
+```bash
+npm i -g @ark-preset/cli@latest
+```
+
+```json
+{
+  "mcpServers": {
+    "ark-preset": {
+      "command": "ark-preset",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+If your MCP client does not find `ark-preset`, use the full path from `which ark-preset`.
+Update with `npm i -g @ark-preset/cli@latest`.
+
 **Tools:** `list_components`, `get_component`, `search_components`, `add_component`,
 `get_recipe`, `get_dependency_graph`, `get_manifest`.
 
