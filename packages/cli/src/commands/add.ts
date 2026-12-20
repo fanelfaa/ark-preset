@@ -1,4 +1,5 @@
 import path from "path";
+import { getInitHint } from "../shared/init.js";
 import {
   detectFramework,
   getAvailableFrameworks,
@@ -60,6 +61,8 @@ export async function addComponent(componentName: string, outputDir: string, fra
     for (const idx of result.updatedIndexes) console.log(`  ✓ Updated ${idx}`);
     if (result.copiedTheme) console.log("  ✓ Copied theme.css");
     console.log(`\n✅ "${component}" added successfully.\n`);
+    const hint = getInitHint(path.resolve(outputDir), fw);
+    if (hint) console.log(`ℹ ${hint}\n`);
   } catch (err) {
     console.error(`\n❌ Failed to add component: ${err}`);
     process.exit(1);
