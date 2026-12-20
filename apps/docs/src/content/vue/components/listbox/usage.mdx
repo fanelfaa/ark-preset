@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ListboxBasicDemo from '@vue-demos/listbox-demo/ListboxBasicDemo.vue';
 import ListboxBasicDemoCode from '@vue-demos/listbox-demo/ListboxBasicDemo.vue?code';
+import ListboxDisabledDemo from '@vue-demos/listbox-demo/ListboxDisabledDemo.vue';
+import ListboxDisabledDemoCode from '@vue-demos/listbox-demo/ListboxDisabledDemo.vue?code';
 import ListboxMultipleDemo from '@vue-demos/listbox-demo/ListboxMultipleDemo.vue';
 import ListboxMultipleDemoCode from '@vue-demos/listbox-demo/ListboxMultipleDemo.vue?code';
 import ListboxHorizontalDemo from '@vue-demos/listbox-demo/ListboxHorizontalDemo.vue';
@@ -17,6 +19,14 @@ A basic listbox for single-item selection.
 
 <ComponentPreview lang="vue" code={ListboxBasicDemoCode}>
   <ListboxBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={ListboxDisabledDemoCode}>
+  <ListboxDisabledDemo client:load />
 </ComponentPreview>
 
 ### Multiple Selection

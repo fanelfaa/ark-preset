@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ListboxBasicDemo from '@svelte-demos/listbox-demo/ListboxBasicDemo.svelte';
 import ListboxBasicDemoCode from '@svelte-demos/listbox-demo/ListboxBasicDemo.svelte?code';
+import ListboxDisabledDemo from '@svelte-demos/listbox-demo/ListboxDisabledDemo.svelte';
+import ListboxDisabledDemoCode from '@svelte-demos/listbox-demo/ListboxDisabledDemo.svelte?code';
 import ListboxMultipleDemo from '@svelte-demos/listbox-demo/ListboxMultipleDemo.svelte';
 import ListboxMultipleDemoCode from '@svelte-demos/listbox-demo/ListboxMultipleDemo.svelte?code';
 import ListboxHorizontalDemo from '@svelte-demos/listbox-demo/ListboxHorizontalDemo.svelte';
@@ -17,6 +19,14 @@ A basic listbox for single-item selection.
 
 <ComponentPreview lang="svelte" code={ListboxBasicDemoCode}>
   <ListboxBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={ListboxDisabledDemoCode}>
+  <ListboxDisabledDemo client:load />
 </ComponentPreview>
 
 ### Multiple Selection
