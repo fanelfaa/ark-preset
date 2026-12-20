@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import SelectBasicDemo from '@svelte-demos/select-demo/SelectBasicDemo.svelte';
 import SelectBasicDemoCode from '@svelte-demos/select-demo/SelectBasicDemo.svelte?code';
+import SelectDisabledDemo from '@svelte-demos/select-demo/SelectDisabledDemo.svelte';
+import SelectDisabledDemoCode from '@svelte-demos/select-demo/SelectDisabledDemo.svelte?code';
 import SelectClearableDemo from '@svelte-demos/select-demo/SelectClearableDemo.svelte';
 import SelectClearableDemoCode from '@svelte-demos/select-demo/SelectClearableDemo.svelte?code';
 import SelectMultipleDemo from '@svelte-demos/select-demo/SelectMultipleDemo.svelte';
@@ -19,6 +21,14 @@ import SelectErrorDemoCode from '@svelte-demos/select-demo/SelectErrorDemo.svelt
 
 <ComponentPreview lang="svelte" code={SelectBasicDemoCode}>
   <SelectBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={SelectDisabledDemoCode}>
+  <SelectDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable

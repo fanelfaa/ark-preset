@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import SelectBasicDemo from '@react-demos/select-demo/SelectBasicDemo.tsx';
 import SelectBasicDemoCode from '@react-demos/select-demo/SelectBasicDemo.tsx?code';
+import SelectDisabledDemo from '@react-demos/select-demo/SelectDisabledDemo.tsx';
+import SelectDisabledDemoCode from '@react-demos/select-demo/SelectDisabledDemo.tsx?code';
 import SelectRootProviderDemo from '@react-demos/select-demo/SelectRootProviderDemo.tsx';
 import SelectRootProviderDemoCode from '@react-demos/select-demo/SelectRootProviderDemo.tsx?code';
 import SelectMultipleDemo from '@react-demos/select-demo/SelectMultipleDemo.tsx';
@@ -18,6 +20,14 @@ import SelectErrorDemoCode from '@react-demos/select-demo/SelectErrorDemo.tsx?co
 
 <ComponentPreview code={SelectBasicDemoCode}>
   <SelectBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={SelectDisabledDemoCode}>
+  <SelectDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable

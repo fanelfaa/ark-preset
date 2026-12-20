@@ -4,7 +4,7 @@ export const selectVariants = tv({
   slots: {
     root: "grid gap-1.5 w-full",
     control:
-      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2",
+      "flex h-8 w-full items-center justify-between rounded-md border border-input bg-background text-sm ring-offset-background focus-within:outline-none focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
     trigger:
       "flex flex-1 items-center justify-between self-stretch px-2.5 [&[data-state=open]>svg]:rotate-180",
     valueText: "text-base md:text-sm data-[placeholder-shown]:text-muted-foreground",

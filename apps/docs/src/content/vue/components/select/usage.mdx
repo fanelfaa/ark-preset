@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import SelectBasicDemo from '@vue-demos/select-demo/SelectBasicDemo.vue';
 import SelectBasicDemoCode from '@vue-demos/select-demo/SelectBasicDemo.vue?code';
+import SelectDisabledDemo from '@vue-demos/select-demo/SelectDisabledDemo.vue';
+import SelectDisabledDemoCode from '@vue-demos/select-demo/SelectDisabledDemo.vue?code';
 import SelectClearableDemo from '@vue-demos/select-demo/SelectClearableDemo.vue';
 import SelectClearableDemoCode from '@vue-demos/select-demo/SelectClearableDemo.vue?code';
 import SelectMultipleDemo from '@vue-demos/select-demo/SelectMultipleDemo.vue';
@@ -19,6 +21,14 @@ import SelectErrorDemoCode from '@vue-demos/select-demo/SelectErrorDemo.vue?code
 
 <ComponentPreview lang="vue" code={SelectBasicDemoCode}>
   <SelectBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={SelectDisabledDemoCode}>
+  <SelectDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable
