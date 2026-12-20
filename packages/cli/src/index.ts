@@ -24,6 +24,25 @@ program
   });
 
 program
+  .command("init")
+  .description("Set up the project: theme.css, CSS imports (tw-animate-css) and required packages")
+  .option(
+    "-o, --output <path>",
+    "Components directory (theme.css goes here)",
+    "./src/components/ui",
+  )
+  .option(
+    "-f, --framework <type>",
+    "Framework type (solid|react|vue|svelte) — auto-detected if omitted",
+  )
+  .option("--css <path>", "CSS entry file — auto-detected if omitted")
+  .option("--no-install", "Do not install missing packages, only print the command")
+  .action(async (options) => {
+    const { initCommand } = await import("./commands/init.js");
+    await initCommand(options);
+  });
+
+program
   .command("mcp")
   .description("Start MCP server for AI agent integration (stdio)")
   .option("-t, --transport <type>", "Transport type (stdio)", "stdio")
