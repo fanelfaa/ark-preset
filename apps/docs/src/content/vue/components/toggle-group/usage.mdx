@@ -2,6 +2,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ToggleGroupBasicDemo from '@vue-demos/toggle-group-demo/ToggleGroupBasicDemo.vue';
 import ToggleGroupBasicDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupBasicDemo.vue?code';
+import ToggleGroupDisabledDemo from '@vue-demos/toggle-group-demo/ToggleGroupDisabledDemo.vue';
+import ToggleGroupDisabledDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupDisabledDemo.vue?code';
 import ToggleGroupMultipleDemo from '@vue-demos/toggle-group-demo/ToggleGroupMultipleDemo.vue';
 import ToggleGroupMultipleDemoCode from '@vue-demos/toggle-group-demo/ToggleGroupMultipleDemo.vue?code';
 import ToggleGroupSizesDemo from '@vue-demos/toggle-group-demo/ToggleGroupSizesDemo.vue';
@@ -16,6 +18,14 @@ import ToggleGroupRootProviderDemoCode from '@vue-demos/toggle-group-demo/Toggle
 
 <ComponentPreview lang="vue" code={ToggleGroupBasicDemoCode}>
   <ToggleGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={ToggleGroupDisabledDemoCode}>
+  <ToggleGroupDisabledDemo client:load />
 </ComponentPreview>
 
 ### Multiple Selection
