@@ -9,6 +9,9 @@ npx @ark-preset/cli add button
 ## Usage
 
 ```bash
+# One-time setup: theme.css, tw-animate-css import, required packages
+npx @ark-preset/cli init
+
 # Add a component
 npx @ark-preset/cli add button
 
@@ -20,6 +23,10 @@ npx @ark-preset/cli add button -f solid
 npx @ark-preset/cli add button -f react
 npx @ark-preset/cli add button -f vue
 ```
+
+`init` copies `theme.css`, adds `@import "tw-animate-css"` and the theme import to your CSS entry file
+(auto-detected, or pass `--css <file>`), and installs missing packages (`--no-install` only prints the
+command). Without `tw-animate-css`, components such as dialog and popover do not animate.
 
 ## Options
 
@@ -90,6 +97,7 @@ Update with `npm i -g @ark-preset/cli@latest`.
 | `ark_preset_list_components`      | List all 46 components with ✅/⬜ status and dependencies               |
 | `ark_preset_get_component`        | Full component details — recipe source, template files, deps            |
 | `ark_preset_search_components`    | Search components by keyword                                            |
+| `ark_preset_init`                 | One-time setup: theme.css and CSS imports; returns the install command  |
 | `ark_preset_add_component`        | Generate component files into your project                              |
 | `ark_preset_get_recipe`           | View raw `tv()` recipe source                                           |
 | `ark_preset_get_dependency_graph` | Query dependency relationships between components                       |
