@@ -8,7 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 
 # Init
 
-Run `init` once in each project, before you add components. It does the one-time setup that `add` does not do.
+Run `init` once in each project, before you add components. It does the one-time setup that `add` does not do. It is the same as the manual steps in [Quickstart](/docs/quickstart#option-2-manual), so do not do both.
 
 Without this setup, components that animate (dialog, popover, menu, select, tooltip and others) open and close with no animation. They use classes such as `animate-in` and `fade-in-0` from `tw-animate-css`.
 
@@ -56,7 +56,7 @@ You can run `init` again. It only adds what is missing.
 - Run `init` again with `--css <path>`.
 - Add the two `@import` lines to your CSS file yourself.
 
-`init` does not install Tailwind CSS. Set up Tailwind CSS v4 first (see [Quickstart](/docs/quickstart)).
+`init` does not install Tailwind CSS. Set up Tailwind CSS v4 first, then run `init`. The steps are in [Set up Tailwind CSS](/docs/quickstart#set-up-tailwind-css).
 
 ## MCP server
 
