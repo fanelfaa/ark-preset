@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import InputBasicDemo from '@demos/input-demo/InputBasicDemo.tsx';
 import InputBasicDemoCode from '@demos/input-demo/InputBasicDemo.tsx?code';
+import InputDisabledDemo from '@demos/input-demo/InputDisabledDemo.tsx';
+import InputDisabledDemoCode from '@demos/input-demo/InputDisabledDemo.tsx?code';
 import InputDescriptionDemo from '@demos/input-demo/InputDescriptionDemo.tsx';
 import InputDescriptionDemoCode from '@demos/input-demo/InputDescriptionDemo.tsx?code';
 import InputErrorDemo from '@demos/input-demo/InputErrorDemo.tsx';
@@ -15,6 +17,14 @@ A basic text input field.
 
 <ComponentPreview code={InputBasicDemoCode}>
   <InputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={InputDisabledDemoCode}>
+  <InputDisabledDemo client:load />
 </ComponentPreview>
 
 ### With Description
