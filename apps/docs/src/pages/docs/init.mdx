@@ -1,0 +1,75 @@
+---
+title: Init
+---
+
+import Layout from '../../layouts/Layout.astro';
+
+<Layout>
+
+# Init
+
+Run `init` once in each project, before you add components. It does the one-time setup that `add` does not do.
+
+Without this setup, components that animate (dialog, popover, menu, select, tooltip and others) open and close with no animation. They use classes such as `animate-in` and `fade-in-0` from `tw-animate-css`.
+
+## Usage
+
+```bash
+npx @ark-preset/cli@latest init
+```
+
+The CLI finds your framework from `package.json`. To set it yourself, or to use other paths:
+
+```bash
+npx @ark-preset/cli@latest init -f react
+npx @ark-preset/cli@latest init -o ./src/components/ui --css ./src/index.css
+```
+
+## What it does
+
+1. Copies `theme.css` into your components folder (`./src/components/ui` by default). If the file is already there, it is not changed.
+2. Finds your CSS entry file (the file with `@import "tailwindcss"`) and adds two imports after it:
+
+   ```css
+   @import "tailwindcss";
+   @import "tw-animate-css";
+   @import "./components/ui/theme.css";
+   ```
+
+3. Installs the packages that are not in your `package.json` yet: `@ark-ui/<framework>`, `tailwind-variants` and `tw-animate-css`. It uses the package manager that matches your lockfile (pnpm, yarn, bun or npm).
+
+You can run `init` again. It only adds what is missing.
+
+## Options
+
+| Option                   | Description                                             | Default               |
+| ------------------------ | ------------------------------------------------------- | --------------------- |
+| `-o, --output <path>`    | Components folder. `theme.css` goes here.               | `./src/components/ui` |
+| `-f, --framework <type>` | `solid`, `react`, `vue` or `svelte`                     | Found from `package.json` |
+| `--css <path>`           | Your CSS entry file                                     | Found automatically   |
+| `--no-install`           | Do not install packages. Only print the install command. | Install on            |
+
+## CSS file not found
+
+`init` looks for `@import "tailwindcss"` in common files, for example `src/styles.css`, `src/index.css`, `src/app.css` and `src/styles/globals.css`. If it does not find your file, it prints a warning. Do one of these:
+
+- Run `init` again with `--css <path>`.
+- Add the two `@import` lines to your CSS file yourself.
+
+`init` does not install Tailwind CSS. Set up Tailwind CSS v4 first (see [Quickstart](/docs/quickstart)).
+
+## MCP server
+
+The MCP server has the same step as a tool: `ark_preset_init`. It copies `theme.css` and edits your CSS file, but it does **not** install packages. It returns the install command, and you run it yourself.
+
+Run `ark_preset_init` before `ark_preset_add_component`. When packages are missing, `add` (CLI and MCP) prints a reminder to run `init`.
+
+## Project already set up?
+
+If you added components before `init` existed and your dialogs do not animate, run `init` once now. It installs `tw-animate-css` and adds the import.
+
+## Next steps
+
+- Add your first component: [Quickstart](/docs/quickstart#using-a-component)
+
+</Layout>
