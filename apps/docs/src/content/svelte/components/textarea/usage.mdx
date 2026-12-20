@@ -1,6 +1,8 @@
 import ComponentPreview from "../../../../components/ComponentPreview.astro";
 import TextareaBasicDemo from "@svelte-demos/textarea-demo/TextareaBasicDemo.svelte";
 import TextareaBasicDemoCode from "@svelte-demos/textarea-demo/TextareaBasicDemo.svelte?code";
+import TextareaDisabledDemo from "@svelte-demos/textarea-demo/TextareaDisabledDemo.svelte";
+import TextareaDisabledDemoCode from "@svelte-demos/textarea-demo/TextareaDisabledDemo.svelte?code";
 import TextareaDescriptionDemo from "@svelte-demos/textarea-demo/TextareaDescriptionDemo.svelte";
 import TextareaDescriptionDemoCode from "@svelte-demos/textarea-demo/TextareaDescriptionDemo.svelte?code";
 import TextareaErrorDemo from "@svelte-demos/textarea-demo/TextareaErrorDemo.svelte";
@@ -13,6 +15,14 @@ import TextareaErrorDemoCode from "@svelte-demos/textarea-demo/TextareaErrorDemo
 
 <ComponentPreview lang="svelte" code={TextareaBasicDemoCode}>
   <TextareaBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={TextareaDisabledDemoCode}>
+  <TextareaDisabledDemo client:load />
 </ComponentPreview>
 
 ### With Description
