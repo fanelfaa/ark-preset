@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import PasswordInputBasicDemo from '@svelte-demos/password-input-demo/PasswordInputBasicDemo.svelte';
 import PasswordInputBasicDemoCode from '@svelte-demos/password-input-demo/PasswordInputBasicDemo.svelte?code';
+import PasswordInputDisabledDemo from '@svelte-demos/password-input-demo/PasswordInputDisabledDemo.svelte';
+import PasswordInputDisabledDemoCode from '@svelte-demos/password-input-demo/PasswordInputDisabledDemo.svelte?code';
 import PasswordInputRootProviderDemo from '@svelte-demos/password-input-demo/PasswordInputRootProviderDemo.svelte';
 import PasswordInputRootProviderDemoCode from '@svelte-demos/password-input-demo/PasswordInputRootProviderDemo.svelte?code';
 
@@ -13,6 +15,14 @@ A basic password input field with a toggle visibility button.
 
 <ComponentPreview lang="svelte" code={PasswordInputBasicDemoCode}>
   <PasswordInputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={PasswordInputDisabledDemoCode}>
+  <PasswordInputDisabledDemo client:load />
 </ComponentPreview>
 
 ## Advanced Usage
