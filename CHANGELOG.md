@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.4 (2026-12-20)
+
+### Features
+
+- **cli**: Add `ark-preset init`. It copies `theme.css`, adds the `tw-animate-css` and theme imports to your CSS entry file, and installs missing packages (`--no-install` only prints the command)
+- **mcp**: Add the `ark_preset_init` tool. It does the same file edits and returns the install command instead of running it
+- **cli**: `add` and `ark_preset_add_component` now hint to run init when `@ark-ui/<framework>`, `tailwind-variants` or `tw-animate-css` is missing
+- **button**: Style `aria-disabled` like `disabled`
+- **select**: Add the missing disabled style (the control now dims)
+- **docs**: Add disabled demos for input, textarea, password-input, pin-input, color-picker, date-picker, toggle-group, listbox, combobox and select in all four frameworks
+
+### Fixes
+
+- **cli**: Dialog, popover and other components did not animate by default because `tw-animate-css` was never installed or imported. Run `ark-preset init` once in existing projects
+
+### Docs
+
+- **cli**: Document the `init` command and the `ark_preset_init` tool
+
+### Tests
+
+- **cli**: Cover `init`
+
+---
+
 ## 0.3.3 (2026-12-20)
 
 ### Features
