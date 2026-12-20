@@ -2,6 +2,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ToggleGroupBasicDemo from '@react-demos/toggle-group-demo/ToggleGroupBasicDemo.tsx';
 import ToggleGroupBasicDemoCode from '@react-demos/toggle-group-demo/ToggleGroupBasicDemo.tsx?code';
+import ToggleGroupDisabledDemo from '@react-demos/toggle-group-demo/ToggleGroupDisabledDemo.tsx';
+import ToggleGroupDisabledDemoCode from '@react-demos/toggle-group-demo/ToggleGroupDisabledDemo.tsx?code';
 import ToggleGroupMultipleDemo from '@react-demos/toggle-group-demo/ToggleGroupMultipleDemo.tsx';
 import ToggleGroupMultipleDemoCode from '@react-demos/toggle-group-demo/ToggleGroupMultipleDemo.tsx?code';
 import ToggleGroupSizesDemo from '@react-demos/toggle-group-demo/ToggleGroupSizesDemo.tsx';
@@ -16,6 +18,14 @@ import ToggleGroupRootProviderDemoCode from '@react-demos/toggle-group-demo/Togg
 
 <ComponentPreview code={ToggleGroupBasicDemoCode}>
   <ToggleGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={ToggleGroupDisabledDemoCode}>
+  <ToggleGroupDisabledDemo client:load />
 </ComponentPreview>
 
 ### Multiple Selection

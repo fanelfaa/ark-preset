@@ -2,6 +2,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ToggleGroupBasicDemo from '@svelte-demos/toggle-group-demo/ToggleGroupBasicDemo.svelte';
 import ToggleGroupBasicDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupBasicDemo.svelte?code';
+import ToggleGroupDisabledDemo from '@svelte-demos/toggle-group-demo/ToggleGroupDisabledDemo.svelte';
+import ToggleGroupDisabledDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupDisabledDemo.svelte?code';
 import ToggleGroupMultipleDemo from '@svelte-demos/toggle-group-demo/ToggleGroupMultipleDemo.svelte';
 import ToggleGroupMultipleDemoCode from '@svelte-demos/toggle-group-demo/ToggleGroupMultipleDemo.svelte?code';
 import ToggleGroupSizesDemo from '@svelte-demos/toggle-group-demo/ToggleGroupSizesDemo.svelte';
@@ -16,6 +18,14 @@ import ToggleGroupRootProviderDemoCode from '@svelte-demos/toggle-group-demo/Tog
 
 <ComponentPreview lang="svelte" code={ToggleGroupBasicDemoCode}>
   <ToggleGroupBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={ToggleGroupDisabledDemoCode}>
+  <ToggleGroupDisabledDemo client:load />
 </ComponentPreview>
 
 ### Multiple Selection
