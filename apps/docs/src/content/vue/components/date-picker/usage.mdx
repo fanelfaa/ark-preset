@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import DatePickerBasicDemo from '@vue-demos/date-picker-demo/DatePickerBasicDemo.vue';
 import DatePickerBasicDemoCode from '@vue-demos/date-picker-demo/DatePickerBasicDemo.vue?code';
+import DatePickerDisabledDemo from '@vue-demos/date-picker-demo/DatePickerDisabledDemo.vue';
+import DatePickerDisabledDemoCode from '@vue-demos/date-picker-demo/DatePickerDisabledDemo.vue?code';
 import DatePickerRangeDemo from '@vue-demos/date-picker-demo/DatePickerRangeDemo.vue';
 import DatePickerRangeDemoCode from '@vue-demos/date-picker-demo/DatePickerRangeDemo.vue?code';
 import DatePickerMultipleDemo from '@vue-demos/date-picker-demo/DatePickerMultipleDemo.vue';
@@ -17,6 +19,14 @@ import DatePickerClearableDemoCode from '@vue-demos/date-picker-demo/DatePickerC
 
 <ComponentPreview lang="vue" code={DatePickerBasicDemoCode}>
   <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={DatePickerDisabledDemoCode}>
+  <DatePickerDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable
