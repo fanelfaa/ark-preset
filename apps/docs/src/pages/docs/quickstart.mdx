@@ -12,14 +12,40 @@ Get started using `@ark-preset/solid`, `@ark-preset/react`, `@ark-preset/vue` or
 
 > **Framework support:** Solid.js, React 19+, Vue 3.5+ and Svelte 5 are supported. Use the framework selector in the header or pass `-f solid` / `-f react` / `-f vue` / `-f svelte` to `npx @ark-preset/cli add`. Vue uses single-file components and is tested with plain Vue + Vite (Nuxt is not tested yet).
 
-## Prerequisites
+## Set up Tailwind CSS
 
-> **Short way:** after you install Tailwind CSS, run `npx @ark-preset/cli@latest init`. It installs the packages below, adds the CSS imports and copies the theme. See [Init](/docs/init). The steps below are the manual way.
-
-Install Tailwind CSS, `tailwind-variants` (required by all component recipes), and the Vite plugin if using Vite:
+All components need Tailwind CSS v4. Install it, and the Vite plugin if you use Vite:
 
 ```bash
-npm install tailwindcss tailwind-variants @tailwindcss/vite
+npm install tailwindcss @tailwindcss/vite
+```
+
+Add Tailwind to your main CSS file (for example `src/index.css`):
+
+```css
+@import "tailwindcss";
+```
+
+Then choose one way to finish the setup.
+
+## Option 1: Init (recommended)
+
+Run one command. It installs the packages, copies `theme.css` and adds the CSS imports:
+
+```bash
+npx @ark-preset/cli@latest init
+```
+
+Then go to [Using a component](#using-a-component). Do **not** do Option 2 as well. See [Init](/docs/init) for the options.
+
+## Option 2: Manual
+
+Do these steps only if you do not use `init`.
+
+Install `tailwind-variants` (required by all component recipes) and `tw-animate-css` (dialog, popover, menu, select and other components need it to animate):
+
+```bash
+npm install tailwind-variants tw-animate-css
 ```
 
 Install Ark UI and your framework peer dependencies:
@@ -38,22 +64,16 @@ npm install @ark-ui/vue vue
 npm install @ark-ui/svelte svelte
 ```
 
-Install the animation plugin. Dialog, popover, menu, select and other components need it to animate:
-
-```bash
-npm install tw-animate-css
-```
-
-Configure `src/index.css`:
+Add the animation plugin to your main CSS file, after the Tailwind import:
 
 ```css
 @import "tailwindcss";
 @import "tw-animate-css";
 ```
 
-## Theme variables
+### Theme variables
 
-Add these CSS custom properties to your main CSS file. They define the design tokens used by all components.
+Add these CSS custom properties to your main CSS file. They define the design tokens used by all components. This is the same content that `init` puts in `theme.css`.
 
 ```css
 @theme {
