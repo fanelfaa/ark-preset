@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ColorPickerBasicDemo from '@vue-demos/color-picker-demo/ColorPickerBasicDemo.vue';
 import ColorPickerBasicDemoCode from '@vue-demos/color-picker-demo/ColorPickerBasicDemo.vue?code';
+import ColorPickerDisabledDemo from '@vue-demos/color-picker-demo/ColorPickerDisabledDemo.vue';
+import ColorPickerDisabledDemoCode from '@vue-demos/color-picker-demo/ColorPickerDisabledDemo.vue?code';
 import ColorPickerInlineDemo from '@vue-demos/color-picker-demo/ColorPickerInlineDemo.vue';
 import ColorPickerInlineDemoCode from '@vue-demos/color-picker-demo/ColorPickerInlineDemo.vue?code';
 import ColorPickerControlledDemo from '@vue-demos/color-picker-demo/ColorPickerControlledDemo.vue';
@@ -15,6 +17,14 @@ import ColorPickerAdvancedDemoCode from '@vue-demos/color-picker-demo/ColorPicke
 
 <ComponentPreview lang="vue" code={ColorPickerBasicDemoCode}>
   <ColorPickerBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={ColorPickerDisabledDemoCode}>
+  <ColorPickerDisabledDemo client:load />
 </ComponentPreview>
 
 ### Inline

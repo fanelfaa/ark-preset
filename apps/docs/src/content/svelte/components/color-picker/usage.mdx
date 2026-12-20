@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ColorPickerBasicDemo from '@svelte-demos/color-picker-demo/ColorPickerBasicDemo.svelte';
 import ColorPickerBasicDemoCode from '@svelte-demos/color-picker-demo/ColorPickerBasicDemo.svelte?code';
+import ColorPickerDisabledDemo from '@svelte-demos/color-picker-demo/ColorPickerDisabledDemo.svelte';
+import ColorPickerDisabledDemoCode from '@svelte-demos/color-picker-demo/ColorPickerDisabledDemo.svelte?code';
 import ColorPickerInlineDemo from '@svelte-demos/color-picker-demo/ColorPickerInlineDemo.svelte';
 import ColorPickerInlineDemoCode from '@svelte-demos/color-picker-demo/ColorPickerInlineDemo.svelte?code';
 import ColorPickerControlledDemo from '@svelte-demos/color-picker-demo/ColorPickerControlledDemo.svelte';
@@ -15,6 +17,14 @@ import ColorPickerAdvancedDemoCode from '@svelte-demos/color-picker-demo/ColorPi
 
 <ComponentPreview lang="svelte" code={ColorPickerBasicDemoCode}>
   <ColorPickerBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={ColorPickerDisabledDemoCode}>
+  <ColorPickerDisabledDemo client:load />
 </ComponentPreview>
 
 ### Inline
