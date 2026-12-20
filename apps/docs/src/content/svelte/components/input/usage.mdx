@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import InputBasicDemo from '@svelte-demos/input-demo/InputBasicDemo.svelte';
 import InputBasicDemoCode from '@svelte-demos/input-demo/InputBasicDemo.svelte?code';
+import InputDisabledDemo from '@svelte-demos/input-demo/InputDisabledDemo.svelte';
+import InputDisabledDemoCode from '@svelte-demos/input-demo/InputDisabledDemo.svelte?code';
 import InputDescriptionDemo from '@svelte-demos/input-demo/InputDescriptionDemo.svelte';
 import InputDescriptionDemoCode from '@svelte-demos/input-demo/InputDescriptionDemo.svelte?code';
 import InputErrorDemo from '@svelte-demos/input-demo/InputErrorDemo.svelte';
@@ -15,6 +17,14 @@ A basic text input field.
 
 <ComponentPreview lang="svelte" code={InputBasicDemoCode}>
   <InputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={InputDisabledDemoCode}>
+  <InputDisabledDemo client:load />
 </ComponentPreview>
 
 ### With Description

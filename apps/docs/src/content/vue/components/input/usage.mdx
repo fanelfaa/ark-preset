@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import InputBasicDemo from '@vue-demos/input-demo/InputBasicDemo.vue';
 import InputBasicDemoCode from '@vue-demos/input-demo/InputBasicDemo.vue?code';
+import InputDisabledDemo from '@vue-demos/input-demo/InputDisabledDemo.vue';
+import InputDisabledDemoCode from '@vue-demos/input-demo/InputDisabledDemo.vue?code';
 import InputDescriptionDemo from '@vue-demos/input-demo/InputDescriptionDemo.vue';
 import InputDescriptionDemoCode from '@vue-demos/input-demo/InputDescriptionDemo.vue?code';
 import InputErrorDemo from '@vue-demos/input-demo/InputErrorDemo.vue';
@@ -15,6 +17,14 @@ A basic text input field.
 
 <ComponentPreview lang="vue" code={InputBasicDemoCode}>
   <InputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={InputDisabledDemoCode}>
+  <InputDisabledDemo client:load />
 </ComponentPreview>
 
 ### With Description
