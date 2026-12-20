@@ -10,6 +10,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import fs from "fs-extra";
 import path from "path";
+import { getInitHint, initProject } from "../shared/init.js";
 import {
   getAvailableFrameworks,
   getFrameworkManifest,
@@ -122,11 +123,12 @@ Ark Preset is an opinionated UI component library built on Ark UI primitives wit
 
 ## Workflow
 
-1. Use \`ark_preset_list_components\` to discover available components for a framework
-2. Use \`ark_preset_get_component\` to inspect a component's details
-3. Use \`ark_preset_add_component\` to generate component files into your project
-4. Use \`ark_preset_get_recipe\` to view the raw styling recipe source
-5. Use \`ark_preset_get_component_usage\` to get JSX usage examples for a component`,
+1. Use \`ark_preset_init\` once per project: it copies theme.css and adds the tw-animate-css import. Run the install command it returns. Without tw-animate-css, dialog, popover and similar components do not animate.
+2. Use \`ark_preset_list_components\` to discover available components for a framework
+3. Use \`ark_preset_get_component\` to inspect a component's details
+4. Use \`ark_preset_add_component\` to generate component files into your project
+5. Use \`ark_preset_get_recipe\` to view the raw styling recipe source
+6. Use \`ark_preset_get_component_usage\` to get JSX usage examples for a component`,
     },
   );
 
@@ -424,9 +426,64 @@ Ark Preset is an opinionated UI component library built on Ark UI primitives wit
           ? `\n\n⚠ Warnings/errors:\n${result.errors.map((e) => `- ${e}`).join("\n")}`
           : "";
 
+      const hint = getInitHint(path.resolve(outputDir), framework);
+      const hintMsg = hint ? `\n\nℹ ${hint} Use \`ark_preset_init\`.` : "";
+
       return {
-        content: [{ type: "text", text: `${successMsg}${errorMsg}` }],
+        content: [{ type: "text", text: `${successMsg}${errorMsg}${hintMsg}` }],
       };
+    },
+  );
+
+  server.registerTool(
+    "ark_preset_init",
+    {
+      description:
+        "One-time project setup: copy theme.css and add the tw-animate-css and theme.css imports to your CSS entry file. Does not install packages; it returns the install command to run. Run this before adding components, or dialog, popover and similar will not animate.",
+      inputSchema: {
+        output: z
+          .string()
+          .optional()
+          .default("./src/components/ui")
+          .describe("Components directory (theme.css is copied here)"),
+        framework: z
+          .enum(SUPPORTED_FRAMEWORKS)
+          .optional()
+          .describe("Target framework; auto-detected from the nearest package.json if omitted"),
+        css: z
+          .string()
+          .optional()
+          .describe('CSS entry file with @import "tailwindcss"; auto-detected if omitted'),
+      },
+    },
+    async (args) => {
+      try {
+        const r = await initProject({
+          outputDir: args.output ?? "./src/components/ui",
+          framework: args.framework,
+          css: args.css,
+          install: false,
+        });
+        const lines = [`✅ Init done (${r.framework}).`, ""];
+        if (r.themeCopied) lines.push("- Copied `theme.css`");
+        for (const l of r.addedImports) lines.push(`- Added \`${l}\` to \`${r.cssFile}\``);
+        if (r.cssFile && !r.themeCopied && !r.addedImports.length)
+          lines.push("- Nothing to change, already set up.");
+        if (r.installCommand)
+          lines.push(
+            "",
+            `Run this to install the missing packages:`,
+            "",
+            `\`${r.installCommand}\``,
+          );
+        for (const w of r.warnings) lines.push("", `⚠ ${w}`);
+        return { content: [{ type: "text", text: lines.join("\n") }] };
+      } catch (err) {
+        return {
+          content: [{ type: "text", text: `❌ ${err instanceof Error ? err.message : err}` }],
+          isError: true,
+        };
+      }
     },
   );
 
