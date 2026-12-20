@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ComboboxBasicDemo from '@react-demos/combobox-demo/ComboboxBasicDemo.tsx';
 import ComboboxBasicDemoCode from '@react-demos/combobox-demo/ComboboxBasicDemo.tsx?code';
+import ComboboxDisabledDemo from '@react-demos/combobox-demo/ComboboxDisabledDemo.tsx';
+import ComboboxDisabledDemoCode from '@react-demos/combobox-demo/ComboboxDisabledDemo.tsx?code';
 import ComboboxErrorDemo from '@react-demos/combobox-demo/ComboboxErrorDemo.tsx';
 import ComboboxErrorDemoCode from '@react-demos/combobox-demo/ComboboxErrorDemo.tsx?code';
 import ComboboxRootProviderDemo from '@react-demos/combobox-demo/ComboboxRootProviderDemo.tsx';
@@ -17,6 +19,14 @@ Client-side filtering.
 
 <ComponentPreview code={ComboboxBasicDemoCode}>
   <ComboboxBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={ComboboxDisabledDemoCode}>
+  <ComboboxDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable
