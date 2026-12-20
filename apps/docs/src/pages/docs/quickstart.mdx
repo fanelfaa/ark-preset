@@ -14,6 +14,8 @@ Get started using `@ark-preset/solid`, `@ark-preset/react`, `@ark-preset/vue` or
 
 ## Prerequisites
 
+> **Short way:** after you install Tailwind CSS, run `npx @ark-preset/cli@latest init`. It installs the packages below, adds the CSS imports and copies the theme. See [Init](/docs/init). The steps below are the manual way.
+
 Install Tailwind CSS, `tailwind-variants` (required by all component recipes), and the Vite plugin if using Vite:
 
 ```bash
@@ -36,7 +38,7 @@ npm install @ark-ui/vue vue
 npm install @ark-ui/svelte svelte
 ```
 
-Optionally install the animation plugin (used by toast, dialog, and other components):
+Install the animation plugin. Dialog, popover, menu, select and other components need it to animate:
 
 ```bash
 npm install tw-animate-css
