@@ -8,6 +8,9 @@ export const buttonVariants = tv({
       destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
       outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
       secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+      // Color follows --button-color (default: --color-primary), e.g. class="[--button-color:var(--color-blue-600)]"
+      emphasis:
+        "[--btn-c:var(--button-color,var(--color-primary))] text-white border border-[color-mix(in_oklch,var(--btn-c),black_10%)] bg-linear-to-b from-[color-mix(in_oklch,var(--btn-c),white_15%)] to-(--btn-c) shadow-[inset_0_1px_0_0_color-mix(in_oklch,var(--btn-c),white_30%)] hover:from-[color-mix(in_oklch,var(--btn-c),white_30%)]",
       ghost: "hover:bg-accent hover:text-accent-foreground",
       link: "text-primary underline-offset-4 hover:underline",
     },

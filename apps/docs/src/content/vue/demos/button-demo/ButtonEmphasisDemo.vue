@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import { Button } from "@ark-preset/vue";
+</script>
+
+<template>
+  <div class="flex flex-wrap gap-4">
+    <Button variant="emphasis">Default</Button>
+    <Button variant="emphasis" class="[--button-color:var(--color-blue-600)]">Blue</Button>
+    <Button variant="emphasis" class="[--button-color:var(--color-emerald-600)]">Green</Button>
+    <Button variant="emphasis" class="[--button-color:var(--color-rose-600)]">Rose</Button>
+  </div>
+</template>

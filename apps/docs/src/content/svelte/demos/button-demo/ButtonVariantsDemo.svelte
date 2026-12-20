@@ -8,5 +8,6 @@
   <Button variant="destructive">Destructive</Button>
   <Button variant="outline">Outline</Button>
   <Button variant="ghost">Ghost</Button>
+  <Button variant="emphasis">Emphasis</Button>
   <Button variant="link">Link</Button>
 </div>
