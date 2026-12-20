@@ -188,10 +188,10 @@ Add these CSS custom properties to your main CSS file. They define the design to
 
 ## Using a component
 
-Add a component with the CLI:
+Add a component with the CLI. It finds your framework from `package.json` (Solid.js if it finds none). To set it yourself, use `-f`:
 
 ```bash
-# Solid.js (default)
+# Framework found from package.json
 npx @ark-preset/cli@latest add button
 
 # React
@@ -204,7 +204,7 @@ npx @ark-preset/cli@latest add button -f vue
 npx @ark-preset/cli@latest add button -f svelte
 ```
 
-The CLI copies the recipe to `src/components/recipes/button.ts` and the component to `src/components/button/`. To copy by hand instead, open the Button page ([Solid](/solid/components/button), [React](/react/components/button), [Vue](/vue/components/button) or [Svelte](/svelte/components/button)) and follow its Manual installation steps.
+The CLI copies the component to `src/components/ui/button/` and the recipe to `src/components/recipes/button.ts`. It also copies the components and recipes that Button needs. See [CLI & MCP](/docs/cli) for all options, or let an AI agent do it with the MCP server. To copy by hand instead, open the Button page ([Solid](/solid/components/button), [React](/react/components/button), [Vue](/vue/components/button) or [Svelte](/svelte/components/button)) and follow its Manual installation steps.
 
 ## Next steps
 

@@ -14,6 +14,7 @@ export const sidebarNav: SidebarCategory[] = [
     links: [
       { href: "/docs/quickstart", label: "Quickstart" },
       { href: "/docs/init", label: "Init" },
+      { href: "/docs/cli", label: "CLI & MCP" },
     ],
   },
   {
