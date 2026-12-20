@@ -1,0 +1,118 @@
+---
+title: CLI & MCP
+---
+
+import Layout from '../../layouts/Layout.astro';
+
+<Layout>
+
+# CLI & MCP
+
+`@ark-preset/cli` copies component files into your project. You can use it from the terminal (CLI) or let an AI agent use it (MCP server).
+
+## CLI
+
+Run it with `npx`. You do not need to install it. For a new project, run `init` first, then `add`. The steps are in [Quickstart](/docs/quickstart).
+
+```bash
+npx @ark-preset/cli@latest <command>
+```
+
+| Command            | What it does                                                         |
+| ------------------ | -------------------------------------------------------------------- |
+| `init`             | One-time project setup. Run it first. See [Init](/docs/init).        |
+| `add <component>`  | Copies a component and the recipes it needs into your project.       |
+| `mcp`              | Starts the MCP server (stdio) for AI agents.                         |
+
+### add
+
+```bash
+npx @ark-preset/cli@latest add button
+npx @ark-preset/cli@latest add button -f react
+npx @ark-preset/cli@latest add dialog -o ./src/components/ui
+```
+
+| Option                   | Description                                           | Default                    |
+| ------------------------ | ----------------------------------------------------- | -------------------------- |
+| `-o, --output <path>`    | Components folder                                     | `./src/components/ui`      |
+| `-f, --framework <type>` | `solid`, `react`, `vue` or `svelte`                   | Found from `package.json` (`solid` if none) |
+
+With the default output, `add button` copies:
+
+- the component to `src/components/ui/button/`
+- the recipe to `src/components/recipes/button.ts`
+- `theme.css` to `src/components/ui/`, if it is not there yet
+
+It also copies the components and recipes that Button needs. `add` does not install packages and does not edit your CSS file. If packages are missing, it tells you to run [`init`](/docs/init).
+
+### init
+
+Run `init` once in each project, before `add`. All options are on the [Init](/docs/init) page.
+
+```bash
+npx @ark-preset/cli@latest init
+```
+
+## MCP server
+
+The MCP server lets AI coding agents list components, read recipes and add components to your project. It uses the [Model Context Protocol](https://modelcontextprotocol.io) over stdio.
+
+### Set up
+
+Add this to your MCP client config (for example `claude.json` or `cursor.json`):
+
+```json
+{
+  "mcpServers": {
+    "ark-preset": {
+      "command": "npx",
+      "args": ["@ark-preset/cli@latest", "mcp"]
+    }
+  }
+}
+```
+
+### Lower memory
+
+`npx` keeps an extra `npm exec` process alive (about 100 MB) next to the server. To avoid it, install the CLI globally and run the binary directly:
+
+```bash
+npm i -g @ark-preset/cli@latest
+```
+
+```json
+{
+  "mcpServers": {
+    "ark-preset": {
+      "command": "ark-preset",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+If your client does not find `ark-preset`, use the full path from `which ark-preset`. To update, run `npm i -g @ark-preset/cli@latest` again.
+
+### Tools
+
+| Tool                              | Description                                                          |
+| --------------------------------- | -------------------------------------------------------------------- |
+| `ark_preset_list_components`      | List all components with their status and dependencies               |
+| `ark_preset_search_components`    | Search components by keyword                                         |
+| `ark_preset_get_component`        | Component details: recipe source, template files and dependencies    |
+| `ark_preset_get_component_usage`  | Usage examples for a component (variants, event handlers and so on)  |
+| `ark_preset_get_recipe`           | Raw `tv()` recipe source                                             |
+| `ark_preset_get_dependency_graph` | Dependency relationships between components                          |
+| `ark_preset_get_manifest`         | Component manifest as JSON or a text summary                         |
+| `ark_preset_init`                 | One-time setup: `theme.css` and CSS imports. Returns the install command. It does not install packages. |
+| `ark_preset_add_component`        | Generate component files in your project                             |
+
+Run `ark_preset_init` before `ark_preset_add_component`. Like the CLI, `ark_preset_init` does not install packages. It returns the command, and you run it.
+
+> This server works well next to the Ark UI MCP server. Ark UI MCP gives upstream info (props, examples). Ark Preset MCP gives preset info (which components exist, recipe styling, code generation).
+
+## Next steps
+
+- Add your first component: [Quickstart](/docs/quickstart#using-a-component)
+
+</Layout>

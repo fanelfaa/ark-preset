@@ -8,7 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 
 # Init
 
-Run `init` once in each project, before you add components. It does the one-time setup that `add` does not do. It is the same as the manual steps in [Quickstart](/docs/quickstart#option-2-manual), so do not do both.
+Run `init` once in each project, before you add components with [`add`](/docs/cli#add). It does the one-time setup that `add` does not do. It is the same as the manual steps in [Quickstart](/docs/quickstart#option-2-manual), so do not do both.
 
 Without this setup, components that animate (dialog, popover, menu, select, tooltip and others) open and close with no animation. They use classes such as `animate-in` and `fade-in-0` from `tw-animate-css`.
 
@@ -60,7 +60,7 @@ You can run `init` again. It only adds what is missing.
 
 ## MCP server
 
-The MCP server has the same step as a tool: `ark_preset_init`. It copies `theme.css` and edits your CSS file, but it does **not** install packages. It returns the install command, and you run it yourself.
+The [MCP server](/docs/cli#mcp-server) has the same step as a tool: `ark_preset_init`. It copies `theme.css` and edits your CSS file, but it does **not** install packages. It returns the install command, and you run it yourself.
 
 Run `ark_preset_init` before `ark_preset_add_component`. When packages are missing, `add` (CLI and MCP) prints a reminder to run `init`.
 
