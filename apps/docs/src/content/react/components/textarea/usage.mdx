@@ -1,6 +1,8 @@
 import ComponentPreview from "../../../../components/ComponentPreview.astro";
 import TextareaBasicDemo from "@react-demos/textarea-demo/TextareaBasicDemo.tsx";
 import TextareaBasicDemoCode from "@react-demos/textarea-demo/TextareaBasicDemo.tsx?code";
+import TextareaDisabledDemo from "@react-demos/textarea-demo/TextareaDisabledDemo.tsx";
+import TextareaDisabledDemoCode from "@react-demos/textarea-demo/TextareaDisabledDemo.tsx?code";
 import TextareaDescriptionDemo from "@react-demos/textarea-demo/TextareaDescriptionDemo.tsx";
 import TextareaDescriptionDemoCode from "@react-demos/textarea-demo/TextareaDescriptionDemo.tsx?code";
 import TextareaErrorDemo from "@react-demos/textarea-demo/TextareaErrorDemo.tsx";
@@ -13,6 +15,14 @@ import TextareaErrorDemoCode from "@react-demos/textarea-demo/TextareaErrorDemo.
 
 <ComponentPreview code={TextareaBasicDemoCode}>
   <TextareaBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={TextareaDisabledDemoCode}>
+  <TextareaDisabledDemo client:load />
 </ComponentPreview>
 
 ### With Description
