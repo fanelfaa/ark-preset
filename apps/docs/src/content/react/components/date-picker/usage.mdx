@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import DatePickerBasicDemo from '@react-demos/date-picker-demo/DatePickerBasicDemo.tsx';
 import DatePickerBasicDemoCode from '@react-demos/date-picker-demo/DatePickerBasicDemo.tsx?code';
+import DatePickerDisabledDemo from '@react-demos/date-picker-demo/DatePickerDisabledDemo.tsx';
+import DatePickerDisabledDemoCode from '@react-demos/date-picker-demo/DatePickerDisabledDemo.tsx?code';
 import DatePickerRangeDemo from '@react-demos/date-picker-demo/DatePickerRangeDemo.tsx';
 import DatePickerRangeDemoCode from '@react-demos/date-picker-demo/DatePickerRangeDemo.tsx?code';
 import DatePickerMultipleDemo from '@react-demos/date-picker-demo/DatePickerMultipleDemo.tsx';
@@ -17,6 +19,14 @@ import DatePickerClearableDemoCode from '@react-demos/date-picker-demo/DatePicke
 
 <ComponentPreview code={DatePickerBasicDemoCode}>
   <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={DatePickerDisabledDemoCode}>
+  <DatePickerDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable

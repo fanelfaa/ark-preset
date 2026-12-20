@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import DatePickerBasicDemo from '@svelte-demos/date-picker-demo/DatePickerBasicDemo.svelte';
 import DatePickerBasicDemoCode from '@svelte-demos/date-picker-demo/DatePickerBasicDemo.svelte?code';
+import DatePickerDisabledDemo from '@svelte-demos/date-picker-demo/DatePickerDisabledDemo.svelte';
+import DatePickerDisabledDemoCode from '@svelte-demos/date-picker-demo/DatePickerDisabledDemo.svelte?code';
 import DatePickerRangeDemo from '@svelte-demos/date-picker-demo/DatePickerRangeDemo.svelte';
 import DatePickerRangeDemoCode from '@svelte-demos/date-picker-demo/DatePickerRangeDemo.svelte?code';
 import DatePickerMultipleDemo from '@svelte-demos/date-picker-demo/DatePickerMultipleDemo.svelte';
@@ -17,6 +19,14 @@ import DatePickerClearableDemoCode from '@svelte-demos/date-picker-demo/DatePick
 
 <ComponentPreview lang="svelte" code={DatePickerBasicDemoCode}>
   <DatePickerBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={DatePickerDisabledDemoCode}>
+  <DatePickerDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable
