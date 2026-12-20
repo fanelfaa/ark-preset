@@ -11,7 +11,10 @@ export interface SidebarCategory {
 export const sidebarNav: SidebarCategory[] = [
   {
     category: "Getting Started",
-    links: [{ href: "/docs/quickstart", label: "Quickstart" }],
+    links: [
+      { href: "/docs/quickstart", label: "Quickstart" },
+      { href: "/docs/init", label: "Init" },
+    ],
   },
   {
     category: "Form & Input",
