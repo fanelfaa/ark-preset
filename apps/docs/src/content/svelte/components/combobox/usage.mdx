@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ComboboxBasicDemo from '@svelte-demos/combobox-demo/ComboboxBasicDemo.svelte';
 import ComboboxBasicDemoCode from '@svelte-demos/combobox-demo/ComboboxBasicDemo.svelte?code';
+import ComboboxDisabledDemo from '@svelte-demos/combobox-demo/ComboboxDisabledDemo.svelte';
+import ComboboxDisabledDemoCode from '@svelte-demos/combobox-demo/ComboboxDisabledDemo.svelte?code';
 import ComboboxErrorDemo from '@svelte-demos/combobox-demo/ComboboxErrorDemo.svelte';
 import ComboboxErrorDemoCode from '@svelte-demos/combobox-demo/ComboboxErrorDemo.svelte?code';
 import ComboboxRootProviderDemo from '@svelte-demos/combobox-demo/ComboboxRootProviderDemo.svelte';
@@ -17,6 +19,14 @@ Client-side filtering.
 
 <ComponentPreview lang="svelte" code={ComboboxBasicDemoCode}>
   <ComboboxBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={ComboboxDisabledDemoCode}>
+  <ComboboxDisabledDemo client:load />
 </ComponentPreview>
 
 ### Clearable
