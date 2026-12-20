@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import PinInputBasicDemo from '@vue-demos/pin-input-demo/PinInputBasicDemo.vue';
 import PinInputBasicDemoCode from '@vue-demos/pin-input-demo/PinInputBasicDemo.vue?code';
+import PinInputDisabledDemo from '@vue-demos/pin-input-demo/PinInputDisabledDemo.vue';
+import PinInputDisabledDemoCode from '@vue-demos/pin-input-demo/PinInputDisabledDemo.vue?code';
 import PinInputMaskedDemo from '@vue-demos/pin-input-demo/PinInputMaskedDemo.vue';
 import PinInputMaskedDemoCode from '@vue-demos/pin-input-demo/PinInputMaskedDemo.vue?code';
 import PinInputRootProviderDemo from '@vue-demos/pin-input-demo/PinInputRootProviderDemo.vue';
@@ -15,6 +17,14 @@ A basic multi-input field for PIN and verification codes.
 
 <ComponentPreview lang="vue" code={PinInputBasicDemoCode}>
   <PinInputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="vue" code={PinInputDisabledDemoCode}>
+  <PinInputDisabledDemo client:load />
 </ComponentPreview>
 
 ### Masked

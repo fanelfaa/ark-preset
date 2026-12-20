@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import PinInputBasicDemo from '@svelte-demos/pin-input-demo/PinInputBasicDemo.svelte';
 import PinInputBasicDemoCode from '@svelte-demos/pin-input-demo/PinInputBasicDemo.svelte?code';
+import PinInputDisabledDemo from '@svelte-demos/pin-input-demo/PinInputDisabledDemo.svelte';
+import PinInputDisabledDemoCode from '@svelte-demos/pin-input-demo/PinInputDisabledDemo.svelte?code';
 import PinInputMaskedDemo from '@svelte-demos/pin-input-demo/PinInputMaskedDemo.svelte';
 import PinInputMaskedDemoCode from '@svelte-demos/pin-input-demo/PinInputMaskedDemo.svelte?code';
 import PinInputRootProviderDemo from '@svelte-demos/pin-input-demo/PinInputRootProviderDemo.svelte';
@@ -15,6 +17,14 @@ A basic multi-input field for PIN and verification codes.
 
 <ComponentPreview lang="svelte" code={PinInputBasicDemoCode}>
   <PinInputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview lang="svelte" code={PinInputDisabledDemoCode}>
+  <PinInputDisabledDemo client:load />
 </ComponentPreview>
 
 ### Masked

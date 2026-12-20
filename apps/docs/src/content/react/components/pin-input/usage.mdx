@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import PinInputBasicDemo from '@react-demos/pin-input-demo/PinInputBasicDemo.tsx';
 import PinInputBasicDemoCode from '@react-demos/pin-input-demo/PinInputBasicDemo.tsx?code';
+import PinInputDisabledDemo from '@react-demos/pin-input-demo/PinInputDisabledDemo.tsx';
+import PinInputDisabledDemoCode from '@react-demos/pin-input-demo/PinInputDisabledDemo.tsx?code';
 import PinInputMaskedDemo from '@react-demos/pin-input-demo/PinInputMaskedDemo.tsx';
 import PinInputMaskedDemoCode from '@react-demos/pin-input-demo/PinInputMaskedDemo.tsx?code';
 import PinInputRootProviderDemo from '@react-demos/pin-input-demo/PinInputRootProviderDemo.tsx';
@@ -15,6 +17,14 @@ A basic multi-input field for PIN and verification codes.
 
 <ComponentPreview code={PinInputBasicDemoCode}>
   <PinInputBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={PinInputDisabledDemoCode}>
+  <PinInputDisabledDemo client:load />
 </ComponentPreview>
 
 ### Masked
