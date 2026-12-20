@@ -1,6 +1,8 @@
 import ComponentPreview from '../../../../components/ComponentPreview.astro';
 import ListboxBasicDemo from '@react-demos/listbox-demo/ListboxBasicDemo.tsx';
 import ListboxBasicDemoCode from '@react-demos/listbox-demo/ListboxBasicDemo.tsx?code';
+import ListboxDisabledDemo from '@react-demos/listbox-demo/ListboxDisabledDemo.tsx';
+import ListboxDisabledDemoCode from '@react-demos/listbox-demo/ListboxDisabledDemo.tsx?code';
 import ListboxMultipleDemo from '@react-demos/listbox-demo/ListboxMultipleDemo.tsx';
 import ListboxMultipleDemoCode from '@react-demos/listbox-demo/ListboxMultipleDemo.tsx?code';
 import ListboxHorizontalDemo from '@react-demos/listbox-demo/ListboxHorizontalDemo.tsx';
@@ -17,6 +19,14 @@ A basic listbox for single-item selection.
 
 <ComponentPreview code={ListboxBasicDemoCode}>
   <ListboxBasicDemo client:load />
+</ComponentPreview>
+
+### Disabled
+
+Add the `disabled` prop to disable interaction.
+
+<ComponentPreview code={ListboxDisabledDemoCode}>
+  <ListboxDisabledDemo client:load />
 </ComponentPreview>
 
 ### Multiple Selection
