@@ -3,8 +3,10 @@
 </script>
 
 <div class="flex flex-wrap gap-4">
-  <Button variant="emphasis">Default</Button>
-  <Button variant="emphasis" class="[--button-color:var(--color-blue-600)]">Blue</Button>
-  <Button variant="emphasis" class="[--button-color:var(--color-emerald-600)]">Green</Button>
-  <Button variant="emphasis" class="[--button-color:var(--color-rose-600)]">Rose</Button>
+  <Button emphasis>Default</Button>
+  <Button emphasis variant="secondary">Secondary</Button>
+  <Button emphasis variant="destructive">Destructive</Button>
+  <Button emphasis class="[--btn-c:var(--color-blue-600)]">Blue</Button>
+  <Button emphasis class="[--btn-c:var(--color-emerald-600)]">Green</Button>
+  <Button emphasis class="[--btn-c:var(--color-rose-600)]">Rose</Button>
 </div>

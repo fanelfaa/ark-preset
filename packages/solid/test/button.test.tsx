@@ -32,10 +32,11 @@ describe("Button", () => {
     expect(container.firstChild).toBeInTheDocument();
   });
 
-  it("renders with emphasis variant", () => {
-    const { getByText } = render(() => <Button variant="emphasis">Emphasis</Button>);
-    expect(getByText("Emphasis").className).toContain("bg-linear-to-b");
-    expect(buttonVariants({ variant: "emphasis" })).toContain("--btn-c");
+  it("applies emphasis prop to default, secondary and destructive", () => {
+    for (const variant of ["default", "secondary", "destructive"] as const) {
+      expect(buttonVariants({ variant, emphasis: true })).toContain("bg-linear-to-b");
+      expect(buttonVariants({ variant })).not.toContain("bg-linear-to-b");
+    }
   });
 
   it("renders with link variant", () => {

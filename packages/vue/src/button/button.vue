@@ -9,6 +9,7 @@ defineOptions({ inheritAttrs: false });
 defineProps({
   variant: { type: String as PropType<ButtonVariants["variant"]>, default: undefined },
   size: { type: String as PropType<ButtonVariants["size"]>, default: undefined },
+  emphasis: { type: Boolean as PropType<ButtonVariants["emphasis"]>, default: undefined },
 });
 </script>
 
@@ -16,7 +17,7 @@ defineProps({
   <ark.button
     v-bind="{
       ...$attrs,
-      class: buttonVariants({ variant, size, class: $attrs.class as ClassValue }),
+      class: buttonVariants({ variant, size, emphasis, class: $attrs.class as ClassValue }),
     }"
   >
     <slot />

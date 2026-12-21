@@ -5,7 +5,7 @@ import { ark, HTMLArkProps } from "@ark-ui/solid/factory";
 type ButtonProps = HTMLArkProps<"button"> & ButtonVariants;
 
 const Button: Component<ButtonProps> = (props) => {
-  const [local, others] = splitProps(props, ["class", "variant", "size", "children"]);
+  const [local, others] = splitProps(props, ["class", "variant", "size", "emphasis", "children"]);
 
   const resolvedChildren = children(() => local.children);
   return (
@@ -13,6 +13,7 @@ const Button: Component<ButtonProps> = (props) => {
       class={buttonVariants({
         variant: local.variant,
         size: local.size,
+        emphasis: local.emphasis,
         class: local.class,
       })}
       {...others}

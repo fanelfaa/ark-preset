@@ -3,8 +3,8 @@ import ButtonBasicDemo from '@vue-demos/button-demo/ButtonBasicDemo.vue';
 import ButtonBasicDemoCode from '@vue-demos/button-demo/ButtonBasicDemo.vue?code';
 import ButtonVariantsDemo from '@vue-demos/button-demo/ButtonVariantsDemo.vue';
 import ButtonVariantsDemoCode from '@vue-demos/button-demo/ButtonVariantsDemo.vue?code';
-import ButtonEmphasisDemo from '@demos/button-demo/ButtonEmphasisDemo.vue';
-import ButtonEmphasisDemoCode from '@demos/button-demo/ButtonEmphasisDemo.vue?code';
+import ButtonEmphasisDemo from '@vue-demos/button-demo/ButtonEmphasisDemo.vue';
+import ButtonEmphasisDemoCode from '@vue-demos/button-demo/ButtonEmphasisDemo.vue?code';
 import ButtonSizesDemo from '@vue-demos/button-demo/ButtonSizesDemo.vue';
 import ButtonSizesDemoCode from '@vue-demos/button-demo/ButtonSizesDemo.vue?code';
 import ButtonDisabledDemo from '@vue-demos/button-demo/ButtonDisabledDemo.vue';
@@ -34,7 +34,7 @@ Use the <code>variant</code> prop to change the visual style.
 
 ### Emphasis
 
-Use `variant="emphasis"` for a gradient button. The color follows the `--button-color` CSS variable (default: `--color-primary`).
+Add the `emphasis` prop to `default`, `secondary` and `destructive` buttons for a gradient look. To change the color, set the `--btn-c` CSS variable with a class.
 
 <ComponentPreview code={ButtonEmphasisDemoCode}>
   <ButtonEmphasisDemo client:load />
