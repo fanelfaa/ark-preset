@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.5 (2026-12-21)
+
+### Features
+
+- **button**: Add the `emphasis` prop for the `default`, `secondary` and `destructive` variants. It gives the button a gradient look with a soft inner highlight. Available in Solid, React, Vue and Svelte
+- **docs**: Add an emphasis demo and refresh the button demos in all four frameworks
+
+### Docs
+
+- **init**: Add the `init` page and link it in the sidebar
+- **quickstart**: Split setup into `init` and manual options, make `tw-animate-css` required, and link to the Tailwind step
+- **cli**: Add the CLI & MCP page and sync it with quickstart and init
+- **button**, **select**: Sync the installation recipes with the `aria-disabled` and disabled styles
+
+---
+
 ## 0.3.4 (2026-12-20)
 
 ### Features
