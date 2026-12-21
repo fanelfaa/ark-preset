@@ -3,6 +3,8 @@ import ButtonBasicDemo from '@svelte-demos/button-demo/ButtonBasicDemo.svelte';
 import ButtonBasicDemoCode from '@svelte-demos/button-demo/ButtonBasicDemo.svelte?code';
 import ButtonVariantsDemo from '@svelte-demos/button-demo/ButtonVariantsDemo.svelte';
 import ButtonVariantsDemoCode from '@svelte-demos/button-demo/ButtonVariantsDemo.svelte?code';
+import ButtonEmphasisDemo from '@svelte-demos/button-demo/ButtonEmphasisDemo.svelte';
+import ButtonEmphasisDemoCode from '@svelte-demos/button-demo/ButtonEmphasisDemo.svelte?code';
 import ButtonSizesDemo from '@svelte-demos/button-demo/ButtonSizesDemo.svelte';
 import ButtonSizesDemoCode from '@svelte-demos/button-demo/ButtonSizesDemo.svelte?code';
 import ButtonDisabledDemo from '@svelte-demos/button-demo/ButtonDisabledDemo.svelte';
@@ -28,6 +30,14 @@ Use the <code>variant</code> prop to change the visual style.
 
 <ComponentPreview lang="svelte" code={ButtonVariantsDemoCode}>
   <ButtonVariantsDemo client:load />
+</ComponentPreview>
+
+### Emphasis
+
+Add the `emphasis` prop to `default`, `secondary` and `destructive` buttons for a gradient look. To change the color, set the `--btn-c` CSS variable with a class.
+
+<ComponentPreview code={ButtonEmphasisDemoCode}>
+  <ButtonEmphasisDemo client:load />
 </ComponentPreview>
 
 ### Sizes

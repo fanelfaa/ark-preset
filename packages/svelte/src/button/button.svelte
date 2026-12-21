@@ -7,14 +7,15 @@
   interface Props extends HTMLProps<"button">, PolymorphicProps<"button"> {
     variant?: ButtonVariants["variant"];
     size?: ButtonVariants["size"];
+    emphasis?: ButtonVariants["emphasis"];
   }
 
-  let { variant, size, class: className, children, ...rest }: Props = $props();
+  let { variant, size, emphasis, class: className, children, ...rest }: Props = $props();
 </script>
 
 <Ark
   as="button"
-  class={buttonVariants({ variant, size, class: className as ClassValue })}
+  class={buttonVariants({ variant, size, emphasis, class: className as ClassValue })}
   {...rest}
 >
   {@render children?.()}

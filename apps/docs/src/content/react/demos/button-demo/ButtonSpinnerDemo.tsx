@@ -35,18 +35,33 @@ function SpinnerIcon(props: React.ComponentProps<"span">) {
 
 export default function ButtonSpinnerDemo() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <Button disabled variant="outline" size="icon">
-        <SpinnerIcon />
-      </Button>
-      <Button disabled variant="outline">
-        <SpinnerIcon data-icon="inline-start" />
-        Loading...
-      </Button>
-      <Button disabled variant="outline">
-        Saving
-        <SpinnerIcon data-icon="inline-end" />
-      </Button>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-4">
+        <Button disabled variant="outline" size="icon">
+          <SpinnerIcon />
+        </Button>
+        <Button disabled variant="outline">
+          <SpinnerIcon data-icon="inline-start" />
+          Loading...
+        </Button>
+        <Button disabled variant="outline">
+          Saving
+          <SpinnerIcon data-icon="inline-end" />
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-4">
+        <Button disabled emphasis className="[&_[role=status]]:text-inherit" size="icon">
+          <SpinnerIcon />
+        </Button>
+        <Button disabled emphasis className="[&_[role=status]]:text-inherit">
+          <SpinnerIcon data-icon="inline-start" />
+          Loading...
+        </Button>
+        <Button disabled emphasis className="[&_[role=status]]:text-inherit">
+          Saving
+          <SpinnerIcon data-icon="inline-end" />
+        </Button>
+      </div>
     </div>
   );
 }

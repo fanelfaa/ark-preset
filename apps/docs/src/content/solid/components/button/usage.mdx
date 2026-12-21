@@ -3,6 +3,8 @@ import ButtonBasicDemo from '@demos/button-demo/ButtonBasicDemo.tsx';
 import ButtonBasicDemoCode from '@demos/button-demo/ButtonBasicDemo.tsx?code';
 import ButtonVariantsDemo from '@demos/button-demo/ButtonVariantsDemo.tsx';
 import ButtonVariantsDemoCode from '@demos/button-demo/ButtonVariantsDemo.tsx?code';
+import ButtonEmphasisDemo from '@demos/button-demo/ButtonEmphasisDemo.tsx';
+import ButtonEmphasisDemoCode from '@demos/button-demo/ButtonEmphasisDemo.tsx?code';
 import ButtonSizesDemo from '@demos/button-demo/ButtonSizesDemo.tsx';
 import ButtonSizesDemoCode from '@demos/button-demo/ButtonSizesDemo.tsx?code';
 import ButtonDisabledDemo from '@demos/button-demo/ButtonDisabledDemo.tsx';
@@ -29,6 +31,14 @@ Use the <code>variant</code> prop to change the visual style.
 
 <ComponentPreview code={ButtonVariantsDemoCode}>
   <ButtonVariantsDemo  client:load />
+</ComponentPreview>
+
+### Emphasis
+
+Add the `emphasis` prop to `default`, `secondary` and `destructive` buttons for a gradient look. To change the color, set the `--btn-c` CSS variable with a class.
+
+<ComponentPreview code={ButtonEmphasisDemoCode}>
+  <ButtonEmphasisDemo client:load />
 </ComponentPreview>
 
 ### Sizes
