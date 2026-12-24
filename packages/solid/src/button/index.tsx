@@ -1,6 +1,6 @@
 import { splitProps, type Component, children } from "solid-js";
-import { ButtonVariants, buttonVariants } from "@ark-preset/core";
-import { ark, HTMLArkProps } from "@ark-ui/solid/factory";
+import { type ButtonVariants, buttonVariants } from "@ark-preset/core";
+import { ark, type HTMLArkProps } from "@ark-ui/solid/factory";
 
 type ButtonProps = HTMLArkProps<"button"> & ButtonVariants;
 

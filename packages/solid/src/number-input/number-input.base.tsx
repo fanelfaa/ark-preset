@@ -1,7 +1,7 @@
 import { NumberInput as ArkNumberInput } from "@ark-ui/solid/number-input";
 import { splitProps, type Component } from "solid-js";
 import { numberInputVariants, labelVariants } from "@ark-preset/core";
-import { HTMLProps } from "@ark-ui/solid";
+import type { HTMLProps } from "@ark-ui/solid";
 
 const styles = numberInputVariants();
 
