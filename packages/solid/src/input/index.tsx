@@ -1,7 +1,7 @@
 import { Field as ArkField } from "@ark-ui/solid/field";
 import { splitProps, type Component } from "solid-js";
 import { Input as InputBase } from "./input.base";
-import { InputVariants } from "@ark-preset/core";
+import type { InputVariants } from "@ark-preset/core";
 
 type InputProps = {
   label?: string;
